@@ -1748,14 +1748,13 @@
         </div>
       </div>
 
-      <div id="ios-backup-hint" class="guide-section hidden">
+      <div id="backup-ios-guide" class="guide-section hidden">
         <h4>📱 iPhone / iPad の保存手順</h4>
         <ol>
-          <li>下の「💾 書き込みの控えを保存」を押すと黒い画面が開きます。</li>
-          <li>黒い画面の下部にある<strong>共有ボタン（□に↑）</strong>をタップし、<strong>「“ファイル”に保存」</strong>を選択します。</li>
-          <li><strong>「この iPhone 内（この iPad 内）」</strong>で右上の<strong>「保存」</strong>をタップすると保存完了です。</li>
+          <li>下の「書き込みの控えを保存」を押すと、<strong>ダウンロード画面</strong>が開きます。</li>
+          <li>画面下部の<strong>共有ボタン（□に↑）</strong>をタップし、<strong>「“ファイル”に保存」</strong>を選択します。</li>
+          <li>保存先が<strong>「この iPhone 内（この iPad 内）」</strong>になっていることを確認し、右上の<strong>「保存」</strong>をタップして保存完了です。</li>
         </ol>
-        <div style="margin-top:6px; font-size:12px; color:#64748b;">※左上の「×」でアプリ画面に戻れます。</div>
       </div>
 
       <div class="backup-btn-stack">
@@ -1802,7 +1801,7 @@
       <div id="guide-panel-ios" class="device-guide-panel">
         <ol>
           <li>下の「控えファイルを選ぶ」を押します。</li>
-          <li><strong>「ブラウズ」→「この iPhone 内（この iPad 内）」</strong>を開きます。</li>
+          <li><strong>「ブラウズ」→「この iPhone 内（この iPad 内）」</strong>を開きます。（「ダウンロード」フォルダに保存した場合はそちらを開きます）</li>
           <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>をタップします。</li>
         </ol>
         <div class="device-guide-tip">見つからない時は、画面上の検索バーで「行政書士」と入力してください。</div>
@@ -2270,7 +2269,7 @@
       btnNoteDelete: document.getElementById('btn-note-delete'),
       modalBackup: document.getElementById('modal-backup'),
       backupStats: document.getElementById('backup-stats'),
-      iosBackupHint: document.getElementById('ios-backup-hint'),
+      backupIosGuide: document.getElementById('backup-ios-guide'),
       btnBackupSave: document.getElementById('btn-backup-save'),
       btnBackupRestore: document.getElementById('btn-backup-restore'),
       modalSaveDone: document.getElementById('modal-save-done'),
@@ -2685,12 +2684,12 @@
 
       const dev = detectDeviceType();
       dom.btnManualDownload.textContent = dev === 'ios'
-        ? '📄 保存用の黒い画面をもう一度開く'
+        ? '📄 ダウンロード画面をもう一度開く'
         : '⬇ ダウンロードが始まらない場合はここを押す';
 
       let msg = '';
       if (dev === 'ios') {
-        msg = `「${fileName}」を開きました。\n\n【iPhone / iPad の保存手順】\n1. 黒い画面の下部にある共有ボタン（□に↑）をタップ\n2. 「“ファイル”に保存」を選択\n3. 「この iPhone 内（この iPad 内）」で右上の「保存」をタップして保存完了\n\n※保存せずに黒い画面を閉じた場合は、下のボタンからもう一度開けます。`;
+        msg = `「${fileName}」のダウンロード画面を開きました。\n\n【保存手順】\n1. ダウンロード画面の下部にある共有ボタン（□に↑）をタップ\n2. 「“ファイル”に保存」を選択\n3. 「この iPhone 内（この iPad 内）」で右上の「保存」をタップして保存完了`;
       } else if (dev === 'android') {
         msg = `「${fileName}」の保存を開始しました。\n\n【保存先】\n「Files」アプリの「ダウンロード」フォルダに入ります。\n通知バーにダウンロード完了が出ない場合は、下のボタンを押してください。`;
       } else {
@@ -2859,17 +2858,15 @@
         const backBtn = document.createElement('button');
         backBtn.type = 'button';
         backBtn.className = 'btn-back-menu';
-        backBtn.textContent = '← 教材・科目メニューに戻る';
+        backBtn.textContent = '← トップメニューへ戻る';
         backBtn.addEventListener('click', () => showMenuScreen('main'));
         dom.subjectList.appendChild(backBtn);
 
         const subHeader = document.createElement('div');
         subHeader.className = 'complete-submenu-header';
         subHeader.innerHTML = `
-          <h2 class="complete-submenu-title">2027行政法 完全版テキスト（全6分冊）</h2>
-          <p class="complete-submenu-desc">${unlocked
-            ? '学習したい分野をタップしてください'
-            : '1つの解放コードで全6分冊がまとめて解放されます'}</p>
+          <h2 class="complete-submenu-title">2027行政法 完全版テキスト</h2>
+          <p class="complete-submenu-desc">学習したい法律をタップしてください（1つの解放コードで全6分冊が解放されます）</p>
         `;
         dom.subjectList.appendChild(subHeader);
 
@@ -4146,8 +4143,8 @@
     // 控え・復元・アプリ化
     dom.btnOpenBackup.addEventListener('click', () => {
       updateBackupModalStatsSync();
-      if (dom.iosBackupHint) {
-        dom.iosBackupHint.classList.toggle('hidden', detectDeviceType() !== 'ios');
+      if (dom.backupIosGuide) {
+        dom.backupIosGuide.classList.toggle('hidden', detectDeviceType() !== 'ios');
       }
       dom.modalBackup.classList.add('open');
     });
