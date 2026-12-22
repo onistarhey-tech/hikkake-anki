@@ -841,6 +841,10 @@
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    #notes-layer.note-mode-active .sticky-note {
       touch-action: none;
     }
 
@@ -2416,6 +2420,7 @@
       drawingsByPage: {},
       editingNote: null,
       isDraggingNote: false,
+      modalOpenedAt: 0,
 
       drawTool: 'pen',
       drawColor: '#c9171e',
@@ -4002,6 +4007,7 @@
       });
       dom.drawToolbar.classList.toggle('visible', mode === 'draw');
       dom.drawCanvas.classList.toggle('drawing-active', mode === 'draw');
+      dom.notesLayer.classList.toggle('note-mode-active', mode === 'note');
       dom.canvas.style.cursor = mode === 'note' ? 'copy' : 'pointer';
     }
 
@@ -4633,38 +4639,63 @@
         el.style.fontSize = `${Math.max(10, Math.round(basePx * state.scale))}px`;
         el.textContent = note.text;
 
-        let dragStart = null, moved = false;
+        let dragStart = null;
+        let moved = false;
+        let capturedPointerId = null;
+        let suppressClickUntil = 0;
+
         el.addEventListener('pointerdown', (e) => {
+          if (state.toolMode !== 'note') return;
+          if (!e.isPrimary) return;
           e.stopPropagation();
-          dragStart = { x: e.clientX, y: e.clientY, origX: note.x, origY: note.y };
+          dragStart = { x: e.clientX, y: e.clientY, origX: note.x, origY: note.y, pointerId: e.pointerId };
           moved = false;
-          if (state.toolMode === 'note') {
-            state.isDraggingNote = true;
-            el.setPointerCapture(e.pointerId);
-          }
+          capturedPointerId = null;
         });
         el.addEventListener('pointermove', (e) => {
-          if (!dragStart || state.toolMode !== 'note') return;
+          if (!dragStart || state.toolMode !== 'note' || e.pointerId !== dragStart.pointerId) return;
           const dx = e.clientX - dragStart.x;
           const dy = e.clientY - dragStart.y;
-          if (Math.hypot(dx, dy) > 5) moved = true;
+          if (!moved && Math.hypot(dx, dy) > 8) {
+            moved = true;
+            state.isDraggingNote = true;
+            try {
+              el.setPointerCapture(e.pointerId);
+              capturedPointerId = e.pointerId;
+            } catch (err) {}
+          }
           if (!moved) return;
           const rect = dom.canvasStage.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
           note.x = Math.min(0.92, Math.max(0, dragStart.origX + dx / rect.width));
           note.y = Math.min(0.92, Math.max(0, dragStart.origY + dy / rect.height));
           el.style.left = `${note.x * 100}%`;
           el.style.top = `${note.y * 100}%`;
         });
-        el.addEventListener('pointerup', (e) => {
+        const finishNoteDrag = (e) => {
           if (!dragStart) return;
-          e.stopPropagation();
+          if (e && e.pointerId !== undefined && e.pointerId !== dragStart.pointerId) return;
+          const didMove = moved;
+          if (capturedPointerId !== null) {
+            try { el.releasePointerCapture(capturedPointerId); } catch (err) {}
+          }
           dragStart = null;
+          moved = false;
+          capturedPointerId = null;
           state.isDraggingNote = false;
-          if (moved) saveCurrentAnnotations();
-          else openNoteModal(false, note);
-        });
-        el.addEventListener('pointercancel', () => {
-          dragStart = null; state.isDraggingNote = false;
+          if (didMove) {
+            suppressClickUntil = Date.now() + 450;
+            saveCurrentAnnotations();
+          }
+        };
+        el.addEventListener('pointerup', finishNoteDrag);
+        el.addEventListener('pointercancel', finishNoteDrag);
+
+        // タップ編集はclickで開く（Android Chromeのpointerup直後のGhost clickによるモーダル即閉じを防止）
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (Date.now() < suppressClickUntil) return;
+          openNoteModal(false, note);
         });
         dom.notesLayer.appendChild(el);
       }
@@ -4681,8 +4712,10 @@
       dom.noteTextarea.value = isNew ? '' : noteObj.text;
       dom.btnNoteDelete.classList.toggle('hidden', isNew);
       syncNoteModalUI();
+      state.modalOpenedAt = Date.now();
       dom.modalNote.classList.add('open');
-      setTimeout(() => dom.noteTextarea.focus(), 50);
+      // クリックイベントの同期実行内でfocusすることでAndroidの仮想キーボード表示を安定化
+      try { dom.noteTextarea.focus(); } catch (e) {}
     }
 
     function syncNoteModalUI() {
@@ -4716,22 +4749,24 @@
       if (!state.editingNote) return;
       const text = dom.noteTextarea.value.trim();
       if (!text) { showToast('メモを入力してください'); return; }
+      const editing = state.editingNote;
+      state.editingNote = null;
       if (!state.notesByPage[state.currentPage]) state.notesByPage[state.currentPage] = [];
       const list = state.notesByPage[state.currentPage];
-      if (state.editingNote.isNew) {
+      if (editing.isNew) {
         list.push({
-          id: state.editingNote.id, x: state.editingNote.x, y: state.editingNote.y,
-          text, color: state.editingNote.color, size: state.editingNote.size
+          id: editing.id, x: editing.x, y: editing.y,
+          text, color: editing.color, size: editing.size
         });
       } else {
-        const target = list.find(n => n.id === state.editingNote.id);
+        const target = list.find(n => n.id === editing.id);
         if (target) {
-          target.text = text; target.color = state.editingNote.color; target.size = state.editingNote.size;
+          target.text = text; target.color = editing.color; target.size = editing.size;
         }
       }
-      await saveCurrentAnnotations();
       renderNotes();
       dom.modalNote.classList.remove('open');
+      await saveCurrentAnnotations();
     });
 
     dom.btnNoteDelete.addEventListener('click', async () => {
@@ -4848,17 +4883,31 @@
 
     // ==================== キャンバスタップ（めくり／付箋配置） ====================
     dom.canvas.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary) {
+        state.pointerDownPos = null;
+        return;
+      }
       state.pointerDownPos = { x: e.clientX, y: e.clientY };
     });
 
-    dom.canvas.addEventListener('pointerup', (e) => {
-      if (!state.pointerDownPos) return;
-      const dx = e.clientX - state.pointerDownPos.x;
-      const dy = e.clientY - state.pointerDownPos.y;
+    dom.canvas.addEventListener('pointercancel', () => {
       state.pointerDownPos = null;
-      if (Math.hypot(dx, dy) >= 10) return;
+    });
+
+    // clickイベントで処理することで、Android Chromeのpointerup直後の合成click（Ghost click）によるモーダル即閉じと
+    // スクロール誤検知(pointercancel)によるタップ抜けを同時に解消
+    dom.canvas.addEventListener('click', (e) => {
+      if (state.isDraggingNote || isAnyModalOpen()) return;
+      if (state.pointerDownPos) {
+        const dx = e.clientX - state.pointerDownPos.x;
+        const dy = e.clientY - state.pointerDownPos.y;
+        state.pointerDownPos = null;
+        if (Math.hypot(dx, dy) >= 24) return;
+      }
 
       const rect = dom.canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
       if (state.toolMode === 'note') {
         const nx = Math.min(0.85, Math.max(0.02, (e.clientX - rect.left) / rect.width));
         const ny = Math.min(0.88, Math.max(0.02, (e.clientY - rect.top) / rect.height));
@@ -5037,6 +5086,7 @@
     });
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
       modal.addEventListener('click', (e) => {
+        if (Date.now() - state.modalOpenedAt < 350) return;
         if (e.target === modal) modal.classList.remove('open');
       });
     });
