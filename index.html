@@ -1467,22 +1467,67 @@
 
     /* ==================== 目次ジャンプボタン・モーダル ==================== */
     .btn-sub-toc {
-      border-color: rgba(245, 184, 0, 0.6);
-      background: rgba(245, 184, 0, 0.16);
+      border-color: rgba(245, 184, 0, 0.65);
+      background: rgba(245, 184, 0, 0.18);
       color: #fef3c7;
     }
 
     .btn-sub-toc:hover {
-      background: rgba(245, 184, 0, 0.3);
+      background: rgba(245, 184, 0, 0.32);
       border-color: var(--gold);
+    }
+
+    .toc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
     }
 
     .toc-meta-note {
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
-      margin: 0 0 10px;
+      margin: 0;
       line-height: 1.45;
+      flex: 1;
+    }
+
+    .btn-toc-rescan {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-toc-rescan:hover {
+      background: #f1f5f9;
+      border-color: var(--navy);
+    }
+
+    .toc-scanning {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px 12px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
     }
 
     .toc-list {
@@ -1531,12 +1576,6 @@
       background: #eff6ff;
       border-color: var(--navy);
       border-left: 4px solid var(--navy);
-    }
-
-    .toc-item:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      background: #f8fafc;
     }
 
     .toc-item-title {
@@ -2030,7 +2069,16 @@
         <button type="button" class="btn-close" data-close="modal-toc" aria-label="閉じる">×</button>
       </div>
 
-      <p id="toc-meta-note" class="toc-meta-note hidden"></p>
+      <div id="toc-meta-row" class="toc-meta-row hidden">
+        <p id="toc-meta-note" class="toc-meta-note"></p>
+        <button type="button" id="btn-toc-rescan" class="btn-toc-rescan">🔄 再検出</button>
+      </div>
+
+      <div id="toc-scanning" class="toc-scanning hidden">
+        <div class="spinner"></div>
+        <span id="toc-scanning-text">章タイトルを自動検出中...</span>
+      </div>
+
       <div id="toc-list" class="toc-list hidden"></div>
       <div id="toc-empty" class="toc-empty hidden"></div>
 
@@ -2177,82 +2225,10 @@
         }
       ],
 
-      // 目次ジャンプ設定（完全版6分冊：各章の開始ページ番号を半角数字で設定）
-      // ※ page が null の章は未設定扱いとなります。
-      // ※ 1つでも 2 ページ目以上の設定があると手動目次が優先され、未設定時はPDF内蔵のしおり（目次）を自動読み込みします。
-      // ※ 条文PDF（tetsuzuki / fufuku / soshou / kokubai）にも同じ形式で追記できます。
-      toc: {
-        complete_souron: [
-          { title: '第1章', page: 1 },
-          { title: '第2章', page: null },
-          { title: '第3章', page: null },
-          { title: '第4章', page: null },
-          { title: '第5章', page: null },
-          { title: '第6章', page: null },
-          { title: '第7章', page: null },
-          { title: '第8章', page: null },
-          { title: '第9章', page: null },
-          { title: '第10章', page: null },
-          { title: '第11章', page: null },
-          { title: '第12章', page: null }
-        ],
-        complete_tetsudukihou: [
-          { title: '第1章', page: 1 },
-          { title: '第2章', page: null },
-          { title: '第3章', page: null },
-          { title: '第4章', page: null },
-          { title: '第5章', page: null },
-          { title: '第6章', page: null },
-          { title: '第7章', page: null },
-          { title: '第8章', page: null },
-          { title: '第9章', page: null },
-          { title: '第10章', page: null },
-          { title: '第11章', page: null },
-          { title: '第12章', page: null }
-        ],
-        complete_huhukuhou: [
-          { title: '第1章', page: 1 },
-          { title: '第2章', page: null },
-          { title: '第3章', page: null },
-          { title: '第4章', page: null },
-          { title: '第5章', page: null },
-          { title: '第6章', page: null },
-          { title: '第7章', page: null },
-          { title: '第8章', page: null },
-          { title: '第9章', page: null },
-          { title: '第10章', page: null },
-          { title: '第11章', page: null },
-          { title: '第12章', page: null }
-        ],
-        complete_jikensoshouhou: [
-          { title: '第1章', page: 1 },
-          { title: '第2章', page: null },
-          { title: '第3章', page: null },
-          { title: '第4章', page: null },
-          { title: '第5章', page: null },
-          { title: '第6章', page: null },
-          { title: '第7章', page: null },
-          { title: '第8章', page: null },
-          { title: '第9章', page: null },
-          { title: '第10章', page: null },
-          { title: '第11章', page: null },
-          { title: '第12章', page: null }
-        ],
-        complete_kokkabai: [
-          { title: '第1章', page: 1 },
-          { title: '第2章', page: null },
-          { title: '第3章', page: null },
-          { title: '第4章', page: null }
-        ],
-        complete_chihou: [
-          { title: '第1章', page: 1 },
-          { title: '第2章', page: null },
-          { title: '第3章', page: null },
-          { title: '第4章', page: null },
-          { title: '第5章', page: null },
-          { title: '第6章', page: null }
-        ]
-      }
+      // 目次ジャンプの手動上書き設定（通常は空のままでOK：PDF内の「第1章」「第2章」等を自動検知します）
+      // 特定の科目だけ手動で目次を指定したい場合は以下のように追記できます：
+      // toc: { complete_souron: [ { title: '第1章 行政法の基本原理', page: 1 }, { title: '第2章 行政行為', page: 12 } ] }
+      toc: {}
     };
 
     // トップメニュー・完全版6分冊の両方からコースを検索するヘルパー
@@ -2447,8 +2423,8 @@
       activeStroke: null,
 
       cachedCourses: {},
-      pdfOutline: [],
-      tocLoadedForKey: null,
+      autoTocCache: {},
+      tocScanToken: 0,
 
       allAnnotationsCache: [],
       totalNoteCount: 0,
@@ -2464,7 +2440,8 @@
         lastBackupAt: null,
         firstAnnotationAt: null,
         reminderSnoozedUntil: 0,
-        pwaBannerDismissed: false
+        pwaBannerDismissed: false,
+        tocCacheByPdf: {}
       },
 
       unlockModalCourse: null,
@@ -2547,7 +2524,11 @@
       modalPwa: document.getElementById('modal-pwa'),
       modalToc: document.getElementById('modal-toc'),
       tocTitle: document.getElementById('toc-title'),
+      tocMetaRow: document.getElementById('toc-meta-row'),
       tocMetaNote: document.getElementById('toc-meta-note'),
+      btnTocRescan: document.getElementById('btn-toc-rescan'),
+      tocScanning: document.getElementById('toc-scanning'),
+      tocScanningText: document.getElementById('toc-scanning-text'),
       tocList: document.getElementById('toc-list'),
       tocEmpty: document.getElementById('toc-empty'),
       tocJumpInput: document.getElementById('toc-jump-input'),
@@ -2666,7 +2647,8 @@
         'lastBackupAt',
         'firstAnnotationAt',
         'reminderSnoozedUntil',
-        'pwaBannerDismissed'
+        'pwaBannerDismissed',
+        'tocCacheByPdf'
       ];
       for (const k of keys) {
         const rec = await dbGet('meta', k);
@@ -2677,6 +2659,9 @@
       }
       if (!state.meta.lastPageByPdf || typeof state.meta.lastPageByPdf !== 'object') {
         state.meta.lastPageByPdf = {};
+      }
+      if (!state.meta.tocCacheByPdf || typeof state.meta.tocCacheByPdf !== 'object') {
+        state.meta.tocCacheByPdf = {};
       }
       // 旧サンプルを指しているlastSessionがあれば自動クリア
       if (state.meta.lastSession && isLegacySampleKey(state.meta.lastSession.pdfKey)) {
@@ -3453,7 +3438,112 @@
       }
     }
 
-    // ==================== 目次ジャンプ機能（手動設定＋PDFしおり自動抽出） ====================
+    // ==================== 目次ジャンプ機能（章タイトル自動検知＋しおり＋手動上書き） ====================
+    const TOC_CACHE_VERSION = 1;
+
+    function parseJapaneseNumber(rawStr) {
+      const s = String(rawStr || '').normalize('NFKC').trim();
+      if (/^\d+$/.test(s)) {
+        const n = parseInt(s, 10);
+        return n > 0 ? n : null;
+      }
+      const digits = { '〇': 0, '零': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+      let total = 0;
+      let current = 0;
+      for (const ch of s) {
+        if (ch in digits) {
+          current = current * 10 + digits[ch];
+        } else if (ch === '十') {
+          total += (current === 0 ? 1 : current) * 10;
+          current = 0;
+        } else if (ch === '百') {
+          total += (current === 0 ? 1 : current) * 100;
+          current = 0;
+        } else {
+          return null;
+        }
+      }
+      total += current;
+      return total > 0 ? total : null;
+    }
+
+    function reconstructPageLines(textContent, viewport) {
+      const rawItems = [];
+      const fontSizeSamples = [];
+
+      for (const item of textContent.items) {
+        if (!item || typeof item.str !== 'string') continue;
+        const trimmed = item.str.trim();
+        if (!trimmed) continue;
+        const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+        const fontSize = Math.hypot(tx[2], tx[3]) || Math.abs(tx[0]) || 12;
+        const x = tx[4];
+        const y = tx[5];
+        const width = Math.max(0, (item.width || 0) * viewport.scale);
+        rawItems.push({ str: item.str, x, y, width, fontSize });
+        fontSizeSamples.push({ fontSize, weight: trimmed.length });
+      }
+
+      let medianFontSize = 11;
+      if (fontSizeSamples.length > 0) {
+        fontSizeSamples.sort((a, b) => a.fontSize - b.fontSize);
+        const totalWeight = fontSizeSamples.reduce((acc, s) => acc + s.weight, 0);
+        let accWeight = 0;
+        for (const s of fontSizeSamples) {
+          accWeight += s.weight;
+          if (accWeight >= totalWeight / 2) {
+            medianFontSize = s.fontSize;
+            break;
+          }
+        }
+      }
+
+      rawItems.sort((a, b) => a.y - b.y);
+
+      const lines = [];
+      for (const item of rawItems) {
+        let matchedLine = null;
+        for (let i = lines.length - 1; i >= 0; i--) {
+          const line = lines[i];
+          const tol = Math.max(4, Math.min(item.fontSize, line.fontSize) * 0.45);
+          if (Math.abs(item.y - line.y) <= tol) {
+            matchedLine = line;
+            break;
+          }
+          if (item.y - line.y > 40) break;
+        }
+        if (matchedLine) {
+          matchedLine.items.push(item);
+          if (item.fontSize > matchedLine.fontSize) matchedLine.fontSize = item.fontSize;
+        } else {
+          lines.push({ y: item.y, fontSize: item.fontSize, items: [item] });
+        }
+      }
+
+      const pageH = Math.max(1, viewport.height);
+      return lines.map(line => {
+        line.items.sort((a, b) => a.x - b.x);
+        let text = '';
+        let prevEnd = null;
+        for (const it of line.items) {
+          if (prevEnd !== null) {
+            const gap = it.x - prevEnd;
+            if (gap > Math.max(3, it.fontSize * 0.35) && !text.endsWith(' ') && !it.str.startsWith(' ')) {
+              text += ' ';
+            }
+          }
+          text += it.str;
+          prevEnd = it.x + it.width;
+        }
+        return {
+          text: text.replace(/\s+/g, ' ').trim(),
+          y: line.y,
+          yRatio: line.y / pageH,
+          fontSize: line.fontSize
+        };
+      }).filter(l => l.text.length > 0);
+    }
+
     async function resolvePdfDestPage(pdfDoc, dest) {
       try {
         if (!dest) return null;
@@ -3508,41 +3598,258 @@
       return results;
     }
 
-    async function getActiveTocData() {
-      const configured = (state.activeCourseId && APP_CONFIG.toc && Array.isArray(APP_CONFIG.toc[state.activeCourseId]))
-        ? APP_CONFIG.toc[state.activeCourseId]
-        : [];
-      const hasConfiguredPages = configured.some(
-        item => item && Number.isInteger(item.page) && item.page >= 2 && item.page <= state.totalPages
-      );
-      if (hasConfiguredPages) {
+    async function scanPdfChaptersAuto(pdfDoc, onProgress, scanToken) {
+      const totalPages = pdfDoc.numPages;
+      const chapterCandidates = [];
+      const articleMap = new Map();
+      const distinctChaptersByPage = new Map();
+
+      const LEADING_SYMBOL_RE = /^[■□◆◇●○★☆▶▷▸►▼▽・•※▎▍▌▋▊▉|｜【「『(（\[\s]+/;
+      const CHAPTER_JA_RE = /^第\s*([0-9]+|[〇零一二三四五六七八九十百]+)\s*章(.*)$/;
+      const CHAPTER_EN_RE = /^(?:CHAPTER|Chapter)\s*([0-9]+)(.*)$/;
+      const ARTICLE_JA_RE = /^第\s*([0-9]+|[〇零一二三四五六七八九十百]+)\s*条(.*)$/;
+      const BODY_PARTICLE_RE = /^(?:で|の|に|を|は|が|も|と|へ|や|か|から|まで|より|参照|にて|について|において|における|以降|以前|以下|以上|では|には|とは|だけ|ほど|など|および|及び|または|又は|、|。)/;
+      const DOTTED_TOC_RE = /(?:\.{3,}|…{2,}|・{3,}|─{3,}|＿{3,})\s*(?:[Pp]\.?\s*)?\d*\s*$/;
+
+      for (let p = 1; p <= totalPages; p++) {
+        if (scanToken !== state.tocScanToken) return null;
+        if (typeof onProgress === 'function') onProgress(p, totalPages);
+        if (p % 6 === 0) {
+          await new Promise(resolve => setTimeout(resolve, 0));
+          if (scanToken !== state.tocScanToken) return null;
+        }
+
+        let lines = [];
+        let medianFontSize = 11;
+        try {
+          const page = await pdfDoc.getPage(p);
+          const viewport = page.getViewport({ scale: 1.0 });
+          const textContent = await page.getTextContent();
+          lines = reconstructPageLines(textContent, viewport);
+
+          const sizes = lines.map(l => l.fontSize).sort((a, b) => a - b);
+          if (sizes.length > 0) medianFontSize = sizes[Math.floor(sizes.length / 2)];
+        } catch (e) {
+          continue;
+        }
+
+        const hasTocHeadingOnPage = lines.some(l => {
+          if (l.yRatio > 0.35) return false;
+          const compact = l.text.normalize('NFKC').replace(/[\s・•■◆●【】\[\]]+/g, '').toUpperCase();
+          return compact === '目次' || compact === 'もくじ' || compact === 'CONTENTS' || compact === 'INDEX';
+        });
+
+        for (let idx = 0; idx < lines.length; idx++) {
+          const line = lines[idx];
+          const norm = line.text.normalize('NFKC').trim();
+          if (!norm) continue;
+          const cleaned = norm.replace(LEADING_SYMBOL_RE, '');
+
+          // 1. 章タイトル検出（「第1章」「第一章」「Chapter 1」など）
+          let m = cleaned.match(CHAPTER_JA_RE);
+          let isEnChapter = false;
+          if (!m) {
+            m = cleaned.match(CHAPTER_EN_RE);
+            isEnChapter = !!m;
+          }
+
+          if (m) {
+            const chapterNum = parseJapaneseNumber(m[1]);
+            const restRaw = m[2] || '';
+            if (chapterNum && chapterNum <= 99) {
+              if (!isEnChapter && BODY_PARTICLE_RE.test(restRaw)) {
+                continue;
+              }
+              let subtitle = restRaw.replace(/^[\s\u3000：:・\-―—–／\/】」』)）\]|｜]+/, '').trim();
+              if (DOTTED_TOC_RE.test(subtitle)) continue;
+              if (hasTocHeadingOnPage && /\s+[Pp]?\.?\d+\s*$/.test(subtitle)) continue;
+              if (subtitle.length > 48 && /[。！？]$/.test(subtitle) && line.fontSize < medianFontSize * 1.15) {
+                continue;
+              }
+
+              // 「第1章」だけの単独行なら、直下の見出し行をサブタイトルとして結合
+              if (!subtitle && idx + 1 < lines.length) {
+                const nextLine = lines[idx + 1];
+                const vGap = nextLine.y - line.y;
+                const nextText = nextLine.text.normalize('NFKC').trim();
+                const nextCleaned = nextText.replace(LEADING_SYMBOL_RE, '');
+                if (
+                  vGap > 0 &&
+                  vGap <= Math.max(line.fontSize, nextLine.fontSize) * 3.6 &&
+                  nextText.length >= 2 &&
+                  nextText.length <= 44 &&
+                  !CHAPTER_JA_RE.test(nextCleaned) &&
+                  !CHAPTER_EN_RE.test(nextCleaned) &&
+                  !ARTICLE_JA_RE.test(nextCleaned) &&
+                  !/[。！？]$/.test(nextText)
+                ) {
+                  subtitle = nextText;
+                }
+              }
+
+              // 目次ページの末尾ページ番号を軽く除去
+              if (subtitle) {
+                subtitle = subtitle.replace(/\s*[・\.…]{2,}\s*\d+\s*$/, '').trim();
+              }
+
+              const prefix = isEnChapter ? `Chapter ${chapterNum}` : `第${chapterNum}章`;
+              let fullTitle = subtitle ? `${prefix}　${subtitle}` : prefix;
+              if (fullTitle.length > 46) fullTitle = fullTitle.slice(0, 45) + '…';
+
+              const isTinyHeaderOrFooter =
+                line.fontSize <= medianFontSize * 0.9 &&
+                (line.yRatio < 0.09 || line.yRatio > 0.91);
+
+              let score = 0;
+              if (line.fontSize >= medianFontSize * 1.15) score += 4;
+              if (line.fontSize >= medianFontSize * 1.35) score += 2;
+              if (line.yRatio < 0.45) score += 2;
+              if (subtitle.length > 0) score += 1;
+              if (isTinyHeaderOrFooter) score -= 5;
+              if (hasTocHeadingOnPage) score -= 6;
+
+              chapterCandidates.push({
+                chapterNum,
+                page: p,
+                y: line.y,
+                title: fullTitle,
+                score,
+                isTinyHeaderOrFooter
+              });
+
+              if (!distinctChaptersByPage.has(p)) distinctChaptersByPage.set(p, new Set());
+              distinctChaptersByPage.get(p).add(chapterNum);
+              continue;
+            }
+          }
+
+          // 2. 章がない条文PDF向けフォールバック（「第1条」「第一条」など）
+          if (articleMap.size < 150) {
+            const am = cleaned.match(ARTICLE_JA_RE);
+            if (am) {
+              const artNum = parseJapaneseNumber(am[1]);
+              const artRest = am[2] || '';
+              if (artNum && artNum <= 500 && !articleMap.has(artNum) && !BODY_PARTICLE_RE.test(artRest)) {
+                let artSub = artRest.replace(/^[\s\u3000：:・\-―—–／\/】」』)）\]|｜]+/, '').trim();
+                if (artSub.length > 26) artSub = artSub.slice(0, 25) + '…';
+                const artTitle = artSub ? `第${artNum}条　${artSub}` : `第${artNum}条`;
+                articleMap.set(artNum, { title: artTitle, page: p, y: line.y, depth: 0 });
+              }
+            }
+          }
+        }
+      }
+
+      if (scanToken !== state.tocScanToken) return null;
+
+      // 1ページに3つ以上の異なる章が並んでいるページは印刷された「目次ページ」とみなす
+      const tocPages = new Set();
+      if (totalPages >= 4) {
+        for (const [pageNo, numSet] of distinctChaptersByPage.entries()) {
+          if (numSet.size >= 3) tocPages.add(pageNo);
+        }
+      }
+
+      if (chapterCandidates.length > 0) {
+        const byChapter = new Map();
+        for (const cand of chapterCandidates) {
+          if (!byChapter.has(cand.chapterNum)) byChapter.set(cand.chapterNum, []);
+          byChapter.get(cand.chapterNum).push(cand);
+        }
+
+        const picked = [];
+        for (const [, list] of byChapter.entries()) {
+          const nonToc = list.filter(c => !tocPages.has(c.page));
+          const pool = nonToc.length > 0 ? nonToc : list;
+          const maxScore = Math.max(...pool.map(c => c.score));
+
+          // 最高スコア付近の候補のうち、最も早いページに出現する見出しを採用
+          const strongPool = pool.filter(c => c.score >= maxScore - 2 && !c.isTinyHeaderOrFooter);
+          const finalPool = strongPool.length > 0 ? strongPool : pool;
+          finalPool.sort((a, b) => (a.page - b.page) || (a.y - b.y));
+          picked.push({
+            title: finalPool[0].title,
+            page: finalPool[0].page,
+            y: finalPool[0].y,
+            depth: 0
+          });
+        }
+
+        picked.sort((a, b) => (a.page - b.page) || (a.y - b.y));
         return {
-          source: 'config',
-          items: configured
-            .filter(item => item && typeof item.title === 'string' && item.title.trim())
-            .map(item => ({
-              title: item.title.trim(),
-              page: (Number.isInteger(item.page) && item.page >= 1 && item.page <= state.totalPages) ? item.page : null,
-              depth: 0
-            }))
+          version: TOC_CACHE_VERSION,
+          source: 'auto_chapter',
+          items: picked.map(({ title, page, depth }) => ({ title, page, depth }))
         };
       }
 
-      if (state.tocLoadedForKey !== state.pdfKey) {
-        state.pdfOutline = await extractPdfOutline(state.pdfDoc);
-        state.tocLoadedForKey = state.pdfKey;
+      // 章が見つからない場合はPDF内蔵しおり（アウトライン）を確認
+      const outlineItems = await extractPdfOutline(pdfDoc);
+      if (scanToken !== state.tocScanToken) return null;
+      if (outlineItems.length > 0) {
+        return { version: TOC_CACHE_VERSION, source: 'outline', items: outlineItems };
       }
 
-      if (state.pdfOutline.length > 0) {
-        return { source: 'outline', items: state.pdfOutline };
+      // それでもなければ条文番号（「第1条」等）にフォールバック
+      if (articleMap.size > 0) {
+        const arts = [...articleMap.values()].sort((a, b) => (a.page - b.page) || (a.y - b.y));
+        return {
+          version: TOC_CACHE_VERSION,
+          source: 'auto_article',
+          items: arts.map(({ title, page, depth }) => ({ title, page, depth }))
+        };
       }
 
-      return { source: 'none', items: [] };
+      return { version: TOC_CACHE_VERSION, source: 'none', items: [] };
     }
 
-    async function openTocModal() {
+    async function getActiveTocData(forceRescan = false, onProgress = null, scanToken = 0) {
+      // 1. APP_CONFIG.toc に手動設定がある場合は最優先
+      const configured = (state.activeCourseId && APP_CONFIG.toc && Array.isArray(APP_CONFIG.toc[state.activeCourseId]))
+        ? APP_CONFIG.toc[state.activeCourseId]
+        : [];
+      const validConfigured = configured.filter(
+        item => item && typeof item.title === 'string' && item.title.trim() && Number.isInteger(item.page) && item.page >= 1 && item.page <= state.totalPages
+      );
+      if (validConfigured.length > 0) {
+        return {
+          source: 'config',
+          items: validConfigured.map(item => ({
+            title: item.title.trim(),
+            page: item.page,
+            depth: 0
+          }))
+        };
+      }
+
+      // 2. キャッシュ確認（メモリ → IndexedDB）
+      if (!forceRescan && state.pdfKey) {
+        const memCached = state.autoTocCache[state.pdfKey];
+        if (memCached && memCached.version === TOC_CACHE_VERSION) {
+          return memCached;
+        }
+        const dbCached = state.meta.tocCacheByPdf && state.meta.tocCacheByPdf[state.pdfKey];
+        if (dbCached && dbCached.version === TOC_CACHE_VERSION && Array.isArray(dbCached.items)) {
+          state.autoTocCache[state.pdfKey] = dbCached;
+          return dbCached;
+        }
+      }
+
+      // 3. PDFテキスト全ページから「第1章」「第2章」等を自動スキャン
+      const scanned = await scanPdfChaptersAuto(state.pdfDoc, onProgress, scanToken);
+      if (!scanned) return null;
+
+      if (state.pdfKey) {
+        state.autoTocCache[state.pdfKey] = scanned;
+        state.meta.tocCacheByPdf[state.pdfKey] = scanned;
+        await saveMeta('tocCacheByPdf', state.meta.tocCacheByPdf);
+      }
+      return scanned;
+    }
+
+    async function openTocModal(forceRescan = false) {
       if (!state.pdfDoc) return;
-      trackEvent('open_toc', { course_id: state.activeCourseId || 'custom' });
+      trackEvent('open_toc', { course_id: state.activeCourseId || 'custom', rescan: !!forceRescan });
 
       const activeCourse = findCourseById(state.activeCourseId);
       dom.tocTitle.textContent = activeCourse
@@ -3554,23 +3861,51 @@
       dom.tocJumpMax.textContent = `/ ${state.totalPages}`;
 
       dom.tocList.innerHTML = '';
-      dom.tocMetaNote.classList.add('hidden');
+      dom.tocMetaRow.classList.add('hidden');
       dom.tocList.classList.add('hidden');
       dom.tocEmpty.classList.add('hidden');
+      dom.tocScanning.classList.add('hidden');
       dom.modalToc.classList.add('open');
 
-      const tocData = await getActiveTocData();
+      const myToken = ++state.tocScanToken;
+      const hasCache = !forceRescan && state.pdfKey && (
+        (state.autoTocCache[state.pdfKey] && state.autoTocCache[state.pdfKey].version === TOC_CACHE_VERSION) ||
+        (state.meta.tocCacheByPdf && state.meta.tocCacheByPdf[state.pdfKey] && state.meta.tocCacheByPdf[state.pdfKey].version === TOC_CACHE_VERSION)
+      );
+
+      if (!hasCache) {
+        dom.tocScanningText.textContent = `章タイトルを自動検出中... (1 / ${state.totalPages} ページ)`;
+        dom.tocScanning.classList.remove('hidden');
+      }
+
+      const tocData = await getActiveTocData(forceRescan, (cur, total) => {
+        if (myToken === state.tocScanToken) {
+          dom.tocScanningText.textContent = `章タイトルを自動検出中... (${cur} / ${total} ページ)`;
+        }
+      }, myToken);
+
+      if (!tocData || myToken !== state.tocScanToken) return;
+      dom.tocScanning.classList.add('hidden');
+
       if (tocData.items.length === 0) {
+        dom.tocMetaNote.textContent = '自動検出された見出しはありませんでした。';
+        dom.tocMetaRow.classList.remove('hidden');
         dom.tocEmpty.textContent =
-          'この教材には目次（しおり）がまだ登録されていません。下の「ページ番号で移動」からご希望のページへ移動できます。';
+          '「第1章」などの章見出しが見つかりませんでした。下の「ページ番号で移動」からご希望のページへ移動できます。';
         dom.tocEmpty.classList.remove('hidden');
         return;
       }
 
-      dom.tocMetaNote.textContent = tocData.source === 'outline'
-        ? 'PDFに埋め込まれている目次（しおり）を表示しています。'
-        : '章をタップすると開始ページへ移動します。';
-      dom.tocMetaNote.classList.remove('hidden');
+      if (tocData.source === 'auto_chapter') {
+        dom.tocMetaNote.textContent = `全${tocData.items.length}章を自動検出しました（タップで移動）`;
+      } else if (tocData.source === 'auto_article') {
+        dom.tocMetaNote.textContent = `条文見出し（${tocData.items.length}件）を自動検出しました`;
+      } else if (tocData.source === 'outline') {
+        dom.tocMetaNote.textContent = 'PDFに埋め込まれている目次（しおり）を表示しています';
+      } else {
+        dom.tocMetaNote.textContent = '章をタップすると開始ページへ移動します';
+      }
+      dom.tocMetaRow.classList.remove('hidden');
 
       let activeIdx = -1;
       for (let i = 0; i < tocData.items.length; i++) {
@@ -3597,25 +3932,18 @@
 
         const pageSpan = document.createElement('span');
         pageSpan.className = 'toc-item-page';
-        if (item.page !== null) {
-          pageSpan.textContent = `P.${item.page}`;
-        } else {
-          pageSpan.textContent = '準備中';
-          btn.disabled = true;
-        }
+        pageSpan.textContent = `P.${item.page}`;
 
         btn.appendChild(titleSpan);
         btn.appendChild(pageSpan);
 
-        if (item.page !== null) {
-          btn.addEventListener('click', async () => {
-            dom.modalToc.classList.remove('open');
-            const dir = item.page > state.currentPage ? 'next' : (item.page < state.currentPage ? 'prev' : undefined);
-            trackEvent('toc_jump', { course_id: state.activeCourseId || 'custom', page: item.page });
-            await goToPage(item.page, dir);
-            showToast(`${item.title}（${item.page}ページ目）へ移動しました`);
-          });
-        }
+        btn.addEventListener('click', async () => {
+          dom.modalToc.classList.remove('open');
+          const dir = item.page > state.currentPage ? 'next' : (item.page < state.currentPage ? 'prev' : undefined);
+          trackEvent('toc_jump', { course_id: state.activeCourseId || 'custom', page: item.page });
+          await goToPage(item.page, dir);
+          showToast(`${item.title}（${item.page}ページ目）へ移動しました`);
+        });
 
         dom.tocList.appendChild(btn);
       });
@@ -4119,8 +4447,7 @@
       state.pdfDoc = await loadingTask.promise;
       state.pdfKey = `${name}_${size}`;
       state.totalPages = state.pdfDoc.numPages;
-      state.pdfOutline = [];
-      state.tocLoadedForKey = null;
+      state.tocScanToken++;
 
       const savedPage = state.meta.lastPageByPdf[state.pdfKey] || startPage;
       state.currentPage = Math.min(Math.max(1, savedPage), state.totalPages);
@@ -4650,7 +4977,8 @@
 
     // ビューア操作
     dom.modeTabs.forEach(tab => tab.addEventListener('click', () => setToolMode(tab.dataset.mode)));
-    dom.btnOpenToc.addEventListener('click', openTocModal);
+    dom.btnOpenToc.addEventListener('click', () => openTocModal(false));
+    dom.btnTocRescan.addEventListener('click', () => openTocModal(true));
     dom.btnTocJumpGo.addEventListener('click', handleTocQuickJump);
     dom.tocJumpInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') handleTocQuickJump();
