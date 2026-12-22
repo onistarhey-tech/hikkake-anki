@@ -1465,6 +1465,165 @@
       opacity: 1;
     }
 
+    /* ==================== 目次ジャンプボタン・モーダル ==================== */
+    .btn-sub-toc {
+      border-color: rgba(245, 184, 0, 0.6);
+      background: rgba(245, 184, 0, 0.16);
+      color: #fef3c7;
+    }
+
+    .btn-sub-toc:hover {
+      background: rgba(245, 184, 0, 0.3);
+      border-color: var(--gold);
+    }
+
+    .toc-meta-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 52dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .toc-item {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .toc-item:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--navy);
+    }
+
+    .toc-item.nested {
+      padding-left: 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .toc-item.active {
+      background: #eff6ff;
+      border-color: var(--navy);
+      border-left: 4px solid var(--navy);
+    }
+
+    .toc-item:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #f8fafc;
+    }
+
+    .toc-item-title {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .toc-item-page {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toc-item.active .toc-item-page {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .toc-empty {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #475569;
+      text-align: center;
+    }
+
+    .toc-quick-jump {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .toc-quick-jump-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toc-quick-input {
+      width: 58px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+    }
+
+    .btn-toc-go {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-toc-go:hover {
+      background: var(--navy-light);
+    }
+
     @media (max-width: 640px) {
       .brand-img { height: 28px; max-width: 126px; }
       .btn-header { font-size: 11px; padding: 5px 6px; }
@@ -1537,6 +1696,7 @@
           <button type="button" class="mode-tab" data-mode="note">付箋</button>
           <button type="button" class="mode-tab" data-mode="draw">手書き</button>
         </div>
+        <button type="button" id="btn-open-toc" class="btn-sub btn-sub-toc" aria-label="目次を開く">📑 目次</button>
         <span id="progress-pill" class="progress-pill">めくり: 0 / 0</span>
         <button type="button" id="btn-reset-all" class="btn-sub btn-sub-reset hidden">全リセット</button>
       </div>
@@ -1862,6 +2022,31 @@
     </div>
   </div>
 
+  <!-- ==================== 目次ジャンプモーダル ==================== -->
+  <div id="modal-toc" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="toc-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="toc-title" class="modal-title">📑 目次ジャンプ</h2>
+        <button type="button" class="btn-close" data-close="modal-toc" aria-label="閉じる">×</button>
+      </div>
+
+      <p id="toc-meta-note" class="toc-meta-note hidden"></p>
+      <div id="toc-list" class="toc-list hidden"></div>
+      <div id="toc-empty" class="toc-empty hidden"></div>
+
+      <div class="toc-quick-jump">
+        <span>ページ番号で移動</span>
+        <div class="toc-quick-jump-controls">
+          <input type="number" id="toc-jump-input" class="toc-quick-input" min="1" value="1" aria-label="移動先ページ番号" />
+          <span id="toc-jump-max">/ 1</span>
+          <button type="button" id="btn-toc-jump-go" class="btn-toc-go">移動</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" data-close="modal-toc">閉じる</button>
+    </div>
+  </div>
+
   <!-- ==================== 確認・エラーメッセージ用カスタムモーダル ==================== -->
   <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-box">
@@ -1990,7 +2175,84 @@
           packId: 'complete2027',
           paths: ['./pdfs/chihou.pdf.enc', './chihou.pdf.enc', 'pdfs/chihou.pdf.enc', 'chihou.pdf.enc']
         }
-      ]
+      ],
+
+      // 目次ジャンプ設定（完全版6分冊：各章の開始ページ番号を半角数字で設定）
+      // ※ page が null の章は未設定扱いとなります。
+      // ※ 1つでも 2 ページ目以上の設定があると手動目次が優先され、未設定時はPDF内蔵のしおり（目次）を自動読み込みします。
+      // ※ 条文PDF（tetsuzuki / fufuku / soshou / kokubai）にも同じ形式で追記できます。
+      toc: {
+        complete_souron: [
+          { title: '第1章', page: 1 },
+          { title: '第2章', page: null },
+          { title: '第3章', page: null },
+          { title: '第4章', page: null },
+          { title: '第5章', page: null },
+          { title: '第6章', page: null },
+          { title: '第7章', page: null },
+          { title: '第8章', page: null },
+          { title: '第9章', page: null },
+          { title: '第10章', page: null },
+          { title: '第11章', page: null },
+          { title: '第12章', page: null }
+        ],
+        complete_tetsudukihou: [
+          { title: '第1章', page: 1 },
+          { title: '第2章', page: null },
+          { title: '第3章', page: null },
+          { title: '第4章', page: null },
+          { title: '第5章', page: null },
+          { title: '第6章', page: null },
+          { title: '第7章', page: null },
+          { title: '第8章', page: null },
+          { title: '第9章', page: null },
+          { title: '第10章', page: null },
+          { title: '第11章', page: null },
+          { title: '第12章', page: null }
+        ],
+        complete_huhukuhou: [
+          { title: '第1章', page: 1 },
+          { title: '第2章', page: null },
+          { title: '第3章', page: null },
+          { title: '第4章', page: null },
+          { title: '第5章', page: null },
+          { title: '第6章', page: null },
+          { title: '第7章', page: null },
+          { title: '第8章', page: null },
+          { title: '第9章', page: null },
+          { title: '第10章', page: null },
+          { title: '第11章', page: null },
+          { title: '第12章', page: null }
+        ],
+        complete_jikensoshouhou: [
+          { title: '第1章', page: 1 },
+          { title: '第2章', page: null },
+          { title: '第3章', page: null },
+          { title: '第4章', page: null },
+          { title: '第5章', page: null },
+          { title: '第6章', page: null },
+          { title: '第7章', page: null },
+          { title: '第8章', page: null },
+          { title: '第9章', page: null },
+          { title: '第10章', page: null },
+          { title: '第11章', page: null },
+          { title: '第12章', page: null }
+        ],
+        complete_kokkabai: [
+          { title: '第1章', page: 1 },
+          { title: '第2章', page: null },
+          { title: '第3章', page: null },
+          { title: '第4章', page: null }
+        ],
+        complete_chihou: [
+          { title: '第1章', page: 1 },
+          { title: '第2章', page: null },
+          { title: '第3章', page: null },
+          { title: '第4章', page: null },
+          { title: '第5章', page: null },
+          { title: '第6章', page: null }
+        ]
+      }
     };
 
     // トップメニュー・完全版6分冊の両方からコースを検索するヘルパー
@@ -2185,6 +2447,8 @@
       activeStroke: null,
 
       cachedCourses: {},
+      pdfOutline: [],
+      tocLoadedForKey: null,
 
       allAnnotationsCache: [],
       totalNoteCount: 0,
@@ -2222,6 +2486,7 @@
       btnRemLater: document.getElementById('btn-rem-later'),
       subBar: document.getElementById('sub-bar'),
       modeTabs: document.querySelectorAll('.mode-tab'),
+      btnOpenToc: document.getElementById('btn-open-toc'),
       progressPill: document.getElementById('progress-pill'),
       btnResetAll: document.getElementById('btn-reset-all'),
       btnZoomOut: document.getElementById('btn-zoom-out'),
@@ -2280,6 +2545,14 @@
       btnChooseRestoreFile: document.getElementById('btn-choose-restore-file'),
       btnChooseRestoreAny: document.getElementById('btn-choose-restore-any'),
       modalPwa: document.getElementById('modal-pwa'),
+      modalToc: document.getElementById('modal-toc'),
+      tocTitle: document.getElementById('toc-title'),
+      tocMetaNote: document.getElementById('toc-meta-note'),
+      tocList: document.getElementById('toc-list'),
+      tocEmpty: document.getElementById('toc-empty'),
+      tocJumpInput: document.getElementById('toc-jump-input'),
+      tocJumpMax: document.getElementById('toc-jump-max'),
+      btnTocJumpGo: document.getElementById('btn-toc-jump-go'),
       modalConfirm: document.getElementById('modal-confirm'),
       confirmTitle: document.getElementById('confirm-title'),
       confirmMessage: document.getElementById('confirm-message'),
@@ -3180,6 +3453,194 @@
       }
     }
 
+    // ==================== 目次ジャンプ機能（手動設定＋PDFしおり自動抽出） ====================
+    async function resolvePdfDestPage(pdfDoc, dest) {
+      try {
+        if (!dest) return null;
+        const resolved = typeof dest === 'string'
+          ? await pdfDoc.getDestination(dest)
+          : dest;
+        if (!Array.isArray(resolved) || resolved.length === 0) return null;
+        const ref = resolved[0];
+        if (typeof ref === 'number' && Number.isInteger(ref)) {
+          return ref + 1;
+        }
+        if (ref && typeof ref === 'object') {
+          const pageIdx = await pdfDoc.getPageIndex(ref);
+          if (typeof pageIdx === 'number' && pageIdx >= 0) {
+            return pageIdx + 1;
+          }
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    async function extractPdfOutline(pdfDoc) {
+      const results = [];
+      if (!pdfDoc || typeof pdfDoc.getOutline !== 'function') return results;
+      try {
+        const outline = await pdfDoc.getOutline();
+        if (!Array.isArray(outline) || outline.length === 0) return results;
+
+        const walk = async (items, depth) => {
+          if (!Array.isArray(items) || depth > 2) return;
+          for (const item of items) {
+            if (results.length >= 300) return;
+            const title = (item && item.title ? String(item.title) : '').trim();
+            if (title) {
+              const page = await resolvePdfDestPage(pdfDoc, item.dest);
+              if (page && page >= 1 && page <= state.totalPages) {
+                results.push({ title, page, depth });
+              }
+            }
+            if (item && Array.isArray(item.items) && item.items.length > 0) {
+              await walk(item.items, depth + 1);
+            }
+          }
+        };
+
+        await walk(outline, 0);
+      } catch (e) {
+        return [];
+      }
+      return results;
+    }
+
+    async function getActiveTocData() {
+      const configured = (state.activeCourseId && APP_CONFIG.toc && Array.isArray(APP_CONFIG.toc[state.activeCourseId]))
+        ? APP_CONFIG.toc[state.activeCourseId]
+        : [];
+      const hasConfiguredPages = configured.some(
+        item => item && Number.isInteger(item.page) && item.page >= 2 && item.page <= state.totalPages
+      );
+      if (hasConfiguredPages) {
+        return {
+          source: 'config',
+          items: configured
+            .filter(item => item && typeof item.title === 'string' && item.title.trim())
+            .map(item => ({
+              title: item.title.trim(),
+              page: (Number.isInteger(item.page) && item.page >= 1 && item.page <= state.totalPages) ? item.page : null,
+              depth: 0
+            }))
+        };
+      }
+
+      if (state.tocLoadedForKey !== state.pdfKey) {
+        state.pdfOutline = await extractPdfOutline(state.pdfDoc);
+        state.tocLoadedForKey = state.pdfKey;
+      }
+
+      if (state.pdfOutline.length > 0) {
+        return { source: 'outline', items: state.pdfOutline };
+      }
+
+      return { source: 'none', items: [] };
+    }
+
+    async function openTocModal() {
+      if (!state.pdfDoc) return;
+      trackEvent('open_toc', { course_id: state.activeCourseId || 'custom' });
+
+      const activeCourse = findCourseById(state.activeCourseId);
+      dom.tocTitle.textContent = activeCourse
+        ? `📑 目次｜${activeCourse.title}`
+        : '📑 目次ジャンプ';
+
+      dom.tocJumpInput.value = state.currentPage;
+      dom.tocJumpInput.max = state.totalPages;
+      dom.tocJumpMax.textContent = `/ ${state.totalPages}`;
+
+      dom.tocList.innerHTML = '';
+      dom.tocMetaNote.classList.add('hidden');
+      dom.tocList.classList.add('hidden');
+      dom.tocEmpty.classList.add('hidden');
+      dom.modalToc.classList.add('open');
+
+      const tocData = await getActiveTocData();
+      if (tocData.items.length === 0) {
+        dom.tocEmpty.textContent =
+          'この教材には目次（しおり）がまだ登録されていません。下の「ページ番号で移動」からご希望のページへ移動できます。';
+        dom.tocEmpty.classList.remove('hidden');
+        return;
+      }
+
+      dom.tocMetaNote.textContent = tocData.source === 'outline'
+        ? 'PDFに埋め込まれている目次（しおり）を表示しています。'
+        : '章をタップすると開始ページへ移動します。';
+      dom.tocMetaNote.classList.remove('hidden');
+
+      let activeIdx = -1;
+      for (let i = 0; i < tocData.items.length; i++) {
+        const p = tocData.items[i].page;
+        if (p !== null && p <= state.currentPage) {
+          activeIdx = i;
+        }
+      }
+
+      let activeBtnEl = null;
+      tocData.items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toc-item';
+        if (item.depth > 0) btn.classList.add('nested');
+        if (idx === activeIdx) {
+          btn.classList.add('active');
+          activeBtnEl = btn;
+        }
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'toc-item-title';
+        titleSpan.textContent = item.title;
+
+        const pageSpan = document.createElement('span');
+        pageSpan.className = 'toc-item-page';
+        if (item.page !== null) {
+          pageSpan.textContent = `P.${item.page}`;
+        } else {
+          pageSpan.textContent = '準備中';
+          btn.disabled = true;
+        }
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(pageSpan);
+
+        if (item.page !== null) {
+          btn.addEventListener('click', async () => {
+            dom.modalToc.classList.remove('open');
+            const dir = item.page > state.currentPage ? 'next' : (item.page < state.currentPage ? 'prev' : undefined);
+            trackEvent('toc_jump', { course_id: state.activeCourseId || 'custom', page: item.page });
+            await goToPage(item.page, dir);
+            showToast(`${item.title}（${item.page}ページ目）へ移動しました`);
+          });
+        }
+
+        dom.tocList.appendChild(btn);
+      });
+
+      dom.tocList.classList.remove('hidden');
+      if (activeBtnEl && typeof activeBtnEl.scrollIntoView === 'function') {
+        setTimeout(() => {
+          try { activeBtnEl.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        }, 40);
+      }
+    }
+
+    async function handleTocQuickJump() {
+      if (!state.pdfDoc) return;
+      const target = Number(dom.tocJumpInput.value);
+      if (!Number.isFinite(target) || target < 1) {
+        showToast('有効なページ番号を入力してください');
+        return;
+      }
+      const clamped = Math.min(Math.max(1, Math.floor(target)), state.totalPages);
+      const dir = clamped > state.currentPage ? 'next' : (clamped < state.currentPage ? 'prev' : undefined);
+      dom.modalToc.classList.remove('open');
+      await goToPage(clamped, dir);
+    }
+
     // ==================== 画面・モード切替 ====================
     function showMenuScreen(tab = 'main') {
       state.view = 'menu';
@@ -3658,6 +4119,8 @@
       state.pdfDoc = await loadingTask.promise;
       state.pdfKey = `${name}_${size}`;
       state.totalPages = state.pdfDoc.numPages;
+      state.pdfOutline = [];
+      state.tocLoadedForKey = null;
 
       const savedPage = state.meta.lastPageByPdf[state.pdfKey] || startPage;
       state.currentPage = Math.min(Math.max(1, savedPage), state.totalPages);
@@ -4187,6 +4650,11 @@
 
     // ビューア操作
     dom.modeTabs.forEach(tab => tab.addEventListener('click', () => setToolMode(tab.dataset.mode)));
+    dom.btnOpenToc.addEventListener('click', openTocModal);
+    dom.btnTocJumpGo.addEventListener('click', handleTocQuickJump);
+    dom.tocJumpInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleTocQuickJump();
+    });
     dom.btnPrev.addEventListener('click', () => goToPage(state.currentPage - 1));
     dom.btnNext.addEventListener('click', () => goToPage(state.currentPage + 1));
     dom.pageInput.addEventListener('keydown', (e) => {
