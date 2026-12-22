@@ -2,8 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+
+  <!-- PWA・アプリアイコン設定 -->
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -13,6 +15,18 @@
   <meta name="apple-mobile-web-app-title" content="条文×ひっかけ攻略" />
   <title>行政書士 条文×ひっかけ攻略｜デジタル暗記リーダー</title>
 
+  <!-- ▼ GA4 計測タグを貼る場合はここに挿入してください ▼ -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <!-- ▲ GA4 計測タグここまで ▲ -->
+
   <!-- PDF.js (CDN 3.11.174) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -20,9 +34,9 @@
     :root {
       --navy: #0d2249;
       --navy-light: #183770;
-      --crimson: #cc0000;
-      --crimson-dark: #a30000;
-      --yellow: #f5b800;
+      --crimson: #c8102e;
+      --crimson-dark: #9e0c24;
+      --gold: #f5b800;
       --bg-app: #f8fafc;
       --bg-viewer: #e2e8f0;
       --surface: #ffffff;
@@ -74,11 +88,12 @@
       align-items: center;
       min-width: 0;
       flex: 1;
+      cursor: pointer;
     }
 
     .brand-img {
-      height: 38px;
-      max-width: 230px;
+      height: 36px;
+      max-width: 190px;
       object-fit: contain;
       display: block;
     }
@@ -92,7 +107,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -103,12 +118,12 @@
       color: var(--navy);
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       transition: background 0.15s, border-color 0.15s;
       white-space: nowrap;
     }
@@ -118,18 +133,124 @@
       border-color: var(--navy);
     }
 
-    .btn-header.danger {
-      color: var(--crimson);
-      border-color: #fecaca;
-    }
-
-    .btn-header.danger:hover {
-      background: #fef2f2;
-      border-color: var(--crimson);
-    }
-
-    .btn-header.hidden {
+    /* ==================== 初回「ホーム画面に追加」バナー ==================== */
+    .pwa-banner {
+      flex-shrink: 0;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      color: var(--navy);
+      padding: 7px 12px;
       display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 29;
+    }
+
+    .pwa-banner.visible {
+      display: flex;
+    }
+
+    .pwa-banner-text {
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .pwa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-pwa-guide {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pwa-dismiss {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* ==================== 控え保存リマインダー通知バー ==================== */
+    .reminder-bar {
+      flex-shrink: 0;
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #78350f;
+      padding: 7px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 28;
+    }
+
+    .reminder-bar.visible {
+      display: flex;
+    }
+
+    .reminder-text {
+      flex: 1;
+      min-width: 190px;
+      line-height: 1.4;
+    }
+
+    .reminder-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-rem-save {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-rem-later {
+      appearance: none;
+      border: 1px solid #fcd34d;
+      background: #ffffff;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
     }
 
     /* ==================== 上部サブバー（モード切替・進捗・ズーム） ==================== */
@@ -316,102 +437,224 @@
       color: #ffffff;
     }
 
-    /* ==================== 初期アップロード画面 ==================== */
-    .upload-screen {
+    /* ==================== 教材・科目メニュー画面 ==================== */
+    .menu-screen {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
+      padding: 20px 14px 36px;
       background: var(--bg-app);
     }
 
-    .upload-screen.hidden {
+    .menu-screen.hidden {
       display: none;
     }
 
-    .upload-card {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface);
-      border: 2px dashed var(--border);
-      border-radius: 20px;
-      padding: 32px 22px;
+    .menu-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .menu-hero {
       text-align: center;
-      box-shadow: 0 10px 25px rgba(13, 34, 73, 0.06);
-      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 18px;
     }
 
-    .upload-card.drag-over {
-      border-color: var(--crimson);
-      background: #fff5f5;
-    }
-
-    .upload-logo-wrap {
+    .menu-logo-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 10px;
     }
 
-    .upload-logo-img {
-      height: 54px;
+    .menu-logo-img {
+      height: 48px;
       max-width: 100%;
       object-fit: contain;
     }
 
-    .btn-primary {
-      appearance: none;
-      border: none;
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 13px 24px;
-      border-radius: 12px;
-      cursor: pointer;
-      width: 100%;
-      max-width: 300px;
-      box-shadow: 0 4px 12px rgba(13, 34, 73, 0.2);
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-light);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .upload-divider {
-      margin: 18px 0 14px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .btn-secondary {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #f8fafc;
+    .menu-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
       color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 11px 20px;
-      border-radius: 12px;
-      cursor: pointer;
-      width: 100%;
-      max-width: 300px;
-      margin-bottom: 10px;
-      transition: background 0.15s;
     }
 
-    .btn-secondary:hover {
+    .menu-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(13, 34, 73, 0.05);
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+      text-align: left;
+    }
+
+    .subject-card:hover {
+      border-color: var(--navy);
+      box-shadow: 0 5px 14px rgba(13, 34, 73, 0.1);
+    }
+
+    .subject-card:active {
+      transform: scale(0.99);
+    }
+
+    .subject-card.unlocked {
+      border-left: 5px solid var(--navy);
+    }
+
+    .subject-card.is-free {
+      border-left: 5px solid #059669;
+    }
+
+    .subject-card.locked {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .subject-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .subject-card.is-free .subject-icon {
+      background: #ecfdf5;
+    }
+
+    .subject-card.unlocked:not(.is-free) .subject-icon {
+      background: #eff6ff;
+    }
+
+    .subject-card.locked .subject-icon {
       background: #e2e8f0;
     }
 
-    /* ==================== PDFビューア領域（確実な縦横スクロール） ==================== */
+    .subject-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subject-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .subject-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .subject-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-free {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-ready {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-lock {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .subject-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .subject-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .subject-arrow {
+      font-size: 16px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    /* 前回の続きから再開カード */
+    .resume-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(13, 34, 73, 0.22);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .resume-card:active {
+      transform: scale(0.99);
+    }
+
+    .resume-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .resume-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .resume-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ==================== PDFビューア領域 ==================== */
     .viewer-viewport {
       flex: 1;
       min-height: 0;
@@ -442,7 +685,45 @@
       border-radius: 6px;
       overflow: hidden;
       line-height: 0;
+      will-change: transform, opacity;
     }
+
+    @keyframes slideInFromRight {
+      from { transform: translateX(32px); opacity: 0.55; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideInFromLeft {
+      from { transform: translateX(-32px); opacity: 0.55; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+    .canvas-stage.anim-next {
+      animation: slideInFromRight 0.22s ease-out;
+    }
+    .canvas-stage.anim-prev {
+      animation: slideInFromLeft 0.22s ease-out;
+    }
+
+    .swipe-pill {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(13, 34, 73, 0.88);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s;
+      z-index: 45;
+      white-space: nowrap;
+    }
+
+    .swipe-pill.left { left: 14px; }
+    .swipe-pill.right { right: 14px; }
+    .swipe-pill.show { opacity: 1; }
 
     #pdf-canvas {
       display: block;
@@ -531,7 +812,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* 起動時復元オーバーレイ */
     .boot-loader {
       position: fixed;
       inset: 0;
@@ -551,7 +831,7 @@
       display: flex;
     }
 
-    /* ==================== 下部操作バー ==================== */
+    /* ==================== 下部固定操作バー ==================== */
     .bottom-bar {
       flex-shrink: 0;
       background: var(--surface);
@@ -648,18 +928,18 @@
 
     .btn-peek {
       background: #fef3c7;
-      border-color: var(--yellow);
+      border-color: var(--gold);
       color: #78350f;
       padding: 0 13px;
       -webkit-touch-callout: none;
     }
 
     .btn-peek.peeking {
-      background: var(--yellow);
+      background: var(--gold);
       color: #0f172a;
     }
 
-    /* ==================== モーダル ==================== */
+    /* ==================== モーダル共通 ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -677,7 +957,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--surface);
       border-radius: 18px;
       padding: 20px;
@@ -715,6 +995,140 @@
       cursor: pointer;
     }
 
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(13, 34, 73, 0.2);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+    }
+
+    /* ロック解除モーダル専用 */
+    .unlock-lead {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .unlock-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .unlock-code-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .unlock-code-input:focus {
+      border-color: var(--navy);
+    }
+
+    .unlock-code-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -4px;
+      line-height: 1.4;
+    }
+
+    .btn-unlock-submit {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(13, 34, 73, 0.2);
+    }
+
+    .btn-unlock-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .unlock-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--crimson);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .unlock-error.visible {
+      display: block;
+    }
+
+    .unlock-divider {
+      margin: 8px 0 2px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-buy-base {
+      appearance: none;
+      border: none;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+    }
+
+    .btn-buy-base:hover {
+      background: var(--crimson-dark);
+    }
+
+    /* ガイド・バックアップモーダル用 */
     .guide-section {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -735,6 +1149,131 @@
       font-size: 13px;
       line-height: 1.7;
       color: #334155;
+    }
+
+    .backup-info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .backup-stats {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .backup-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-backup-main {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(13, 34, 73, 0.18);
+    }
+
+    .btn-backup-sub {
+      appearance: none;
+      border: 1px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-backup-sub:hover {
+      background: #f1f5f9;
+    }
+
+    .device-tabs {
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .device-tab {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .device-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .device-guide-panel {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .device-guide-panel.active {
+      display: block;
+    }
+
+    .device-guide-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .device-guide-tip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #78350f;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* 付箋モーダル用 */
@@ -830,11 +1369,6 @@
       margin-right: auto;
     }
 
-    .btn-danger.hidden {
-      display: none;
-    }
-
-    /* トースト通知 */
     .toast {
       position: fixed;
       bottom: 70px;
@@ -852,6 +1386,9 @@
       transition: opacity 0.2s;
       z-index: 90;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -859,7 +1396,8 @@
     }
 
     @media (max-width: 640px) {
-      .brand-img { height: 32px; max-width: 170px; }
+      .brand-img { height: 28px; max-width: 126px; }
+      .btn-header { font-size: 11px; padding: 5px 6px; }
       .bottom-bar { justify-content: center; padding: 6px 8px; }
       .btn-ctrl { height: 36px; padding: 0 9px; font-size: 12px; }
       .page-jump-wrap { height: 36px; }
@@ -869,17 +1407,17 @@
 <body>
   <div class="app-container">
 
-    <!-- ==================== ヘッダー ==================== -->
+    <!-- ==================== ヘッダー（左：ロゴ / 右：教材・PDF読込・控え・アプリ化） ==================== -->
     <header class="app-header">
-      <div class="brand-area">
+      <div class="brand-area" id="brand-home-btn" title="教材・科目メニューを開く">
         <img
           src="logo.png"
           alt="行政書士 条文×ひっかけ攻略"
           class="brand-img"
-          onerror="this.style.display='none'; document.getElementById('header-fallback-logo').style.display='flex';"
+          onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='行政書士条文ひっかけ攻略.png';}else{this.style.display='none';document.getElementById('header-fallback-logo').style.display='flex';}"
         />
         <div id="header-fallback-logo" class="fallback-logo" aria-label="行政書士 条文×ひっかけ攻略">
-          <svg width="200" height="38" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="170" height="34" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8 22C16 18 28 19 34 24V50C28 46 16 45 8 49V22Z" stroke="#0d2249" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
             <path d="M60 22C52 18 40 19 34 24V50C40 46 52 45 60 49V22Z" stroke="#0d2249" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
             <line x1="15" y1="30" x2="27" y2="30" stroke="#0d2249" stroke-width="2.4" stroke-linecap="round"/>
@@ -888,7 +1426,7 @@
             <line x1="20" y1="8" x2="24" y2="15" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="30" y1="6" x2="31" y2="14" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
             <text x="72" y="27" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="20" font-weight="900" fill="#0d2249">行政書士 条文×</text>
-            <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#cc0000">ひっかけ</text>
+            <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#c8102e">ひっかけ</text>
             <text x="164" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#0d2249">攻略</text>
             <path d="M70 59L310 54L310 58L70 62Z" fill="#f5b800"/>
           </svg>
@@ -896,13 +1434,32 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btn-header-open" class="btn-header hidden">PDFを開く</button>
-        <button type="button" id="btn-header-clear" class="btn-header danger hidden" title="記憶したPDFをクリアして初期画面へ戻る">クリア</button>
-        <button type="button" id="btn-open-pwa" class="btn-header">アプリ化</button>
+        <button type="button" id="btn-open-menu" class="btn-header">📚 教材</button>
+        <button type="button" id="btn-header-pdf" class="btn-header">📂 PDF読込</button>
+        <button type="button" id="btn-open-backup" class="btn-header">💾 控え</button>
+        <button type="button" id="btn-open-pwa" class="btn-header">📱 アプリ化</button>
       </div>
     </header>
 
-    <!-- ==================== 上部サブバー ==================== -->
+    <!-- ==================== 初回「ホーム画面に追加」バナー ==================== -->
+    <div id="pwa-banner" class="pwa-banner" role="region" aria-label="ホーム画面に追加の案内">
+      <div class="pwa-banner-text">ホーム画面に追加するとアプリのように使えて、書き込みデータも消えにくくなります</div>
+      <div class="pwa-banner-actions">
+        <button type="button" id="btn-pwa-banner-guide" class="btn-pwa-guide">手順を見る</button>
+        <button type="button" id="btn-pwa-banner-close" class="btn-pwa-dismiss" aria-label="閉じる">×</button>
+      </div>
+    </div>
+
+    <!-- ==================== 控え保存5日リマインダーバー ==================== -->
+    <div id="reminder-bar" class="reminder-bar" role="status">
+      <div class="reminder-text">前回の控え保存から5日以上たちました。万が一に備えて控えを保存しませんか？</div>
+      <div class="reminder-actions">
+        <button type="button" id="btn-rem-save" class="btn-rem-save">今すぐ保存</button>
+        <button type="button" id="btn-rem-later" class="btn-rem-later">あとで</button>
+      </div>
+    </div>
+
+    <!-- ==================== 上部サブバー（モード切替・進捗・ズーム） ==================== -->
     <div id="sub-bar" class="sub-bar">
       <div class="sub-left">
         <div class="mode-tabs" role="tablist">
@@ -919,7 +1476,7 @@
           <button type="button" id="btn-zoom-out" class="btn-sub" aria-label="縮小">−</button>
           <span id="zoom-label" class="zoom-label">100%</span>
           <button type="button" id="btn-zoom-in" class="btn-sub" aria-label="拡大">＋</button>
-          <button type="button" id="btn-zoom-fit" class="btn-sub">幅合わせ</button>
+          <button type="button" id="btn-zoom-fit" class="btn-sub" aria-label="幅に合わせる">幅合わせ</button>
         </div>
       </div>
     </div>
@@ -933,7 +1490,7 @@
       </div>
 
       <div class="tool-group">
-        <button type="button" class="color-dot active" data-color="#cc0000" style="background:#cc0000;" aria-label="赤"></button>
+        <button type="button" class="color-dot active" data-color="#c8102e" style="background:#c8102e;" aria-label="赤"></button>
         <button type="button" class="color-dot" data-color="#0d2249" style="background:#0d2249;" aria-label="紺"></button>
         <button type="button" class="color-dot" data-color="#f5b800" style="background:#f5b800;" aria-label="黄"></button>
         <button type="button" class="color-dot" data-color="#16a34a" style="background:#16a34a;" aria-label="緑"></button>
@@ -948,42 +1505,48 @@
 
       <div class="tool-group">
         <button type="button" id="btn-draw-undo" class="btn-tool">1つ戻す</button>
-        <button type="button" id="btn-draw-clear" class="btn-tool" style="color:#cc0000;">全消去</button>
+        <button type="button" id="btn-draw-clear" class="btn-tool" style="color:#c8102e;">全消去</button>
       </div>
     </div>
 
-    <!-- ==================== 初期アップロード画面 ==================== -->
-    <main id="upload-screen" class="upload-screen">
-      <div id="upload-card" class="upload-card">
-        <input type="file" id="file-input" accept="application/pdf" hidden />
-        <div class="upload-logo-wrap">
-          <img
-            src="logo.png"
-            alt="行政書士 条文×ひっかけ攻略"
-            class="upload-logo-img"
-            onerror="this.style.display='none'; document.getElementById('upload-fallback-logo').style.display='flex';"
-          />
-          <div id="upload-fallback-logo" class="fallback-logo" aria-label="行政書士 条文×ひっかけ攻略">
-            <svg width="260" height="52" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 22C16 18 28 19 34 24V50C28 46 16 45 8 49V22Z" stroke="#0d2249" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
-              <path d="M60 22C52 18 40 19 34 24V50C40 46 52 45 60 49V22Z" stroke="#0d2249" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
-              <line x1="15" y1="30" x2="27" y2="30" stroke="#0d2249" stroke-width="2.4" stroke-linecap="round"/>
-              <line x1="15" y1="37" x2="27" y2="37" stroke="#0d2249" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M56 12L42 36L40 42L46 39L60 15L56 12Z" fill="#0d2249"/>
-              <line x1="20" y1="8" x2="24" y2="15" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="30" y1="6" x2="31" y2="14" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
-              <text x="72" y="27" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="20" font-weight="900" fill="#0d2249">行政書士 条文×</text>
-              <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#cc0000">ひっかけ</text>
-              <text x="164" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#0d2249">攻略</text>
-              <path d="M70 59L310 54L310 58L70 62Z" fill="#f5b800"/>
-            </svg>
+    <!-- 隠しファイル入力 -->
+    <input type="file" id="file-input" accept="application/pdf" hidden />
+    <input type="file" id="restore-file-input" accept=".txt,text/plain" hidden />
+    <input type="file" id="restore-file-any-input" hidden />
+
+    <!-- ==================== 教材・科目メニュー画面 ==================== -->
+    <main id="menu-screen" class="menu-screen">
+      <div class="menu-inner">
+        <div class="menu-hero">
+          <div class="menu-logo-wrap">
+            <img
+              src="logo.png"
+              alt="行政書士 条文×ひっかけ攻略"
+              class="menu-logo-img"
+              onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='行政書士条文ひっかけ攻略.png';}else{this.style.display='none';document.getElementById('menu-fallback-logo').style.display='flex';}"
+            />
+            <div id="menu-fallback-logo" class="fallback-logo" aria-label="行政書士 条文×ひっかけ攻略">
+              <svg width="240" height="48" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 22C16 18 28 19 34 24V50C28 46 16 45 8 49V22Z" stroke="#0d2249" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
+                <path d="M60 22C52 18 40 19 34 24V50C40 46 52 45 60 49V22Z" stroke="#0d2249" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
+                <line x1="15" y1="30" x2="27" y2="30" stroke="#0d2249" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="15" y1="37" x2="27" y2="37" stroke="#0d2249" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M56 12L42 36L40 42L46 39L60 15L56 12Z" fill="#0d2249"/>
+                <line x1="20" y1="8" x2="24" y2="15" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="30" y1="6" x2="31" y2="14" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="72" y="27" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="20" font-weight="900" fill="#0d2249">行政書士 条文×</text>
+                <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#c8102e">ひっかけ</text>
+                <text x="164" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#0d2249">攻略</text>
+                <path d="M70 59L310 54L310 58L70 62Z" fill="#f5b800"/>
+              </svg>
+            </div>
           </div>
+          <h1 class="menu-title">教材・科目メニュー</h1>
+          <p class="menu-sub">学習したい科目をタップしてください</p>
         </div>
 
-        <button type="button" id="btn-select-file" class="btn-primary">テキストPDFを読み込む</button>
-        <div class="upload-divider"></div>
-        <button type="button" id="btn-load-sample" class="btn-secondary">サンプル行政法ページ（全3ページ）で試す</button>
-        <button type="button" id="btn-upload-pwa" class="btn-secondary">ホーム画面に追加する方法</button>
+        <div id="resume-card-wrap"></div>
+        <div id="subject-list" class="subject-list"></div>
       </div>
     </main>
 
@@ -996,28 +1559,30 @@
           <div id="notes-layer"></div>
           <div id="page-loader" class="page-loader">
             <div class="spinner"></div>
-            <span>ページを解析中...</span>
+            <span>ページを準備中...</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- スワイプエッジ表示ピル -->
+    <div id="swipe-pill-left" class="swipe-pill left">◀ 前のページ</div>
+    <div id="swipe-pill-right" class="swipe-pill right">次のページ ▶</div>
+
     <!-- ==================== 下部固定操作バー ==================== -->
     <footer id="bottom-bar" class="bottom-bar">
-      <!-- ページ移動＆任意ページジャンプ -->
       <div class="control-group">
         <button type="button" id="btn-prev" class="btn-ctrl" aria-label="前のページ">◀</button>
         <div class="page-jump-wrap">
-          <input type="number" id="page-input" class="page-input" min="1" value="1" aria-label="ページ番号入力" />
+          <input type="number" id="page-input" class="page-input" min="1" value="1" aria-label="ページ番号" />
           <span>/</span>
           <span id="total-pages-label">1</span>
         </div>
         <button type="button" id="btn-next" class="btn-ctrl" aria-label="次のページ">▶</button>
       </div>
 
-      <!-- すべて表示／隠す & 長押しチラ見 -->
       <div class="control-group">
-        <button type="button" id="btn-toggle-all" class="btn-ctrl btn-toggle-all">すべて表示</button>
+        <button type="button" id="btn-toggle-all" class="btn-ctrl btn-toggle-all">答えを表示</button>
         <button type="button" id="btn-peek" class="btn-ctrl btn-peek">チラ見</button>
       </div>
     </footer>
@@ -1026,7 +1591,41 @@
   <!-- 起動時復元ローダー -->
   <div id="boot-loader" class="boot-loader">
     <div class="spinner"></div>
-    <span>前回の続きを読み込み中...</span>
+    <span id="boot-loader-text">前回の続きを開いています...</span>
+  </div>
+
+  <!-- ==================== ロック解除モーダル（BASEのみ＋解放コード入力） ==================== -->
+  <div id="modal-unlock" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="unlock-title" class="modal-title">🔒 科目を解放する</h2>
+        <button type="button" class="btn-close" data-close="modal-unlock" aria-label="閉じる">×</button>
+      </div>
+
+      <div id="unlock-lead" class="unlock-lead"></div>
+
+      <div class="unlock-btn-stack">
+        <input
+          type="text"
+          id="unlock-code-input"
+          class="unlock-code-input"
+          placeholder="解放コードを入力（例：HIKKAKE-XXXX-XXXX）"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <div class="unlock-code-hint">※大文字・小文字や全角・半角の違いは自動で調整されます。</div>
+        <div id="unlock-error" class="unlock-error"></div>
+        <button type="button" id="btn-unlock-submit" class="btn-unlock-submit">
+          🔓 このコードで解放する
+        </button>
+
+        <div class="unlock-divider">── まだ解放コードをお持ちでない方 ──</div>
+        <a id="btn-buy-base" href="#" target="_blank" rel="noopener noreferrer" class="btn-buy-base">
+          <span>🛒 BASEで解放コードを入手する</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== 付箋作成・編集モーダル ==================== -->
@@ -1037,24 +1636,21 @@
         <button type="button" class="btn-close" data-close="modal-note" aria-label="閉じる">×</button>
       </div>
 
-      <textarea id="note-textarea" class="note-textarea" placeholder="ひっかけポイントや覚え方をメモ..."></textarea>
+      <textarea id="note-textarea" class="note-textarea" placeholder="ひっかけポイントや暗記メモを入力..."></textarea>
 
       <div class="note-options-row">
         <div class="note-color-picker">
           <span class="note-option-label">色</span>
           <button type="button" class="note-color-btn active" data-ncolor="yellow" style="background:#fef08a;" aria-label="黄"></button>
-          <button type="button" class="note-color-btn" data-ncolor="pink" style="background:#fbcfe8;" aria-label="桃"></button>
+          <button type="button" class="note-color-btn" data-ncolor="pink" style="background:#fbcfe8;" aria-label="ピンク"></button>
           <button type="button" class="note-color-btn" data-ncolor="blue" style="background:#bae6fd;" aria-label="青"></button>
           <button type="button" class="note-color-btn" data-ncolor="green" style="background:#bbf7d0;" aria-label="緑"></button>
         </div>
 
-        <div style="display:flex; align-items:center;">
-          <span class="note-option-label">文字</span>
-          <div class="note-size-picker">
-            <button type="button" class="note-size-btn" data-nsize="small">小</button>
-            <button type="button" class="note-size-btn active" data-nsize="medium">中</button>
-            <button type="button" class="note-size-btn" data-nsize="large">大</button>
-          </div>
+        <div class="note-size-picker">
+          <button type="button" class="note-size-btn" data-nsize="small">小</button>
+          <button type="button" class="note-size-btn active" data-nsize="medium">中</button>
+          <button type="button" class="note-size-btn" data-nsize="large">大</button>
         </div>
       </div>
 
@@ -1066,25 +1662,116 @@
     </div>
   </div>
 
-  <!-- ==================== アプリ化モーダル ==================== -->
+  <!-- ==================== データ・控えモーダル ==================== -->
+  <div id="modal-backup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="backup-title" class="modal-title">書き込みの控え・復元</h2>
+        <button type="button" class="btn-close" data-close="modal-backup" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="backup-info-box">
+        機種変更や誤操作によるデータ消失に備えて、付箋や手書きの「控え」を端末に保存しておけます。
+        <div id="backup-stats" class="backup-stats">
+          前回の控え保存：まだありません<br />
+          現在の書き込み：付箋 0件・手書き 0件
+        </div>
+      </div>
+
+      <div class="backup-btn-stack">
+        <button type="button" id="btn-backup-save" class="btn-backup-main">💾 書き込みの控えを保存</button>
+        <button type="button" id="btn-backup-restore" class="btn-backup-sub">📂 控えから復元する</button>
+      </div>
+
+      <button type="button" class="btn-primary" data-close="modal-backup">閉じる</button>
+    </div>
+  </div>
+
+  <!-- ==================== 保存完了・手動ダウンロード救済モーダル ==================== -->
+  <div id="modal-save-done" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="save-done-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="save-done-title" class="modal-title">控えの保存を開始しました</h2>
+        <button type="button" class="btn-close" data-close="modal-save-done" aria-label="閉じる">×</button>
+      </div>
+
+      <p id="save-done-message" style="font-size:13px; line-height:1.65; color:#334155; margin:0 0 14px; white-space:pre-wrap;"></p>
+
+      <div class="backup-btn-stack" style="margin-bottom:10px;">
+        <a id="btn-manual-download" href="#" download="" class="btn-backup-main">⬇ ダウンロードが始まらない場合はここを押す</a>
+        <button type="button" id="btn-share-backup" class="btn-backup-sub hidden">📤 LINE・Googleドライブ等に送る</button>
+        <button type="button" class="btn-ctrl" style="width:100%;" data-close="modal-save-done">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 復元前の端末別案内モーダル ==================== -->
+  <div id="modal-restore-guide" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="restore-guide-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="restore-guide-title" class="modal-title">控えファイルの選び方</h2>
+        <button type="button" class="btn-close" data-close="modal-restore-guide" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="device-tabs" role="tablist">
+        <button type="button" class="device-tab" data-device="ios">iPhone / iPad</button>
+        <button type="button" class="device-tab" data-device="android">Android</button>
+        <button type="button" class="device-tab" data-device="pc">PC</button>
+      </div>
+
+      <div id="guide-panel-ios" class="device-guide-panel">
+        <ol>
+          <li>下の「控えファイルを選ぶ」を押します。</li>
+          <li><strong>「ブラウズ」→「ダウンロード」</strong>を開きます。</li>
+          <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>をタップします。</li>
+        </ol>
+        <div class="device-guide-tip">見つからない時は、画面上の検索バーで「行政書士」と入力してください。</div>
+      </div>
+
+      <div id="guide-panel-android" class="device-guide-panel">
+        <ol>
+          <li>下の「控えファイルを選ぶ」を押します。</li>
+          <li><strong>「最近」</strong>の一覧、または左上メニュー（<strong>≡</strong>）の<strong>「ダウンロード」</strong>を開きます。</li>
+          <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>をタップします。</li>
+        </ol>
+        <div class="device-guide-tip">ファイルが薄くて選べない時は、下の「すべてのファイルから選ぶ」を押してください。</div>
+      </div>
+
+      <div id="guide-panel-pc" class="device-guide-panel">
+        <ol>
+          <li>下の「控えファイルを選ぶ」を押します。</li>
+          <li><strong>「ダウンロード」</strong>フォルダを開きます。</li>
+          <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>を選んで開きます。</li>
+        </ol>
+      </div>
+
+      <div class="backup-btn-stack" style="margin-bottom:0;">
+        <button type="button" id="btn-choose-restore-file" class="btn-backup-main">📂 控えファイルを選ぶ</button>
+        <button type="button" id="btn-choose-restore-any" class="btn-backup-sub">すべてのファイルから選ぶ（見つからない時）</button>
+        <button type="button" class="btn-ctrl" style="width:100%;" data-close="modal-restore-guide">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== アプリ化ガイドモーダル ==================== -->
   <div id="modal-pwa" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="pwa-title" class="modal-title">ホーム画面に追加する方法</h2>
+        <h2 id="pwa-title" class="modal-title">ホーム画面に追加してアプリ化</h2>
         <button type="button" class="btn-close" data-close="modal-pwa" aria-label="閉じる">×</button>
       </div>
 
       <div class="guide-section">
-        <h4>iPhone / iPad（Safari）</h4>
+        <h4>📱 iPhone / iPad（Safari）</h4>
         <ol>
           <li>画面下部（または上部）の<strong>共有ボタン（□に↑）</strong>をタップ</li>
-          <li>メニューを下にスクロールして<strong>「ホーム画面に追加」</strong>をタップ</li>
+          <li>下にスクロールして<strong>「ホーム画面に追加」</strong>をタップ</li>
           <li>右上の<strong>「追加」</strong>をタップして完了</li>
         </ol>
       </div>
 
       <div class="guide-section">
-        <h4>Android（Chrome）</h4>
+        <h4>📱 Android（Chrome）</h4>
         <ol>
           <li>画面右上の<strong>メニュー（︙）</strong>をタップ</li>
           <li><strong>「ホーム画面に追加」</strong>または<strong>「アプリをインストール」</strong>をタップ</li>
@@ -1092,7 +1779,22 @@
         </ol>
       </div>
 
-      <button type="button" class="btn-primary" style="max-width:100%;" data-close="modal-pwa">閉じる</button>
+      <button type="button" class="btn-primary" data-close="modal-pwa">閉じる</button>
+    </div>
+  </div>
+
+  <!-- ==================== 確認・メッセージ用カスタムモーダル ==================== -->
+  <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="confirm-title" class="modal-title">確認</h2>
+        <button type="button" class="btn-close" data-close="modal-confirm" aria-label="閉じる">×</button>
+      </div>
+      <p id="confirm-message" style="font-size:14px; line-height:1.6; color:#334155; margin:0 0 18px; white-space:pre-wrap;"></p>
+      <div class="modal-footer-btns">
+        <button type="button" id="btn-confirm-cancel" class="btn-ctrl">キャンセル</button>
+        <button type="button" id="btn-confirm-ok" class="btn-primary" style="width:auto; padding:10px 20px;">OK</button>
+      </div>
     </div>
   </div>
 
@@ -1100,6 +1802,176 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    /* =========================================================================
+       【運営者用 設定エリア（APP_CONFIG）】
+       BASE商品URLやPDFファイルパスをここで一元管理できます。
+       ※ ./pdfs/ に置いても、index.html と同じフォルダ直下に置いても自動で読み込みます。
+    ========================================================================== */
+    const APP_CONFIG = {
+      // BASE商品ページURL（公開時に実際のBASE商品URLへ差し替えてください）
+      baseUrls: {
+        pack_4laws: 'https://example.base.shop/',    // 残り4法パックのBASE商品URL
+        pack_complete: 'https://example.base.shop/'  // 2027行政法 完全版テキストのBASE商品URL
+      },
+
+      // 教材・科目メニューの定義（5科目）
+      subjects: [
+        {
+          id: 'tetsuzuki',
+          title: '行政手続法',
+          subtitle: '全46条・無料体験',
+          free: true,
+          packId: 'free',
+          primaryPath: './pdfs/tetsuzuki.pdf',
+          fallbackPath: './tetsuzuki.pdf'
+        },
+        {
+          id: 'fufuku',
+          title: '行政不服審査法',
+          subtitle: '残り4法パックで解放',
+          free: false,
+          packId: 'pack_4laws',
+          primaryPath: './pdfs/fufuku.pdf.enc',
+          fallbackPath: './fufuku.pdf.enc'
+        },
+        {
+          id: 'soshou',
+          title: '行政事件訴訟法',
+          subtitle: '残り4法パックで解放',
+          free: false,
+          packId: 'pack_4laws',
+          primaryPath: './pdfs/soshou.pdf.enc',
+          fallbackPath: './soshou.pdf.enc'
+        },
+        {
+          id: 'kokubai',
+          title: '国家賠償法・行政代執行法',
+          subtitle: '残り4法パックで解放',
+          free: false,
+          packId: 'pack_4laws',
+          primaryPath: './pdfs/kokubai.pdf.enc',
+          fallbackPath: './kokubai.pdf.enc'
+        },
+        {
+          id: 'complete2027',
+          title: '2027行政法 完全版テキスト',
+          subtitle: '講義動画＋全範囲',
+          free: false,
+          packId: 'pack_complete',
+          primaryPath: './pdfs/complete_2027.pdf.enc',
+          fallbackPath: './complete_2027.pdf.enc'
+        }
+      ]
+    };
+
+    // ==================== 計測イベント送信フック（GA4対応） ====================
+    function trackEvent(eventName, params = {}) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params);
+        }
+      } catch (e) {}
+    }
+
+    // ==================== 解放コード正規化＆Web Crypto API復号 ====================
+    // pdf-encryptor.html の標準仕様と100%一致
+    // 形式: [16 bytes salt][12 bytes IV][AES-256-GCM ciphertext]
+    function normalizeCode(str) {
+      return String(str || '')
+        // 前後の空白（全角スペース含む）を除去
+        .replace(/^[\s\u3000]+|[\s\u3000]+$/g, '')
+        // 全角ASCII（！〜～）を半角へ変換
+        .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        // 全角ハイフン・ダッシュ類を半角ハイフンへ変換
+        .replace(/[ー－―‐]/g, '-')
+        // 内部空白を除去
+        .replace(/[\s\u3000]+/g, '')
+        // 大文字統一
+        .toUpperCase();
+    }
+
+    async function tryDecryptOnce(salt, iv, ciphertext, codeStr, iterations) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(codeStr),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveKey']
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plainBuffer = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        aesKey,
+        ciphertext
+      );
+      // 復号後の先頭4バイトが "%PDF" (0x25 0x50 0x44 0x46) であることを検証
+      const head = new Uint8Array(plainBuffer, 0, 4);
+      if (head[0] !== 0x25 || head[1] !== 0x50 || head[2] !== 0x44 || head[3] !== 0x46) {
+        throw new Error('NOT_A_PDF');
+      }
+      return plainBuffer;
+    }
+
+    async function decryptEncBuffer(arrayBuffer, rawCode) {
+      const bytes = new Uint8Array(arrayBuffer);
+      if (bytes.length < 44) {
+        throw new Error('INVALID_FORMAT');
+      }
+
+      const salt = bytes.slice(0, 16);
+      const iv = bytes.slice(16, 28);
+      const ciphertext = bytes.slice(28);
+
+      const normCode = normalizeCode(rawCode);
+      const rawTrimmed = String(rawCode || '').trim();
+      const codeCandidates = [normCode];
+      if (rawTrimmed && rawTrimmed !== normCode) {
+        codeCandidates.push(rawTrimmed);
+      }
+
+      // 標準 100,000回を最優先し、失敗時のみフォールバック回数を試行
+      const iterationCandidates = [100000, 200000, 250000, 150000];
+
+      for (const codeStr of codeCandidates) {
+        for (const iter of iterationCandidates) {
+          try {
+            const plainBuffer = await tryDecryptOnce(salt, iv, ciphertext, codeStr, iter);
+            return { plainBuffer, normalizedCode: normCode };
+          } catch (e) {
+            // 次の候補へ
+          }
+        }
+      }
+      throw new Error('WRONG_CODE');
+    }
+
+    // パス自動フォールバック付きfetch（./pdfs/ → ./）
+    async function fetchWithFallback(primaryPath, fallbackPath) {
+      const candidates = [primaryPath, fallbackPath].filter(Boolean);
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) continue;
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          if (contentType.includes('text/html')) continue;
+          const buffer = await res.arrayBuffer();
+          if (buffer.byteLength >= 44) {
+            return { buffer, url };
+          }
+        } catch (e) {
+          // 次のパスを試行
+        }
+      }
+      return null;
+    }
+
     // PDF.js Worker設定
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1108,19 +1980,39 @@
 
     // ==================== 定数・状態管理 ====================
     const FIXED_SENSITIVITY = 30;
-    const IDB_NAME = 'GyoseiRedSheetDB';
-    const IDB_STORE = 'lastPdf';
-    const IDB_KEY = 'current';
+    const DB_NAME = 'GyoseiHikkakeDB';
+    const DB_VERSION = 2;
+    const LEGACY_IDB_NAME = 'GyoseiRedSheetDB';
     const NOTE_FONT_PX = { small: 11, medium: 14, large: 18 };
+    const BACKUP_MAGIC = 'GYOSEI_HIKKAKE_BACKUP_V1';
+    const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
+    const SNOOZE_24H_MS = 24 * 60 * 60 * 1000;
+    const PWA_DISMISS_LS_KEY = 'gyosei_pwa_banner_dismissed';
+
+    function detectDeviceType() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'android';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) return 'ios';
+      return 'pc';
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    }
 
     const state = {
-      source: 'idle',        // 'idle' | 'pdf' | 'sample'
-      docKey: null,          // localStorage保存キー（ファイル名+サイズ）
+      view: 'menu',
+      source: 'idle',
+      activeSubjectId: null,
+      pdfKey: null,
       pdfDoc: null,
       currentPage: 1,
       totalPages: 1,
       scale: 1.0,
-      toolMode: 'flip',      // 'flip' | 'note' | 'draw'
+      toolMode: 'flip',
       showAll: false,
       isPeeking: false,
       originalImageData: null,
@@ -1130,30 +2022,52 @@
       isRendering: false,
       pointerDownPos: null,
 
-      // 付箋データ { [pageNum]: Array<{id, x, y, text, color, size}> }
       notesByPage: {},
-      editingNote: null,     // { isNew, id, x, y, color, size }
-      draggingNote: null,
+      drawingsByPage: {},
+      editingNote: null,
+      isDraggingNote: false,
 
-      // 手書きデータ { [pageNum]: Array<{tool, color, size, points:[{x,y}]}> }
-      strokesByPage: {},
-      drawTool: 'pen',       // 'pen' | 'marker' | 'eraser'
-      drawColor: '#cc0000',
+      drawTool: 'pen',
+      drawColor: '#c8102e',
       drawSize: 4,
-      activeStroke: null
+      activeStroke: null,
+
+      unlockedSubjects: {},
+
+      allAnnotationsCache: [],
+      totalNoteCount: 0,
+      totalDrawCount: 0,
+      lastBackupBlobUrl: null,
+      lastBackupFile: null,
+
+      meta: {
+        lastOpenedTarget: null,
+        lastPageByPdf: {},
+        unlockedPacks: {},
+        migratedFromLocalStorage: false,
+        lastBackupAt: null,
+        firstAnnotationAt: null,
+        reminderSnoozedUntil: 0,
+        pwaBannerDismissed: false
+      },
+
+      unlockModalSubject: null,
+      confirmCallback: null
     };
 
     // ==================== DOM参照 ====================
     const dom = {
-      uploadScreen: document.getElementById('upload-screen'),
-      uploadCard: document.getElementById('upload-card'),
-      fileInput: document.getElementById('file-input'),
-      btnSelectFile: document.getElementById('btn-select-file'),
-      btnLoadSample: document.getElementById('btn-load-sample'),
-      btnUploadPwa: document.getElementById('btn-upload-pwa'),
-      btnHeaderOpen: document.getElementById('btn-header-open'),
-      btnHeaderClear: document.getElementById('btn-header-clear'),
+      brandHomeBtn: document.getElementById('brand-home-btn'),
+      btnOpenMenu: document.getElementById('btn-open-menu'),
+      btnHeaderPdf: document.getElementById('btn-header-pdf'),
+      btnOpenBackup: document.getElementById('btn-open-backup'),
       btnOpenPwa: document.getElementById('btn-open-pwa'),
+      pwaBanner: document.getElementById('pwa-banner'),
+      btnPwaBannerGuide: document.getElementById('btn-pwa-banner-guide'),
+      btnPwaBannerClose: document.getElementById('btn-pwa-banner-close'),
+      reminderBar: document.getElementById('reminder-bar'),
+      btnRemSave: document.getElementById('btn-rem-save'),
+      btnRemLater: document.getElementById('btn-rem-later'),
       subBar: document.getElementById('sub-bar'),
       modeTabs: document.querySelectorAll('.mode-tab'),
       progressPill: document.getElementById('progress-pill'),
@@ -1165,6 +2079,12 @@
       drawToolbar: document.getElementById('draw-toolbar'),
       btnDrawUndo: document.getElementById('btn-draw-undo'),
       btnDrawClear: document.getElementById('btn-draw-clear'),
+      fileInput: document.getElementById('file-input'),
+      restoreFileInput: document.getElementById('restore-file-input'),
+      restoreFileAnyInput: document.getElementById('restore-file-any-input'),
+      menuScreen: document.getElementById('menu-screen'),
+      resumeCardWrap: document.getElementById('resume-card-wrap'),
+      subjectList: document.getElementById('subject-list'),
       viewerViewport: document.getElementById('viewer-viewport'),
       canvasStage: document.getElementById('canvas-stage'),
       canvas: document.getElementById('pdf-canvas'),
@@ -1174,6 +2094,9 @@
       notesLayer: document.getElementById('notes-layer'),
       pageLoader: document.getElementById('page-loader'),
       bootLoader: document.getElementById('boot-loader'),
+      bootLoaderText: document.getElementById('boot-loader-text'),
+      swipePillLeft: document.getElementById('swipe-pill-left'),
+      swipePillRight: document.getElementById('swipe-pill-right'),
       bottomBar: document.getElementById('bottom-bar'),
       btnPrev: document.getElementById('btn-prev'),
       btnNext: document.getElementById('btn-next'),
@@ -1181,11 +2104,34 @@
       totalPagesLabel: document.getElementById('total-pages-label'),
       btnToggleAll: document.getElementById('btn-toggle-all'),
       btnPeek: document.getElementById('btn-peek'),
+      modalUnlock: document.getElementById('modal-unlock'),
+      unlockTitle: document.getElementById('unlock-title'),
+      unlockLead: document.getElementById('unlock-lead'),
+      unlockCodeInput: document.getElementById('unlock-code-input'),
+      unlockError: document.getElementById('unlock-error'),
+      btnUnlockSubmit: document.getElementById('btn-unlock-submit'),
+      btnBuyBase: document.getElementById('btn-buy-base'),
       modalNote: document.getElementById('modal-note'),
       noteTextarea: document.getElementById('note-textarea'),
       btnNoteSave: document.getElementById('btn-note-save'),
       btnNoteDelete: document.getElementById('btn-note-delete'),
+      modalBackup: document.getElementById('modal-backup'),
+      backupStats: document.getElementById('backup-stats'),
+      btnBackupSave: document.getElementById('btn-backup-save'),
+      btnBackupRestore: document.getElementById('btn-backup-restore'),
+      modalSaveDone: document.getElementById('modal-save-done'),
+      saveDoneMessage: document.getElementById('save-done-message'),
+      btnManualDownload: document.getElementById('btn-manual-download'),
+      btnShareBackup: document.getElementById('btn-share-backup'),
+      modalRestoreGuide: document.getElementById('modal-restore-guide'),
+      btnChooseRestoreFile: document.getElementById('btn-choose-restore-file'),
+      btnChooseRestoreAny: document.getElementById('btn-choose-restore-any'),
       modalPwa: document.getElementById('modal-pwa'),
+      modalConfirm: document.getElementById('modal-confirm'),
+      confirmTitle: document.getElementById('confirm-title'),
+      confirmMessage: document.getElementById('confirm-message'),
+      btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
+      btnConfirmOk: document.getElementById('btn-confirm-ok'),
       toast: document.getElementById('toast')
     };
 
@@ -1194,131 +2140,733 @@
       dom.toast.textContent = msg;
       dom.toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2500);
     }
 
-    // ==================== IndexedDB（前回PDF＆最終ページの自動記憶） ====================
-    function openAppDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) return reject(new Error('IndexedDB unsupported'));
-        const req = indexedDB.open(IDB_NAME, 1);
+    function showCustomModal(title, message, okLabel, onOk) {
+      dom.confirmTitle.textContent = title;
+      dom.confirmMessage.textContent = message;
+      dom.btnConfirmOk.textContent = okLabel || 'OK';
+      dom.btnConfirmCancel.style.display = onOk ? 'inline-flex' : 'none';
+      state.confirmCallback = onOk || null;
+      dom.modalConfirm.classList.add('open');
+    }
+
+    dom.btnConfirmCancel.addEventListener('click', () => {
+      dom.modalConfirm.classList.remove('open');
+      state.confirmCallback = null;
+    });
+
+    dom.btnConfirmOk.addEventListener('click', async () => {
+      const cb = state.confirmCallback;
+      dom.modalConfirm.classList.remove('open');
+      state.confirmCallback = null;
+      if (cb) await cb();
+    });
+
+    // ==================== IndexedDB（3ストア構成） ====================
+    let dbPromise = null;
+    function getDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('Storage unavailable'));
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
-          }
+          if (!db.objectStoreNames.contains('pdfs')) db.createObjectStore('pdfs', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('annotations')) db.createObjectStore('annotations', { keyPath: 'pdfKey' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
+      return dbPromise;
     }
 
-    async function saveLastPdfToIDB(buffer, name, size, page) {
+    async function dbGet(storeName, key) {
       try {
-        const db = await openAppDB();
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put({ buffer, name, size, page, updatedAt: Date.now() }, IDB_KEY);
-      } catch (e) {
-        console.warn('IndexedDB save skipped:', e);
-      }
-    }
-
-    async function updateLastPdfPageInIDB(page) {
-      if (state.source !== 'pdf') return;
-      try {
-        const db = await openAppDB();
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        const store = tx.objectStore(IDB_STORE);
-        const getReq = store.get(IDB_KEY);
-        getReq.onsuccess = () => {
-          const data = getReq.result;
-          if (data) {
-            data.page = page;
-            data.updatedAt = Date.now();
-            store.put(data, IDB_KEY);
-          }
-        };
-      } catch (e) {
-        console.warn('IndexedDB page update skipped:', e);
-      }
-    }
-
-    async function loadLastPdfFromIDB() {
-      try {
-        const db = await openAppDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, 'readonly');
-          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        const db = await getDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).get(key);
           req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
+          req.onerror = () => reject(req.error);
         });
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
-    async function clearLastPdfFromIDB() {
+    async function dbPut(storeName, value) {
       try {
-        const db = await openAppDB();
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).delete(IDB_KEY);
-      } catch (e) {
-        console.warn('IndexedDB clear skipped:', e);
-      }
+        const db = await getDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).put(value);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return false; }
     }
 
-    // ==================== localStorage（付箋・手書き自動保存） ====================
-    function loadAnnotationsFromStorage() {
-      state.notesByPage = {};
-      state.strokesByPage = {};
-      if (!state.docKey) return;
+    async function dbGetAll(storeName) {
       try {
-        const raw = localStorage.getItem('gyosei_annot_' + state.docKey);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.notesByPage = parsed.notes || {};
-          state.strokesByPage = parsed.strokes || {};
+        const db = await getDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return []; }
+    }
+
+    async function loadAllMeta() {
+      const keys = [
+        'lastOpenedTarget',
+        'lastPageByPdf',
+        'unlockedPacks',
+        'migratedFromLocalStorage',
+        'lastBackupAt',
+        'firstAnnotationAt',
+        'reminderSnoozedUntil',
+        'pwaBannerDismissed'
+      ];
+      for (const k of keys) {
+        const rec = await dbGet('meta', k);
+        if (rec && rec.value !== undefined) state.meta[k] = rec.value;
+      }
+      if (!state.meta.unlockedPacks || typeof state.meta.unlockedPacks !== 'object') {
+        state.meta.unlockedPacks = {};
+      }
+      try {
+        if (window.localStorage.getItem(PWA_DISMISS_LS_KEY) === '1') {
+          state.meta.pwaBannerDismissed = true;
         }
-      } catch (e) {
-        console.warn('localStorage load error:', e);
+      } catch (e) {}
+    }
+
+    async function saveMeta(key, value) {
+      state.meta[key] = value;
+      await dbPut('meta', { key, value });
+    }
+
+    async function requestStoragePersistence() {
+      try {
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          await navigator.storage.persist();
+        }
+      } catch (e) {}
+    }
+
+    async function refreshUnlockedSubjects() {
+      state.unlockedSubjects = {};
+      const allPdfs = await dbGetAll('pdfs');
+      for (const rec of allPdfs) {
+        if (rec.id && rec.id.startsWith('subject_')) {
+          const subId = rec.id.slice('subject_'.length);
+          state.unlockedSubjects[subId] = {
+            name: rec.name,
+            size: rec.size,
+            pdfKey: rec.pdfKey
+          };
+        }
       }
     }
 
-    function saveAnnotationsToStorage() {
-      if (!state.docKey) return;
+    async function migrateFromLegacyStorage() {
+      if (state.meta.migratedFromLocalStorage) return;
       try {
-        const payload = JSON.stringify({
-          notes: state.notesByPage,
-          strokes: state.strokesByPage
-        });
-        localStorage.setItem('gyosei_annot_' + state.docKey, payload);
+        const existingRecords = await dbGetAll('annotations');
+        const existingMap = new Map(existingRecords.map(r => [r.pdfKey, r]));
+
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const key = window.localStorage.key(i);
+          if (!key) continue;
+          const raw = window.localStorage.getItem(key);
+          if (!raw || raw[0] !== '{') continue;
+          let parsed = null;
+          try { parsed = JSON.parse(raw); } catch (e) { continue; }
+          if (!parsed || typeof parsed !== 'object') continue;
+
+          if (key.startsWith('gyosei_annot_')) {
+            const pdfKey = key.slice('gyosei_annot_'.length);
+            if (!existingMap.has(pdfKey)) {
+              await dbPut('annotations', {
+                pdfKey,
+                notes: parsed.notes || {},
+                drawings: parsed.strokes || parsed.drawings || {},
+                updatedAt: Date.now()
+              });
+              existingMap.set(pdfKey, true);
+            }
+          } else if (key.startsWith('gyosei_redsheet_v2_') && parsed.pages) {
+            let pdfKey = key.slice('gyosei_redsheet_v2_'.length);
+            if (pdfKey.startsWith('pdf_')) pdfKey = pdfKey.slice(4);
+            if (pdfKey === 'sample_gyosei_3p') pdfKey = 'sample_3p';
+            if (!existingMap.has(pdfKey)) {
+              const notes = {}, drawings = {};
+              for (const [p, pData] of Object.entries(parsed.pages)) {
+                if (pData.stickies && pData.stickies.length > 0) {
+                  notes[p] = pData.stickies.map(st => ({
+                    id: st.id || 'n_' + Date.now() + Math.random(),
+                    x: st.x, y: st.y, text: st.text || '',
+                    color: st.color || 'yellow',
+                    size: st.fontSize === 'sm' ? 'small' : st.fontSize === 'lg' ? 'large' : 'medium'
+                  }));
+                }
+                if (pData.strokes && pData.strokes.length > 0) {
+                  drawings[p] = pData.strokes.map(sk => ({
+                    tool: sk.tool || 'pen',
+                    color: sk.color || '#c8102e',
+                    size: sk.width || sk.size || 4,
+                    points: sk.points || []
+                  }));
+                }
+              }
+              await dbPut('annotations', { pdfKey, notes, drawings, updatedAt: Date.now() });
+              existingMap.set(pdfKey, true);
+            }
+          }
+        }
+
+        const currentPdf = await dbGet('pdfs', 'last_pdf');
+        if (!currentPdf && window.indexedDB) {
+          await new Promise((resolve) => {
+            const req = indexedDB.open(LEGACY_IDB_NAME, 1);
+            req.onupgradeneeded = () => {};
+            req.onsuccess = async () => {
+              const oldDb = req.result;
+              if (oldDb.objectStoreNames.contains('lastPdf')) {
+                const tx = oldDb.transaction('lastPdf', 'readonly');
+                const getReq = tx.objectStore('lastPdf').get('current');
+                getReq.onsuccess = async () => {
+                  const d = getReq.result;
+                  if (d && d.buffer) {
+                    const pKey = `${d.name}_${d.size}`;
+                    await dbPut('pdfs', {
+                      id: 'last_pdf', buffer: d.buffer, name: d.name,
+                      size: d.size, pdfKey: pKey, updatedAt: d.updatedAt || Date.now()
+                    });
+                    state.meta.lastPageByPdf[pKey] = d.page || 1;
+                    await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
+                  }
+                  oldDb.close(); resolve();
+                };
+                getReq.onerror = () => { oldDb.close(); resolve(); };
+              } else { oldDb.close(); resolve(); }
+            };
+            req.onerror = () => resolve();
+          });
+        }
+      } catch (e) {}
+      await saveMeta('migratedFromLocalStorage', true);
+    }
+
+    // ==================== 同期ダウンロード用キャッシュ管理 ====================
+    async function refreshAnnotationsCache() {
+      const all = await dbGetAll('annotations');
+      state.allAnnotationsCache = all;
+      let noteCount = 0, drawCount = 0;
+      for (const rec of all) {
+        if (rec.notes) {
+          for (const arr of Object.values(rec.notes)) {
+            if (Array.isArray(arr)) noteCount += arr.length;
+          }
+        }
+        if (rec.drawings) {
+          for (const arr of Object.values(rec.drawings)) {
+            if (Array.isArray(arr)) drawCount += arr.length;
+          }
+        }
+      }
+      state.totalNoteCount = noteCount;
+      state.totalDrawCount = drawCount;
+      return { noteCount, drawCount, total: noteCount + drawCount };
+    }
+
+    async function loadCurrentAnnotations() {
+      state.notesByPage = {};
+      state.drawingsByPage = {};
+      if (!state.pdfKey) return;
+      const rec = await dbGet('annotations', state.pdfKey);
+      if (rec) {
+        state.notesByPage = rec.notes || {};
+        state.drawingsByPage = rec.drawings || {};
+      }
+    }
+
+    async function saveCurrentAnnotations() {
+      if (!state.pdfKey) return;
+      await dbPut('annotations', {
+        pdfKey: state.pdfKey,
+        notes: state.notesByPage,
+        drawings: state.drawingsByPage,
+        updatedAt: Date.now()
+      });
+      const counts = await refreshAnnotationsCache();
+      if (counts.total > 0 && !state.meta.firstAnnotationAt) {
+        await saveMeta('firstAnnotationAt', Date.now());
+      }
+      evaluateBackupReminder(counts.total);
+    }
+
+    // ==================== 5日リマインダー判定 ====================
+    function evaluateBackupReminder(precomputedTotal) {
+      const total = typeof precomputedTotal === 'number'
+        ? precomputedTotal
+        : (state.totalNoteCount + state.totalDrawCount);
+
+      if (total < 1) {
+        dom.reminderBar.classList.remove('visible');
+        return;
+      }
+      const now = Date.now();
+      if (state.meta.reminderSnoozedUntil && now < state.meta.reminderSnoozedUntil) {
+        dom.reminderBar.classList.remove('visible');
+        return;
+      }
+      const baseTime = state.meta.lastBackupAt || state.meta.firstAnnotationAt;
+      if (!baseTime) {
+        dom.reminderBar.classList.remove('visible');
+        return;
+      }
+      dom.reminderBar.classList.toggle('visible', (now - baseTime) >= FIVE_DAYS_MS);
+    }
+
+    // ==================== 控えの保存（完全同期ダウンロード） ====================
+    function formatDateJP(ts) {
+      if (!ts) return 'まだありません';
+      const d = new Date(ts);
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ` +
+        `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function updateBackupModalStatsSync() {
+      dom.backupStats.innerHTML =
+        `前回の控え保存：${formatDateJP(state.meta.lastBackupAt)}<br />` +
+        `現在の書き込み：付箋 ${state.totalNoteCount}件・手書き ${state.totalDrawCount}件`;
+    }
+
+    function handleBackupSave() {
+      const total = state.totalNoteCount + state.totalDrawCount;
+      if (total === 0) {
+        showToast('保存する書き込みがまだありません');
+        return;
+      }
+
+      trackEvent('save_backup', { total_items: total });
+
+      const payload = {
+        magic: BACKUP_MAGIC,
+        exportedAt: Date.now(),
+        lastPageByPdf: state.meta.lastPageByPdf || {},
+        annotations: state.allAnnotationsCache
+      };
+
+      const d = new Date();
+      const fileName = `行政書士アプリ控え_${d.getMonth() + 1}月${d.getDate()}日.txt`;
+      const textContent = JSON.stringify(payload);
+
+      if (state.lastBackupBlobUrl) {
+        try { URL.revokeObjectURL(state.lastBackupBlobUrl); } catch (e) {}
+      }
+      const blob = new Blob([textContent], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      state.lastBackupBlobUrl = url;
+      try {
+        state.lastBackupFile = new File([textContent], fileName, { type: 'text/plain' });
       } catch (e) {
-        console.warn('localStorage save error:', e);
+        state.lastBackupFile = null;
+      }
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      dom.btnManualDownload.href = url;
+      dom.btnManualDownload.download = fileName;
+      const canShareFile = !!(state.lastBackupFile && navigator.share &&
+        (!navigator.canShare || navigator.canShare({ files: [state.lastBackupFile] })));
+      dom.btnShareBackup.classList.toggle('hidden', !canShareFile);
+
+      const dev = detectDeviceType();
+      let msg = '';
+      if (dev === 'ios') {
+        msg = `「${fileName}」を保存しました。\n\n【保存先】\n「ファイル」アプリの「ダウンロード」フォルダに入っています。`;
+      } else if (dev === 'android') {
+        msg = `「${fileName}」の保存を開始しました。\n\n【保存先】\n「Files」アプリの「ダウンロード」フォルダに入ります。\n通知バーにダウンロード完了が出ない場合は、下のボタンを押してください。`;
+      } else {
+        msg = `「${fileName}」を保存しました。\n\n【保存先】\nパソコンの「ダウンロード」フォルダに入っています。`;
+      }
+
+      dom.saveDoneMessage.textContent = msg;
+      dom.modalBackup.classList.remove('open');
+      dom.modalSaveDone.classList.add('open');
+
+      state.meta.lastBackupAt = Date.now();
+      state.meta.reminderSnoozedUntil = 0;
+      dom.reminderBar.classList.remove('visible');
+      updateBackupModalStatsSync();
+      saveMeta('lastBackupAt', state.meta.lastBackupAt);
+      saveMeta('reminderSnoozedUntil', 0);
+    }
+
+    function setRestoreGuideTab(deviceType) {
+      document.querySelectorAll('.device-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.device === deviceType);
+      });
+      document.querySelectorAll('.device-guide-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `guide-panel-${deviceType}`);
+      });
+    }
+
+    async function handleBackupRestoreFile(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        let parsed = null;
+        try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+
+        if (!parsed || parsed.magic !== BACKUP_MAGIC || !Array.isArray(parsed.annotations)) {
+          showCustomModal(
+            'ファイルが違います',
+            'このファイルは書き込みの控えデータではないようです。\n「行政書士アプリ控え_○月○日.txt」という名前のファイルを選んでください。',
+            '閉じる',
+            null
+          );
+          return;
+        }
+
+        let noteCount = 0, drawCount = 0;
+        for (const rec of parsed.annotations) {
+          if (rec.notes) {
+            for (const arr of Object.values(rec.notes)) {
+              if (Array.isArray(arr)) noteCount += arr.length;
+            }
+          }
+          if (rec.drawings) {
+            for (const arr of Object.values(rec.drawings)) {
+              if (Array.isArray(arr)) drawCount += arr.length;
+            }
+          }
+        }
+
+        showCustomModal(
+          '控えから復元する',
+          `控えデータが見つかりました（付箋 ${noteCount}件・手書き ${drawCount}件）。\n現在のデータに復元しますか？`,
+          '復元する',
+          async () => {
+            trackEvent('restore_backup', { note_count: noteCount, draw_count: drawCount });
+            for (const rec of parsed.annotations) {
+              if (!rec.pdfKey) continue;
+              await dbPut('annotations', {
+                pdfKey: rec.pdfKey,
+                notes: rec.notes || {},
+                drawings: rec.drawings || {},
+                updatedAt: rec.updatedAt || Date.now()
+              });
+            }
+            if (parsed.lastPageByPdf && typeof parsed.lastPageByPdf === 'object') {
+              const merged = { ...(state.meta.lastPageByPdf || {}), ...parsed.lastPageByPdf };
+              await saveMeta('lastPageByPdf', merged);
+            }
+
+            if (state.pdfKey) {
+              await loadCurrentAnnotations();
+              renderNotes();
+              renderDrawings();
+            }
+
+            const counts = await refreshAnnotationsCache();
+            updateBackupModalStatsSync();
+            evaluateBackupReminder(counts.total);
+            dom.modalBackup.classList.remove('open');
+            dom.modalRestoreGuide.classList.remove('open');
+            showCustomModal(
+              '復元が完了しました',
+              `付箋 ${noteCount}件・手書き ${drawCount}件を復元しました。`,
+              'OK',
+              null
+            );
+          }
+        );
+      } catch (err) {
+        showCustomModal('読み込みエラー', 'ファイルの読み込みに失敗しました。', '閉じる', null);
+      }
+    }
+
+    // ==================== 教材・科目メニュー描画＆操作 ====================
+    function renderResumeCard() {
+      dom.resumeCardWrap.innerHTML = '';
+      const target = state.meta.lastOpenedTarget;
+      if (!target || !target.pdfKey) return;
+
+      const lastP = state.meta.lastPageByPdf[target.pdfKey] || 1;
+      let title = target.title || '';
+      if (!title && target.subjectId) {
+        const sub = APP_CONFIG.subjects.find(s => s.id === target.subjectId);
+        if (sub) title = sub.title;
+      }
+      if (!title) title = '前回開いたPDF';
+
+      const card = document.createElement('div');
+      card.className = 'resume-card';
+      card.innerHTML = `
+        <div>
+          <div class="resume-label">▶ 前回の続きから再開</div>
+          <div class="resume-title">${title}（${lastP}ページ目）</div>
+        </div>
+        <div class="resume-arrow">›</div>
+      `;
+      card.addEventListener('click', () => resumeLastOpened());
+      dom.resumeCardWrap.appendChild(card);
+    }
+
+    async function resumeLastOpened() {
+      const target = state.meta.lastOpenedTarget;
+      if (!target) return;
+      if (target.type === 'subject') {
+        const sub = APP_CONFIG.subjects.find(s => s.id === target.subjectId);
+        if (sub) {
+          await handleSubjectClick(sub);
+          return;
+        }
+      }
+      const savedPdf = await dbGet('pdfs', 'last_pdf');
+      if (savedPdf && savedPdf.buffer) {
+        state.activeSubjectId = 'custom';
+        const lastP = state.meta.lastPageByPdf[savedPdf.pdfKey] || 1;
+        await loadPdfFromBuffer(savedPdf.buffer, savedPdf.name, savedPdf.size, lastP, false, null);
+      } else {
+        showToast('前回のPDFが見つかりませんでした');
+      }
+    }
+
+    function renderSubjectMenu() {
+      renderResumeCard();
+      dom.subjectList.innerHTML = '';
+
+      for (const sub of APP_CONFIG.subjects) {
+        const cachedInfo = state.unlockedSubjects[sub.id];
+        const hasPackCode = !sub.free && !!state.meta.unlockedPacks[sub.packId];
+        const isUnlocked = sub.free || !!cachedInfo || hasPackCode;
+
+        const card = document.createElement('div');
+        card.className = `subject-card ${sub.free ? 'is-free unlocked' : isUnlocked ? 'unlocked' : 'locked'}`;
+
+        const iconText = isUnlocked ? '🔓' : '🔒';
+        let badgeHtml = '';
+        let descText = sub.subtitle;
+
+        if (sub.free) {
+          badgeHtml = '<span class="subject-badge badge-free">無料体験</span>';
+        } else if (isUnlocked) {
+          badgeHtml = '<span class="subject-badge badge-ready">解放済み</span>';
+          const lastP = cachedInfo ? state.meta.lastPageByPdf[cachedInfo.pdfKey] : null;
+          descText = lastP ? `続きから開く（${lastP}ページ目）` : 'タップして学習を開始';
+        } else {
+          badgeHtml = '<span class="subject-badge badge-lock">コードで解放</span>';
+        }
+
+        card.innerHTML = `
+          <div class="subject-icon">${iconText}</div>
+          <div class="subject-body">
+            <div class="subject-head">
+              <span class="subject-name">${sub.title}</span>
+              ${badgeHtml}
+            </div>
+            <div class="subject-desc">${descText}</div>
+          </div>
+          <div class="subject-right">
+            <span class="subject-arrow">›</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => handleSubjectClick(sub));
+        dom.subjectList.appendChild(card);
+      }
+    }
+
+    async function handleSubjectClick(sub) {
+      if (sub.free) {
+        await openFreeSubject(sub);
+        return;
+      }
+
+      // 1. すでに復号済みキャッシュがあれば即開く
+      const cached = await dbGet('pdfs', `subject_${sub.id}`);
+      if (cached && cached.buffer) {
+        state.activeSubjectId = sub.id;
+        await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, sub.id);
+        await saveMeta('lastOpenedTarget', {
+          type: 'subject',
+          subjectId: sub.id,
+          pdfKey: cached.pdfKey,
+          title: sub.title
+        });
+        return;
+      }
+
+      // 2. パック解放コードが保存済みなら、自動ダウンロード＆復号してキャッシュ保存
+      const savedCode = state.meta.unlockedPacks[sub.packId];
+      if (savedCode) {
+        dom.bootLoaderText.textContent = `${sub.title}を準備しています...`;
+        dom.bootLoader.classList.add('visible');
+        try {
+          const fetched = await fetchWithFallback(sub.primaryPath, sub.fallbackPath);
+          if (!fetched) {
+            showToast(`教材データが見つかりませんでした`);
+            return;
+          }
+          const { plainBuffer } = await decryptEncBuffer(fetched.buffer, savedCode);
+          state.activeSubjectId = sub.id;
+          await loadPdfFromBuffer(plainBuffer, `${sub.title}.pdf`, plainBuffer.byteLength, 1, true, sub.id);
+          showToast(`${sub.title}を開きました`);
+          return;
+        } catch (err) {
+          openUnlockModal(sub);
+          return;
+        } finally {
+          dom.bootLoader.classList.remove('visible');
+        }
+      }
+
+      // 3. 未解放ならロック解除モーダルを開く
+      openUnlockModal(sub);
+    }
+
+    function openUnlockModal(sub) {
+      state.unlockModalSubject = sub;
+      dom.unlockTitle.textContent = `🔒 ${sub.title}`;
+      if (sub.packId === 'pack_4laws') {
+        dom.unlockLead.textContent =
+          '残り4法パックの解放コードを入力すると、行政不服審査法・行政事件訴訟法・国家賠償法＆行政代執行法の3科目すべてが解放されます。';
+      } else {
+        dom.unlockLead.textContent =
+          `${sub.title}（${sub.subtitle}）の解放コードを入力すると、そのまま学習を開始できます。`;
+      }
+      dom.unlockCodeInput.value = '';
+      dom.unlockError.textContent = '';
+      dom.unlockError.classList.remove('visible');
+      dom.btnUnlockSubmit.disabled = false;
+      dom.btnUnlockSubmit.textContent = '🔓 このコードで解放する';
+      dom.btnBuyBase.href = APP_CONFIG.baseUrls[sub.packId] || APP_CONFIG.baseUrls.pack_4laws;
+      dom.modalUnlock.classList.add('open');
+      setTimeout(() => dom.unlockCodeInput.focus(), 60);
+    }
+
+    async function handleUnlockSubmit() {
+      const sub = state.unlockModalSubject;
+      if (!sub) return;
+      const rawInput = dom.unlockCodeInput.value;
+      if (!normalizeCode(rawInput)) {
+        dom.unlockError.textContent = '解放コードを入力してください。';
+        dom.unlockError.classList.add('visible');
+        return;
+      }
+
+      dom.unlockError.classList.remove('visible');
+      dom.btnUnlockSubmit.disabled = true;
+      dom.btnUnlockSubmit.textContent = '確認・復号中...';
+
+      try {
+        const fetched = await fetchWithFallback(sub.primaryPath, sub.fallbackPath);
+        if (!fetched) {
+          dom.unlockError.textContent = `教材データ（${sub.primaryPath}）がまだ配置されていません。`;
+          dom.unlockError.classList.add('visible');
+          return;
+        }
+
+        const { plainBuffer, normalizedCode } = await decryptEncBuffer(fetched.buffer, rawInput);
+
+        // パック解放コードを保存（同じpackIdの他科目も自動で解放済み表示に）
+        state.meta.unlockedPacks[sub.packId] = normalizedCode;
+        await saveMeta('unlockedPacks', state.meta.unlockedPacks);
+        trackEvent('unlock_pack', { pack_id: sub.packId, subject_id: sub.id });
+
+        dom.modalUnlock.classList.remove('open');
+        state.activeSubjectId = sub.id;
+        await loadPdfFromBuffer(plainBuffer, `${sub.title}.pdf`, plainBuffer.byteLength, 1, true, sub.id);
+        showToast(`${sub.title}を解放しました！`);
+      } catch (err) {
+        if (err && err.message === 'INVALID_FORMAT') {
+          dom.unlockError.textContent = '教材データの形式が正しくありません。';
+        } else {
+          dom.unlockError.textContent = '解放コードが正しくありません。入力ミスがないかご確認ください。';
+        }
+        dom.unlockError.classList.add('visible');
+      } finally {
+        dom.btnUnlockSubmit.disabled = false;
+        dom.btnUnlockSubmit.textContent = '🔓 このコードで解放する';
+      }
+    }
+
+    // 無料収録：行政手続法PDFを読み込み（./pdfs/tetsuzuki.pdf → ./tetsuzuki.pdf → 内蔵3ページサンプル）
+    async function openFreeSubject(sub) {
+      dom.bootLoaderText.textContent = '行政手続法を読み込んでいます...';
+      dom.bootLoader.classList.add('visible');
+      try {
+        const fetched = await fetchWithFallback(sub.primaryPath, sub.fallbackPath);
+        if (!fetched) throw new Error('Free PDF not found');
+
+        const head = new Uint8Array(fetched.buffer, 0, 4);
+        if (head[0] !== 0x25 || head[1] !== 0x50 || head[2] !== 0x44 || head[3] !== 0x46) {
+          throw new Error('Not a PDF');
+        }
+
+        state.activeSubjectId = 'tetsuzuki';
+        await loadPdfFromBuffer(fetched.buffer, '行政手続法_全46条.pdf', fetched.buffer.byteLength, 1, false, 'tetsuzuki');
+        await saveMeta('lastOpenedTarget', {
+          type: 'subject',
+          subjectId: 'tetsuzuki',
+          pdfKey: state.pdfKey,
+          title: '行政手続法'
+        });
+        showToast('行政手続法（無料体験）を開きました');
+      } catch (e) {
+        state.source = 'sample';
+        state.activeSubjectId = 'tetsuzuki';
+        state.pdfDoc = null;
+        state.pdfKey = 'sample_3p';
+        state.totalPages = 3;
+        state.currentPage = state.meta.lastPageByPdf['sample_3p'] || 1;
+        state.showAll = false;
+        await loadCurrentAnnotations();
+        await saveMeta('lastOpenedTarget', {
+          type: 'subject',
+          subjectId: 'tetsuzuki',
+          pdfKey: 'sample_3p',
+          title: '行政手続法（無料体験）'
+        });
+        enterViewerMode();
+        await fitToWidth();
+        showToast('行政手続法（無料体験サンプル）を開きました');
+      } finally {
+        dom.bootLoader.classList.remove('visible');
       }
     }
 
     // ==================== 画面・モード切替 ====================
-    function enterViewerMode() {
-      dom.uploadScreen.classList.add('hidden');
-      dom.subBar.classList.add('visible');
-      dom.viewerViewport.classList.add('visible');
-      dom.bottomBar.classList.add('visible');
-      dom.btnHeaderOpen.classList.remove('hidden');
-      dom.btnHeaderClear.classList.remove('hidden');
-      setToolMode('flip');
-    }
-
-    function exitViewerMode() {
-      state.source = 'idle';
-      state.pdfDoc = null;
-      state.docKey = null;
-      dom.uploadScreen.classList.remove('hidden');
+    function showMenuScreen() {
+      state.view = 'menu';
+      renderSubjectMenu();
+      dom.menuScreen.classList.remove('hidden');
       dom.subBar.classList.remove('visible');
       dom.drawToolbar.classList.remove('visible');
       dom.viewerViewport.classList.remove('visible');
       dom.bottomBar.classList.remove('visible');
-      dom.btnHeaderOpen.classList.add('hidden');
-      dom.btnHeaderClear.classList.add('hidden');
+    }
+
+    function enterViewerMode() {
+      state.view = 'viewer';
+      dom.menuScreen.classList.add('hidden');
+      dom.subBar.classList.add('visible');
+      dom.viewerViewport.classList.add('visible');
+      dom.bottomBar.classList.add('visible');
+      setToolMode('flip');
     }
 
     function setToolMode(mode) {
@@ -1342,7 +2890,7 @@
       const totalPixels = width * height;
       const maskMap = new Uint8Array(totalPixels);
       const threshold = FIXED_SENSITIVITY;
-      const minBlue = 70; // 黄色装飾線(#f5b800等)を確実に除外
+      const minBlue = 68;
 
       for (let p = 0; p < totalPixels; p++) {
         const i = p * 4;
@@ -1351,13 +2899,10 @@
         if (diff < threshold) continue;
         if (r > g && g > b && r >= 185 && b >= minBlue) {
           const ratio = (g - b) / diff;
-          if (ratio >= 0.30 && ratio <= 0.68) {
-            maskMap[p] = 1;
-          }
+          if (ratio >= 0.30 && ratio <= 0.68) maskMap[p] = 1;
         }
       }
 
-      // 周囲1pxアンチエイリアス拡張
       for (let y = 1; y < height - 1; y++) {
         const rowOffset = y * width;
         for (let x = 1; x < width - 1; x++) {
@@ -1376,9 +2921,7 @@
             const ndiff = nr - nb;
             if (ndiff > 6 && nr >= ng && ng >= nb && nr >= 175 && nb >= minBlue) {
               const nratio = (ng - nb) / ndiff;
-              if (nratio >= 0.25 && nratio <= 0.72) {
-                maskMap[np] = 2;
-              }
+              if (nratio >= 0.25 && nratio <= 0.72) maskMap[np] = 2;
             }
           }
         }
@@ -1386,7 +2929,6 @@
 
       const hotspots = extractHotspots(maskMap, src, width, height, bracketSpans || []);
 
-      // 有効なホットスポット内のオレンジのみ完全白抜き
       for (const spot of hotspots) {
         const yEnd = Math.min(height, spot.y + spot.h);
         const xEnd = Math.min(width, spot.x + spot.w);
@@ -1517,7 +3059,6 @@
         line.boxes.sort((a, b) => a.minX - b.minX);
         const lineH = Math.max(12, line.maxY - line.minY);
         let cur = null;
-
         for (const box of line.boxes) {
           if (!cur) { cur = { ...box }; continue; }
           const gap = box.minX - cur.maxX;
@@ -1552,7 +3093,6 @@
         }
       }
 
-      // 方法A：PDFテキストレイヤーの【...】スパン照合
       if (bracketSpans.length > 0) {
         const spanToGroup = new Map();
         for (const spot of filtered) {
@@ -1573,7 +3113,6 @@
         }
       }
 
-      // 方法B：画像ベース行またぎ結合
       const spotLines = [];
       const sortedByY = [...filtered].sort((a, b) => a.y - b.y);
       for (const spot of sortedByY) {
@@ -1639,7 +3178,6 @@
         const textContent = await page.getTextContent();
         const spans = [];
         let currentSpan = null;
-
         for (const item of textContent.items) {
           const str = item.str;
           if (!str) continue;
@@ -1687,9 +3225,7 @@
         }
         if (currentSpan && currentSpan.rects.length > 0) spans.push(currentSpan);
         return spans;
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     // ==================== キャンバス表示更新 ====================
@@ -1716,7 +3252,7 @@
 
       dom.progressPill.textContent = `めくり: ${revG} / ${totalG}`;
       dom.btnResetAll.classList.toggle('hidden', !(revealedGroups.size > 0 || state.showAll));
-      dom.btnToggleAll.textContent = state.showAll ? 'すべて隠す' : 'すべて表示';
+      dom.btnToggleAll.textContent = state.showAll ? '答えを隠す' : '答えを表示';
       dom.btnToggleAll.classList.toggle('is-revealed', state.showAll);
       dom.pageInput.value = state.currentPage;
       dom.pageInput.max = state.totalPages;
@@ -1726,8 +3262,7 @@
       dom.zoomLabel.textContent = `${Math.round(state.scale * 100)}%`;
     }
 
-    // ==================== ページ描画 ====================
-    async function renderCurrentPage() {
+    async function renderCurrentPage(slideDir) {
       if (state.isRendering) return;
       state.isRendering = true;
       dom.pageLoader.classList.add('visible');
@@ -1737,8 +3272,7 @@
         if (state.source === 'sample') {
           state.bracketSpans = [];
           const res = renderSamplePage(state.currentPage);
-          cssW = res.cssW;
-          cssH = res.cssH;
+          cssW = res.cssW; cssH = res.cssH;
         } else if (state.source === 'pdf' && state.pdfDoc) {
           const page = await state.pdfDoc.getPage(state.currentPage);
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1757,7 +3291,6 @@
           state.bracketSpans = await extractBracketSpansFromPDF(page, viewport);
         }
 
-        // 手書きキャンバスをPDFキャンバスと同サイズに同期
         dom.drawCanvas.width = dom.canvas.width;
         dom.drawCanvas.height = dom.canvas.height;
         dom.drawCanvas.style.width = `${cssW}px`;
@@ -1771,8 +3304,13 @@
         applyDisplayState();
         renderDrawings();
         renderNotes();
+
+        if (slideDir === 'next' || slideDir === 'prev') {
+          dom.canvasStage.classList.remove('anim-next', 'anim-prev');
+          void dom.canvasStage.offsetWidth;
+          dom.canvasStage.classList.add(slideDir === 'next' ? 'anim-next' : 'anim-prev');
+        }
       } catch (err) {
-        console.error(err);
         showToast('ページの読み込みに失敗しました');
       } finally {
         state.isRendering = false;
@@ -1780,7 +3318,7 @@
       }
     }
 
-    // ==================== サンプル行政法ページ（全3ページ） ====================
+    // ==================== 内蔵サンプル行政法ページ（全3ページ） ====================
     function renderSamplePage(pageNum) {
       const baseW = 720, baseH = 1018;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1834,9 +3372,9 @@
         ctx.lineWidth = 2;
         ctx.fillRect(44, y, baseW - 88, 118);
         ctx.strokeRect(44, y, baseW - 88, 118);
-        ctx.fillStyle = '#cc0000';
+        ctx.fillStyle = '#c8102e';
         ctx.font = 'bold 15px "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
-        ctx.fillText('★ ひっかけポイント', 62, y + 30);
+        ctx.fillText('★ ひっかけポイント（左右スワイプでページ移動できます）', 62, y + 30);
         lines.forEach((segs, idx) => drawRichLine(segs, 62, y + 64 + idx * 30));
       }
 
@@ -1907,9 +3445,7 @@
         ], 44, 244);
 
         drawHeading('第11条（被告適格）', 320);
-        drawRichLine([
-          { t: '処分庁が国又は公共団体に所属する場合、当該処分庁の所属する' }
-        ], 44, 356);
+        drawRichLine([{ t: '処分庁が国又は公共団体に所属する場合、当該処分庁の所属する' }], 44, 356);
         drawRichLine([
           { t: '【' }, { t: '国又は公共団体', orange: true }, { t: '】を被告として提起しなければならない。' }
         ], 44, 388);
@@ -1924,28 +3460,49 @@
       return { cssW, cssH };
     }
 
-    // ==================== PDF読み込み＆ズーム・ページ移動 ====================
-    async function loadPdfFromBuffer(buffer, name, size, startPage = 1, saveToIDB = true) {
+    // ==================== PDF読み込み＆科目紐付け ====================
+    async function loadPdfFromBuffer(buffer, name, size, startPage = 1, saveToDb = true, subjectId = null) {
       try {
-        // PDF.jsへ渡す用にコピー（元bufferがdetachされるのを防ぐ）
         const copyForPdf = buffer.slice(0);
         const loadingTask = pdfjsLib.getDocument({ data: copyForPdf });
         state.pdfDoc = await loadingTask.promise;
         state.source = 'pdf';
-        state.docKey = `${name}_${size}`;
+        state.pdfKey = `${name}_${size}`;
         state.totalPages = state.pdfDoc.numPages;
-        state.currentPage = Math.min(Math.max(1, startPage), state.totalPages);
+
+        const savedPage = state.meta.lastPageByPdf[state.pdfKey] || startPage;
+        state.currentPage = Math.min(Math.max(1, savedPage), state.totalPages);
         state.showAll = false;
 
-        loadAnnotationsFromStorage();
-        if (saveToIDB) {
-          await saveLastPdfToIDB(buffer, name, size, state.currentPage);
+        await loadCurrentAnnotations();
+
+        if (saveToDb) {
+          const recordId = subjectId ? `subject_${subjectId}` : 'last_pdf';
+          await dbPut('pdfs', {
+            id: recordId,
+            buffer,
+            name,
+            size,
+            pdfKey: state.pdfKey,
+            updatedAt: Date.now()
+          });
+          if (subjectId) {
+            await refreshUnlockedSubjects();
+          }
+          state.meta.lastPageByPdf[state.pdfKey] = state.currentPage;
+          await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
+          const sub = subjectId ? APP_CONFIG.subjects.find(s => s.id === subjectId) : null;
+          await saveMeta('lastOpenedTarget', {
+            type: subjectId ? 'subject' : 'custom',
+            subjectId: subjectId || 'custom',
+            pdfKey: state.pdfKey,
+            title: sub ? sub.title : name.replace(/\.pdf$/i, '')
+          });
         }
 
         enterViewerMode();
         await fitToWidth();
       } catch (err) {
-        console.error(err);
         showToast('PDFの読み込みに失敗しました');
       }
     }
@@ -1955,8 +3512,10 @@
         showToast('PDFファイルを選択してください');
         return;
       }
+      trackEvent('load_pdf', { source: 'header_file' });
       const buffer = await file.arrayBuffer();
-      await loadPdfFromBuffer(buffer, file.name, file.size, 1, true);
+      state.activeSubjectId = 'custom';
+      await loadPdfFromBuffer(buffer, file.name, file.size, 1, true, null);
       showToast(`読み込み完了（全${state.totalPages}ページ）`);
     }
 
@@ -1972,7 +3531,7 @@
       await renderCurrentPage();
     }
 
-    function goToPage(targetPage) {
+    async function goToPage(targetPage, slideDir) {
       const clamped = Math.min(Math.max(1, Math.floor(targetPage)), state.totalPages);
       if (clamped === state.currentPage) {
         dom.pageInput.value = state.currentPage;
@@ -1981,9 +3540,103 @@
       state.currentPage = clamped;
       state.showAll = false;
       dom.viewerViewport.scrollTop = 0;
-      updateLastPdfPageInIDB(state.currentPage);
-      renderCurrentPage();
+
+      if (state.pdfKey) {
+        state.meta.lastPageByPdf[state.pdfKey] = state.currentPage;
+        await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
+      }
+      await renderCurrentPage(slideDir);
     }
+
+    // ==================== 電子書籍風 左右スワイプページ移動 ====================
+    const swipe = {
+      active: false, startX: 0, startY: 0, startTime: 0,
+      startScrollLeft: 0, isHorizScrollable: false, eligibleDir: null
+    };
+
+    function isAnyModalOpen() {
+      return document.querySelectorAll('.modal-backdrop.open').length > 0;
+    }
+
+    function hideSwipePills() {
+      dom.swipePillLeft.classList.remove('show');
+      dom.swipePillRight.classList.remove('show');
+    }
+
+    dom.viewerViewport.addEventListener('touchstart', (e) => {
+      if (state.toolMode !== 'flip' || state.isDraggingNote || isAnyModalOpen()) {
+        swipe.active = false; return;
+      }
+      if (e.touches.length !== 1) {
+        swipe.active = false; hideSwipePills(); return;
+      }
+      const t = e.touches[0];
+      swipe.active = true;
+      swipe.startX = t.clientX;
+      swipe.startY = t.clientY;
+      swipe.startTime = Date.now();
+      swipe.startScrollLeft = dom.viewerViewport.scrollLeft;
+      swipe.isHorizScrollable = dom.viewerViewport.scrollWidth > dom.viewerViewport.clientWidth + 4;
+      swipe.eligibleDir = null;
+    }, { passive: true });
+
+    dom.viewerViewport.addEventListener('touchmove', (e) => {
+      if (!swipe.active) return;
+      if (e.touches.length !== 1) { swipe.active = false; hideSwipePills(); return; }
+      const t = e.touches[0];
+      const dx = t.clientX - swipe.startX;
+      const dy = t.clientY - swipe.startY;
+
+      if (Math.abs(dy) > Math.abs(dx) * 0.85 && Math.abs(dy) > 15) {
+        hideSwipePills(); swipe.eligibleDir = null; return;
+      }
+      if (Math.abs(dx) < 25) {
+        hideSwipePills(); swipe.eligibleDir = null; return;
+      }
+
+      const vp = dom.viewerViewport;
+      if (dx < 0) {
+        const atRightEdge = !swipe.isHorizScrollable || (swipe.startScrollLeft + vp.clientWidth >= vp.scrollWidth - 3);
+        if (atRightEdge) {
+          swipe.eligibleDir = 'next';
+          dom.swipePillLeft.classList.remove('show');
+          dom.swipePillRight.textContent = state.currentPage < state.totalPages ? '次のページ ▶' : '最後のページです';
+          dom.swipePillRight.classList.add('show');
+        } else { swipe.eligibleDir = null; hideSwipePills(); }
+      } else {
+        const atLeftEdge = !swipe.isHorizScrollable || (swipe.startScrollLeft <= 3);
+        if (atLeftEdge) {
+          swipe.eligibleDir = 'prev';
+          dom.swipePillRight.classList.remove('show');
+          dom.swipePillLeft.textContent = state.currentPage > 1 ? '◀ 前のページ' : '最初のページです';
+          dom.swipePillLeft.classList.add('show');
+        } else { swipe.eligibleDir = null; hideSwipePills(); }
+      }
+    }, { passive: true });
+
+    dom.viewerViewport.addEventListener('touchend', (e) => {
+      hideSwipePills();
+      if (!swipe.active) return;
+      swipe.active = false;
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipe.startX;
+      const dy = t.clientY - swipe.startY;
+      const elapsed = Date.now() - swipe.startTime;
+
+      if (elapsed < 800 && Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5 && swipe.eligibleDir) {
+        if (swipe.eligibleDir === 'next' && state.currentPage < state.totalPages) {
+          goToPage(state.currentPage + 1, 'next');
+        } else if (swipe.eligibleDir === 'prev' && state.currentPage > 1) {
+          goToPage(state.currentPage - 1, 'prev');
+        }
+      }
+      swipe.eligibleDir = null;
+    }, { passive: true });
+
+    dom.viewerViewport.addEventListener('touchcancel', () => {
+      swipe.active = false; swipe.eligibleDir = null; hideSwipePills();
+    }, { passive: true });
 
     // ==================== 付箋（テキスト）メモ機能 ====================
     function renderNotes() {
@@ -1998,44 +3651,39 @@
         el.style.fontSize = `${Math.max(10, Math.round(basePx * state.scale))}px`;
         el.textContent = note.text;
 
-        // タップ編集＆付箋モード時ドラッグ移動
-        let dragStart = null;
-        let moved = false;
-
+        let dragStart = null, moved = false;
         el.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
           dragStart = { x: e.clientX, y: e.clientY, origX: note.x, origY: note.y };
           moved = false;
           if (state.toolMode === 'note') {
+            state.isDraggingNote = true;
             el.setPointerCapture(e.pointerId);
           }
         });
-
         el.addEventListener('pointermove', (e) => {
           if (!dragStart || state.toolMode !== 'note') return;
           const dx = e.clientX - dragStart.x;
           const dy = e.clientY - dragStart.y;
           if (Math.hypot(dx, dy) > 5) moved = true;
           if (!moved) return;
-
           const rect = dom.canvasStage.getBoundingClientRect();
           note.x = Math.min(0.92, Math.max(0, dragStart.origX + dx / rect.width));
           note.y = Math.min(0.92, Math.max(0, dragStart.origY + dy / rect.height));
           el.style.left = `${note.x * 100}%`;
           el.style.top = `${note.y * 100}%`;
         });
-
         el.addEventListener('pointerup', (e) => {
           if (!dragStart) return;
           e.stopPropagation();
           dragStart = null;
-          if (moved) {
-            saveAnnotationsToStorage();
-          } else {
-            openNoteModal(false, note);
-          }
+          state.isDraggingNote = false;
+          if (moved) saveCurrentAnnotations();
+          else openNoteModal(false, note);
         });
-
+        el.addEventListener('pointercancel', () => {
+          dragStart = null; state.isDraggingNote = false;
+        });
         dom.notesLayer.appendChild(el);
       }
     }
@@ -2044,8 +3692,7 @@
       state.editingNote = {
         isNew,
         id: isNew ? 'n_' + Date.now() : noteObj.id,
-        x: noteObj.x,
-        y: noteObj.y,
+        x: noteObj.x, y: noteObj.y,
         color: noteObj.color || 'yellow',
         size: noteObj.size || 'medium'
       };
@@ -2083,43 +3730,33 @@
       });
     });
 
-    dom.btnNoteSave.addEventListener('click', () => {
+    dom.btnNoteSave.addEventListener('click', async () => {
       if (!state.editingNote) return;
       const text = dom.noteTextarea.value.trim();
-      if (!text) {
-        showToast('メモを入力してください');
-        return;
-      }
+      if (!text) { showToast('メモを入力してください'); return; }
       if (!state.notesByPage[state.currentPage]) state.notesByPage[state.currentPage] = [];
       const list = state.notesByPage[state.currentPage];
-
       if (state.editingNote.isNew) {
         list.push({
-          id: state.editingNote.id,
-          x: state.editingNote.x,
-          y: state.editingNote.y,
-          text,
-          color: state.editingNote.color,
-          size: state.editingNote.size
+          id: state.editingNote.id, x: state.editingNote.x, y: state.editingNote.y,
+          text, color: state.editingNote.color, size: state.editingNote.size
         });
       } else {
         const target = list.find(n => n.id === state.editingNote.id);
         if (target) {
-          target.text = text;
-          target.color = state.editingNote.color;
-          target.size = state.editingNote.size;
+          target.text = text; target.color = state.editingNote.color; target.size = state.editingNote.size;
         }
       }
-      saveAnnotationsToStorage();
+      await saveCurrentAnnotations();
       renderNotes();
       dom.modalNote.classList.remove('open');
     });
 
-    dom.btnNoteDelete.addEventListener('click', () => {
+    dom.btnNoteDelete.addEventListener('click', async () => {
       if (!state.editingNote || state.editingNote.isNew) return;
       const list = state.notesByPage[state.currentPage] || [];
       state.notesByPage[state.currentPage] = list.filter(n => n.id !== state.editingNote.id);
-      saveAnnotationsToStorage();
+      await saveCurrentAnnotations();
       renderNotes();
       dom.modalNote.classList.remove('open');
       showToast('付箋を削除しました');
@@ -2128,11 +3765,9 @@
     // ==================== 手書きペン／マーカー機能 ====================
     function renderDrawings() {
       const ctx = dom.drawCtx;
-      const w = dom.drawCanvas.width;
-      const h = dom.drawCanvas.height;
+      const w = dom.drawCanvas.width, h = dom.drawCanvas.height;
       ctx.clearRect(0, 0, w, h);
-
-      const strokes = state.strokesByPage[state.currentPage] || [];
+      const strokes = state.drawingsByPage[state.currentPage] || [];
       for (const s of strokes) {
         if (!s.points || s.points.length < 2) continue;
         ctx.save();
@@ -2151,7 +3786,6 @@
           ctx.strokeStyle = s.color;
           ctx.lineWidth = s.size * (w / 720);
         }
-
         ctx.beginPath();
         ctx.moveTo(s.points[0].x * w, s.points[0].y * h);
         for (let i = 1; i < s.points.length; i++) {
@@ -2167,18 +3801,12 @@
       e.preventDefault();
       dom.drawCanvas.setPointerCapture(e.pointerId);
       const rect = dom.drawCanvas.getBoundingClientRect();
-      const pt = {
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top) / rect.height
-      };
       state.activeStroke = {
-        tool: state.drawTool,
-        color: state.drawColor,
-        size: state.drawSize,
-        points: [pt]
+        tool: state.drawTool, color: state.drawColor, size: state.drawSize,
+        points: [{ x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height }]
       };
-      if (!state.strokesByPage[state.currentPage]) state.strokesByPage[state.currentPage] = [];
-      state.strokesByPage[state.currentPage].push(state.activeStroke);
+      if (!state.drawingsByPage[state.currentPage]) state.drawingsByPage[state.currentPage] = [];
+      state.drawingsByPage[state.currentPage].push(state.activeStroke);
     });
 
     dom.drawCanvas.addEventListener('pointermove', (e) => {
@@ -2195,7 +3823,7 @@
     function finishStroke() {
       if (!state.activeStroke) return;
       state.activeStroke = null;
-      saveAnnotationsToStorage();
+      saveCurrentAnnotations();
     }
     dom.drawCanvas.addEventListener('pointerup', finishStroke);
     dom.drawCanvas.addEventListener('pointercancel', finishStroke);
@@ -2206,35 +3834,31 @@
         document.querySelectorAll('.btn-tool[data-tool]').forEach(b => b.classList.toggle('active', b === btn));
       });
     });
-
     document.querySelectorAll('.color-dot').forEach(btn => {
       btn.addEventListener('click', () => {
         state.drawColor = btn.dataset.color;
         document.querySelectorAll('.color-dot').forEach(b => b.classList.toggle('active', b === btn));
       });
     });
-
     document.querySelectorAll('.size-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.drawSize = Number(btn.dataset.size);
         document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', b === btn));
       });
     });
-
-    dom.btnDrawUndo.addEventListener('click', () => {
-      const list = state.strokesByPage[state.currentPage];
+    dom.btnDrawUndo.addEventListener('click', async () => {
+      const list = state.drawingsByPage[state.currentPage];
       if (list && list.length > 0) {
         list.pop();
-        saveAnnotationsToStorage();
+        await saveCurrentAnnotations();
         renderDrawings();
       }
     });
-
-    dom.btnDrawClear.addEventListener('click', () => {
-      const list = state.strokesByPage[state.currentPage];
+    dom.btnDrawClear.addEventListener('click', async () => {
+      const list = state.drawingsByPage[state.currentPage];
       if (list && list.length > 0) {
-        state.strokesByPage[state.currentPage] = [];
-        saveAnnotationsToStorage();
+        state.drawingsByPage[state.currentPage] = [];
+        await saveCurrentAnnotations();
         renderDrawings();
         showToast('このページの手書きを消去しました');
       }
@@ -2250,10 +3874,9 @@
       const dx = e.clientX - state.pointerDownPos.x;
       const dy = e.clientY - state.pointerDownPos.y;
       state.pointerDownPos = null;
-      if (Math.hypot(dx, dy) >= 10) return; // スクロール誤爆防止
+      if (Math.hypot(dx, dy) >= 10) return;
 
       const rect = dom.canvas.getBoundingClientRect();
-
       if (state.toolMode === 'note') {
         const nx = Math.min(0.85, Math.max(0.02, (e.clientX - rect.left) / rect.width));
         const ny = Math.min(0.88, Math.max(0.02, (e.clientY - rect.top) / rect.height));
@@ -2266,13 +3889,11 @@
         const scaleY = dom.canvas.height / rect.height;
         const cx = (e.clientX - rect.left) * scaleX;
         const cy = (e.clientY - rect.top) * scaleY;
-
         const pad = 6;
         const hitSpot = state.hotspots.find(s =>
           cx >= s.x - pad && cx <= s.x + s.w + pad &&
           cy >= s.y - pad && cy <= s.y + s.h + pad
         );
-
         if (hitSpot) {
           if (state.showAll) {
             state.showAll = false;
@@ -2287,15 +3908,11 @@
       }
     });
 
-    // ==================== 各種イベントリスナー ====================
-    dom.btnSelectFile.addEventListener('click', () => dom.fileInput.click());
-    dom.btnHeaderOpen.addEventListener('click', () => dom.fileInput.click());
+    // ==================== 各種UIイベント ====================
+    dom.brandHomeBtn.addEventListener('click', showMenuScreen);
+    dom.btnOpenMenu.addEventListener('click', showMenuScreen);
 
-    dom.btnHeaderClear.addEventListener('click', async () => {
-      await clearLastPdfFromIDB();
-      exitViewerMode();
-      showToast('記憶したPDFをクリアしました');
-    });
+    dom.btnHeaderPdf.addEventListener('click', () => dom.fileInput.click());
 
     dom.fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -2303,43 +3920,80 @@
       e.target.value = '';
     });
 
-    dom.uploadCard.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dom.uploadCard.classList.add('drag-over');
+    // ロック解除モーダル内アクション
+    dom.btnUnlockSubmit.addEventListener('click', handleUnlockSubmit);
+    dom.unlockCodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleUnlockSubmit();
     });
-    dom.uploadCard.addEventListener('dragleave', () => dom.uploadCard.classList.remove('drag-over'));
-    dom.uploadCard.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dom.uploadCard.classList.remove('drag-over');
-      const file = e.dataTransfer.files[0];
-      if (file) loadPdfFile(file);
-    });
-
-    dom.btnLoadSample.addEventListener('click', async () => {
-      state.source = 'sample';
-      state.pdfDoc = null;
-      state.docKey = 'sample_gyosei_v1';
-      state.currentPage = 1;
-      state.totalPages = 3;
-      state.showAll = false;
-      loadAnnotationsFromStorage();
-      enterViewerMode();
-      await fitToWidth();
-      showToast('サンプル（全3ページ）を表示しました');
+    dom.btnBuyBase.addEventListener('click', () => {
+      if (state.unlockModalSubject) {
+        trackEvent('click_base_buy', {
+          pack_id: state.unlockModalSubject.packId,
+          subject_id: state.unlockModalSubject.id
+        });
+      }
     });
 
-    dom.modeTabs.forEach(tab => {
-      tab.addEventListener('click', () => setToolMode(tab.dataset.mode));
+    // 初回ホーム画面追加バナー
+    dom.btnPwaBannerGuide.addEventListener('click', () => {
+      trackEvent('pwa_banner_guide');
+      dom.modalPwa.classList.add('open');
+    });
+    dom.btnPwaBannerClose.addEventListener('click', async () => {
+      trackEvent('pwa_banner_dismiss');
+      dom.pwaBanner.classList.remove('visible');
+      try { window.localStorage.setItem(PWA_DISMISS_LS_KEY, '1'); } catch (e) {}
+      await saveMeta('pwaBannerDismissed', true);
     });
 
+    // 控え・復元・アプリ化
+    dom.btnOpenBackup.addEventListener('click', () => {
+      updateBackupModalStatsSync();
+      dom.modalBackup.classList.add('open');
+    });
+    dom.btnOpenPwa.addEventListener('click', () => dom.modalPwa.classList.add('open'));
+    dom.btnBackupSave.addEventListener('click', handleBackupSave);
+    dom.btnRemSave.addEventListener('click', handleBackupSave);
+    dom.btnRemLater.addEventListener('click', async () => {
+      await saveMeta('reminderSnoozedUntil', Date.now() + SNOOZE_24H_MS);
+      dom.reminderBar.classList.remove('visible');
+    });
+    dom.btnShareBackup.addEventListener('click', async () => {
+      if (!state.lastBackupFile || !navigator.share) return;
+      try {
+        await navigator.share({
+          title: '行政書士アプリ 書き込みの控え',
+          files: [state.lastBackupFile]
+        });
+      } catch (e) {}
+    });
+    dom.btnBackupRestore.addEventListener('click', () => {
+      dom.modalBackup.classList.remove('open');
+      setRestoreGuideTab(detectDeviceType());
+      dom.modalRestoreGuide.classList.add('open');
+    });
+    document.querySelectorAll('.device-tab').forEach(btn => {
+      btn.addEventListener('click', () => setRestoreGuideTab(btn.dataset.device));
+    });
+    dom.btnChooseRestoreFile.addEventListener('click', () => dom.restoreFileInput.click());
+    dom.btnChooseRestoreAny.addEventListener('click', () => dom.restoreFileAnyInput.click());
+    dom.restoreFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) handleBackupRestoreFile(file);
+      e.target.value = '';
+    });
+    dom.restoreFileAnyInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) handleBackupRestoreFile(file);
+      e.target.value = '';
+    });
+
+    // ビューア操作
+    dom.modeTabs.forEach(tab => tab.addEventListener('click', () => setToolMode(tab.dataset.mode)));
     dom.btnPrev.addEventListener('click', () => goToPage(state.currentPage - 1));
     dom.btnNext.addEventListener('click', () => goToPage(state.currentPage + 1));
-
     dom.pageInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        goToPage(Number(dom.pageInput.value));
-        dom.pageInput.blur();
-      }
+      if (e.key === 'Enter') { goToPage(Number(dom.pageInput.value)); dom.pageInput.blur(); }
     });
     dom.pageInput.addEventListener('blur', () => goToPage(Number(dom.pageInput.value)));
 
@@ -2357,7 +4011,6 @@
       state.showAll = !state.showAll;
       applyDisplayState();
     });
-
     dom.btnResetAll.addEventListener('click', () => {
       state.showAll = false;
       state.hotspots.forEach(s => { s.revealed = false; });
@@ -2383,34 +4036,58 @@
     window.addEventListener('touchend', endPeek);
     window.addEventListener('touchcancel', endPeek);
 
-    // モーダル開閉
-    dom.btnOpenPwa.addEventListener('click', () => dom.modalPwa.classList.add('open'));
-    dom.btnUploadPwa.addEventListener('click', () => dom.modalPwa.classList.add('open'));
-
+    // モーダル閉じる
     document.querySelectorAll('[data-close]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.getElementById(btn.dataset.close).classList.remove('open');
       });
     });
-
-    [dom.modalPwa, dom.modalNote].forEach(modal => {
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.remove('open');
       });
     });
 
-    // ==================== 起動時：前回PDFの自動復元 ====================
+    // ==================== 起動処理 ====================
     window.addEventListener('DOMContentLoaded', async () => {
-      const saved = await loadLastPdfFromIDB();
-      if (saved && saved.buffer) {
+      await requestStoragePersistence();
+      await loadAllMeta();
+      await migrateFromLegacyStorage();
+      await refreshUnlockedSubjects();
+      await refreshAnnotationsCache();
+      evaluateBackupReminder();
+
+      if (!isStandaloneMode() && !state.meta.pwaBannerDismissed) {
+        dom.pwaBanner.classList.add('visible');
+      }
+
+      const target = state.meta.lastOpenedTarget;
+      if (target) {
+        dom.bootLoaderText.textContent = '前回の続きを開いています...';
         dom.bootLoader.classList.add('visible');
         try {
-          await loadPdfFromBuffer(saved.buffer, saved.name, saved.size, saved.page || 1, false);
-          showToast(`前回の続き（${state.currentPage}ページ目）を開きました`);
+          if (target.type === 'subject' && target.subjectId === 'tetsuzuki') {
+            const sub = APP_CONFIG.subjects.find(s => s.id === 'tetsuzuki');
+            if (sub) {
+              await openFreeSubject(sub);
+              return;
+            }
+          }
+          const recId = target.type === 'subject' ? `subject_${target.subjectId}` : 'last_pdf';
+          const savedPdf = await dbGet('pdfs', recId);
+          if (savedPdf && savedPdf.buffer) {
+            state.activeSubjectId = target.subjectId || 'custom';
+            const lastP = state.meta.lastPageByPdf[savedPdf.pdfKey] || 1;
+            await loadPdfFromBuffer(savedPdf.buffer, savedPdf.name, savedPdf.size, lastP, false, target.type === 'subject' ? target.subjectId : null);
+            showToast(`前回の続き（${state.currentPage}ページ目）を開きました`);
+            return;
+          }
         } finally {
           dom.bootLoader.classList.remove('visible');
         }
       }
+
+      showMenuScreen();
     });
   </script>
 </body>
