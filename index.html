@@ -34,8 +34,8 @@
     :root {
       --navy: #0d2249;
       --navy-light: #183770;
-      --crimson: #c8102e;
-      --crimson-dark: #9e0c24;
+      --crimson: #c9171e;
+      --crimson-dark: #9e1016;
       --gold: #f5b800;
       --bg-app: #f8fafc;
       --bg-viewer: #e2e8f0;
@@ -195,7 +195,7 @@
       padding: 0;
     }
 
-    /* ==================== 控え保存リマインダー通知バー ==================== */
+    /* ==================== 控え保存5日リマインダー通知バー ==================== */
     .reminder-bar {
       flex-shrink: 0;
       background: #fffbeb;
@@ -1121,7 +1121,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+      box-shadow: 0 4px 12px rgba(201, 23, 30, 0.25);
     }
 
     .btn-buy-base:hover {
@@ -1411,7 +1411,7 @@
     <header class="app-header">
       <div class="brand-area" id="brand-home-btn" title="教材・科目メニューを開く">
         <img
-          src="logo.png"
+          src="./logo.png"
           alt="行政書士 条文×ひっかけ攻略"
           class="brand-img"
           onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='行政書士条文ひっかけ攻略.png';}else{this.style.display='none';document.getElementById('header-fallback-logo').style.display='flex';}"
@@ -1426,7 +1426,7 @@
             <line x1="20" y1="8" x2="24" y2="15" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="30" y1="6" x2="31" y2="14" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
             <text x="72" y="27" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="20" font-weight="900" fill="#0d2249">行政書士 条文×</text>
-            <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#c8102e">ひっかけ</text>
+            <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#c9171e">ひっかけ</text>
             <text x="164" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#0d2249">攻略</text>
             <path d="M70 59L310 54L310 58L70 62Z" fill="#f5b800"/>
           </svg>
@@ -1490,7 +1490,7 @@
       </div>
 
       <div class="tool-group">
-        <button type="button" class="color-dot active" data-color="#c8102e" style="background:#c8102e;" aria-label="赤"></button>
+        <button type="button" class="color-dot active" data-color="#c9171e" style="background:#c9171e;" aria-label="赤"></button>
         <button type="button" class="color-dot" data-color="#0d2249" style="background:#0d2249;" aria-label="紺"></button>
         <button type="button" class="color-dot" data-color="#f5b800" style="background:#f5b800;" aria-label="黄"></button>
         <button type="button" class="color-dot" data-color="#16a34a" style="background:#16a34a;" aria-label="緑"></button>
@@ -1505,7 +1505,7 @@
 
       <div class="tool-group">
         <button type="button" id="btn-draw-undo" class="btn-tool">1つ戻す</button>
-        <button type="button" id="btn-draw-clear" class="btn-tool" style="color:#c8102e;">全消去</button>
+        <button type="button" id="btn-draw-clear" class="btn-tool" style="color:#c9171e;">全消去</button>
       </div>
     </div>
 
@@ -1520,7 +1520,7 @@
         <div class="menu-hero">
           <div class="menu-logo-wrap">
             <img
-              src="logo.png"
+              src="./logo.png"
               alt="行政書士 条文×ひっかけ攻略"
               class="menu-logo-img"
               onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='行政書士条文ひっかけ攻略.png';}else{this.style.display='none';document.getElementById('menu-fallback-logo').style.display='flex';}"
@@ -1535,7 +1535,7 @@
                 <line x1="20" y1="8" x2="24" y2="15" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
                 <line x1="30" y1="6" x2="31" y2="14" stroke="#f5b800" stroke-width="3.5" stroke-linecap="round"/>
                 <text x="72" y="27" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="20" font-weight="900" fill="#0d2249">行政書士 条文×</text>
-                <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#c8102e">ひっかけ</text>
+                <text x="72" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#c9171e">ひっかけ</text>
                 <text x="164" y="52" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif" font-size="22" font-weight="900" fill="#0d2249">攻略</text>
                 <path d="M70 59L310 54L310 58L70 62Z" fill="#f5b800"/>
               </svg>
@@ -1582,16 +1582,16 @@
       </div>
 
       <div class="control-group">
-        <button type="button" id="btn-toggle-all" class="btn-ctrl btn-toggle-all">答えを表示</button>
+        <button type="button" id="btn-toggle-all" class="btn-ctrl btn-toggle-all">すべて表示</button>
         <button type="button" id="btn-peek" class="btn-ctrl btn-peek">チラ見</button>
       </div>
     </footer>
   </div>
 
-  <!-- 起動時復元ローダー -->
+  <!-- 起動時・読み込みローダー -->
   <div id="boot-loader" class="boot-loader">
     <div class="spinner"></div>
-    <span id="boot-loader-text">前回の続きを開いています...</span>
+    <span id="boot-loader-text">読み込み中...</span>
   </div>
 
   <!-- ==================== ロック解除モーダル（BASEのみ＋解放コード入力） ==================== -->
@@ -1783,14 +1783,14 @@
     </div>
   </div>
 
-  <!-- ==================== 確認・メッセージ用カスタムモーダル ==================== -->
+  <!-- ==================== 確認・エラーメッセージ用カスタムモーダル ==================== -->
   <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal-box">
       <div class="modal-header">
         <h2 id="confirm-title" class="modal-title">確認</h2>
         <button type="button" class="btn-close" data-close="modal-confirm" aria-label="閉じる">×</button>
       </div>
-      <p id="confirm-message" style="font-size:14px; line-height:1.6; color:#334155; margin:0 0 18px; white-space:pre-wrap;"></p>
+      <p id="confirm-message" style="font-size:13px; line-height:1.65; color:#334155; margin:0 0 18px; white-space:pre-wrap; word-break:break-word;"></p>
       <div class="modal-footer-btns">
         <button type="button" id="btn-confirm-cancel" class="btn-ctrl">キャンセル</button>
         <button type="button" id="btn-confirm-ok" class="btn-primary" style="width:auto; padding:10px 20px;">OK</button>
@@ -1804,62 +1804,59 @@
   <script>
     /* =========================================================================
        【運営者用 設定エリア（APP_CONFIG）】
-       BASE商品URLやPDFファイルパスをここで一元管理できます。
-       ※ ./pdfs/ に置いても、index.html と同じフォルダ直下に置いても自動で読み込みます。
+       BASE商品URL・無料PDFのバージョン・各科目のファイルパスをここで管理します。
     ========================================================================== */
     const APP_CONFIG = {
+      // 無料PDF（tetsuzuki.pdf）を差し替えた際はこの文字列を更新すると古いキャッシュが自動破棄されます
+      FREE_PDF_VERSION: '20261222-v2',
+
       // BASE商品ページURL（公開時に実際のBASE商品URLへ差し替えてください）
       baseUrls: {
-        pack_4laws: 'https://example.base.shop/',    // 残り4法パックのBASE商品URL
-        pack_complete: 'https://example.base.shop/'  // 2027行政法 完全版テキストのBASE商品URL
+        pack4: 'https://example.base.shop/',         // 残り4法パックのBASE商品URL
+        complete2027: 'https://example.base.shop/'   // 2027行政法 完全版テキストのBASE商品URL
       },
 
       // 教材・科目メニューの定義（5科目）
-      subjects: [
+      courses: [
         {
           id: 'tetsuzuki',
           title: '行政手続法',
           subtitle: '全46条・無料体験',
           free: true,
           packId: 'free',
-          primaryPath: './pdfs/tetsuzuki.pdf',
-          fallbackPath: './tetsuzuki.pdf'
+          paths: ['./pdfs/tetsuzuki.pdf', './tetsuzuki.pdf', 'pdfs/tetsuzuki.pdf', 'tetsuzuki.pdf']
         },
         {
           id: 'fufuku',
           title: '行政不服審査法',
           subtitle: '残り4法パックで解放',
           free: false,
-          packId: 'pack_4laws',
-          primaryPath: './pdfs/fufuku.pdf.enc',
-          fallbackPath: './fufuku.pdf.enc'
+          packId: 'pack4',
+          paths: ['./pdfs/fufuku.pdf.enc', './fufuku.pdf.enc', 'pdfs/fufuku.pdf.enc', 'fufuku.pdf.enc']
         },
         {
           id: 'soshou',
           title: '行政事件訴訟法',
           subtitle: '残り4法パックで解放',
           free: false,
-          packId: 'pack_4laws',
-          primaryPath: './pdfs/soshou.pdf.enc',
-          fallbackPath: './soshou.pdf.enc'
+          packId: 'pack4',
+          paths: ['./pdfs/soshou.pdf.enc', './soshou.pdf.enc', 'pdfs/soshou.pdf.enc', 'soshou.pdf.enc']
         },
         {
           id: 'kokubai',
           title: '国家賠償法・行政代執行法',
           subtitle: '残り4法パックで解放',
           free: false,
-          packId: 'pack_4laws',
-          primaryPath: './pdfs/kokubai.pdf.enc',
-          fallbackPath: './kokubai.pdf.enc'
+          packId: 'pack4',
+          paths: ['./pdfs/kokubai.pdf.enc', './kokubai.pdf.enc', 'pdfs/kokubai.pdf.enc', 'kokubai.pdf.enc']
         },
         {
           id: 'complete2027',
           title: '2027行政法 完全版テキスト',
           subtitle: '講義動画＋全範囲',
           free: false,
-          packId: 'pack_complete',
-          primaryPath: './pdfs/complete_2027.pdf.enc',
-          fallbackPath: './complete_2027.pdf.enc'
+          packId: 'complete2027',
+          paths: ['./pdfs/complete2027.pdf.enc', './complete2027.pdf.enc', 'pdfs/complete2027.pdf.enc', 'complete2027.pdf.enc']
         }
       ]
     };
@@ -1873,50 +1870,68 @@
       } catch (e) {}
     }
 
+    // ==================== PDFヘッダ検証＆マルチパス取得 ====================
+    // 先頭5バイトが "%PDF-" (0x25 0x50 0x44 0x46 0x2D) であるか厳密検証
+    function hasValidPdfHeader(arrayBufferOrUint8) {
+      if (!arrayBufferOrUint8) return false;
+      const bytes = arrayBufferOrUint8 instanceof Uint8Array
+        ? arrayBufferOrUint8
+        : new Uint8Array(arrayBufferOrUint8);
+      return bytes.byteLength >= 5 &&
+        bytes[0] === 0x25 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x44 &&
+        bytes[3] === 0x46 &&
+        bytes[4] === 0x2D;
+    }
+
+    // 複数候補パスから順番に取得（GitHub PagesのHTML 404ページを確実に除外）
+    async function fetchAssetWithFallback(paths, options = {}) {
+      const { expectPdf = false } = options;
+      const attempts = [];
+
+      for (const url of paths) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) {
+            attempts.push(`${url} → HTTP ${res.status}`);
+            continue;
+          }
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          if (contentType.includes('text/html')) {
+            attempts.push(`${url} → HTML応答のため除外`);
+            continue;
+          }
+          const buffer = await res.arrayBuffer();
+          if (expectPdf) {
+            if (buffer.byteLength < 1024 || !hasValidPdfHeader(buffer)) {
+              attempts.push(`${url} → PDF形式ではありません (${buffer.byteLength}B)`);
+              continue;
+            }
+          } else {
+            if (buffer.byteLength < 44) {
+              attempts.push(`${url} → ファイルサイズが小さすぎます (${buffer.byteLength}B)`);
+              continue;
+            }
+          }
+          return { ok: true, buffer, url, attempts };
+        } catch (e) {
+          attempts.push(`${url} → 通信エラー`);
+        }
+      }
+      return { ok: false, buffer: null, url: null, attempts };
+    }
+
     // ==================== 解放コード正規化＆Web Crypto API復号 ====================
     // pdf-encryptor.html の標準仕様と100%一致
     // 形式: [16 bytes salt][12 bytes IV][AES-256-GCM ciphertext]
     function normalizeCode(str) {
       return String(str || '')
-        // 前後の空白（全角スペース含む）を除去
-        .replace(/^[\s\u3000]+|[\s\u3000]+$/g, '')
-        // 全角ASCII（！〜～）を半角へ変換
-        .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
-        // 全角ハイフン・ダッシュ類を半角ハイフンへ変換
-        .replace(/[ー－―‐]/g, '-')
-        // 内部空白を除去
+        .normalize('NFKC')
+        .trim()
         .replace(/[\s\u3000]+/g, '')
-        // 大文字統一
+        .replace(/[ー−―‐–—－]/g, '-')
         .toUpperCase();
-    }
-
-    async function tryDecryptOnce(salt, iv, ciphertext, codeStr, iterations) {
-      const enc = new TextEncoder();
-      const baseKey = await crypto.subtle.importKey(
-        'raw',
-        enc.encode(codeStr),
-        { name: 'PBKDF2' },
-        false,
-        ['deriveKey']
-      );
-      const aesKey = await crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
-        baseKey,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['decrypt']
-      );
-      const plainBuffer = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv },
-        aesKey,
-        ciphertext
-      );
-      // 復号後の先頭4バイトが "%PDF" (0x25 0x50 0x44 0x46) であることを検証
-      const head = new Uint8Array(plainBuffer, 0, 4);
-      if (head[0] !== 0x25 || head[1] !== 0x50 || head[2] !== 0x44 || head[3] !== 0x46) {
-        throw new Error('NOT_A_PDF');
-      }
-      return plainBuffer;
     }
 
     async function decryptEncBuffer(arrayBuffer, rawCode) {
@@ -1928,48 +1943,39 @@
       const salt = bytes.slice(0, 16);
       const iv = bytes.slice(16, 28);
       const ciphertext = bytes.slice(28);
-
       const normCode = normalizeCode(rawCode);
-      const rawTrimmed = String(rawCode || '').trim();
-      const codeCandidates = [normCode];
-      if (rawTrimmed && rawTrimmed !== normCode) {
-        codeCandidates.push(rawTrimmed);
+
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(normCode),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveKey']
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+
+      let plainBuffer;
+      try {
+        plainBuffer = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv },
+          aesKey,
+          ciphertext
+        );
+      } catch (e) {
+        throw new Error('WRONG_CODE');
       }
 
-      // 標準 100,000回を最優先し、失敗時のみフォールバック回数を試行
-      const iterationCandidates = [100000, 200000, 250000, 150000];
-
-      for (const codeStr of codeCandidates) {
-        for (const iter of iterationCandidates) {
-          try {
-            const plainBuffer = await tryDecryptOnce(salt, iv, ciphertext, codeStr, iter);
-            return { plainBuffer, normalizedCode: normCode };
-          } catch (e) {
-            // 次の候補へ
-          }
-        }
+      if (!hasValidPdfHeader(plainBuffer)) {
+        throw new Error('NOT_A_PDF');
       }
-      throw new Error('WRONG_CODE');
-    }
-
-    // パス自動フォールバック付きfetch（./pdfs/ → ./）
-    async function fetchWithFallback(primaryPath, fallbackPath) {
-      const candidates = [primaryPath, fallbackPath].filter(Boolean);
-      for (const url of candidates) {
-        try {
-          const res = await fetch(url, { cache: 'no-cache' });
-          if (!res.ok) continue;
-          const contentType = (res.headers.get('content-type') || '').toLowerCase();
-          if (contentType.includes('text/html')) continue;
-          const buffer = await res.arrayBuffer();
-          if (buffer.byteLength >= 44) {
-            return { buffer, url };
-          }
-        } catch (e) {
-          // 次のパスを試行
-        }
-      }
-      return null;
+      return { plainBuffer, normalizedCode: normCode };
     }
 
     // PDF.js Worker設定
@@ -1980,9 +1986,9 @@
 
     // ==================== 定数・状態管理 ====================
     const FIXED_SENSITIVITY = 30;
-    const DB_NAME = 'GyoseiHikkakeDB';
-    const DB_VERSION = 2;
-    const LEGACY_IDB_NAME = 'GyoseiRedSheetDB';
+    const DB_NAME = 'gyosei_hikkake_db';
+    const DB_VERSION = 1;
+    const LEGACY_DB_NAMES = ['GyoseiHikkakeDB', 'GyoseiRedSheetDB'];
     const NOTE_FONT_PX = { small: 11, medium: 14, large: 18 };
     const BACKUP_MAGIC = 'GYOSEI_HIKKAKE_BACKUP_V1';
     const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
@@ -2003,10 +2009,15 @@
         window.navigator.standalone === true;
     }
 
+    function isLegacySampleKey(key) {
+      if (!key) return false;
+      const k = String(key).toLowerCase();
+      return k.includes('sample') || k.includes('builtin');
+    }
+
     const state = {
       view: 'menu',
-      source: 'idle',
-      activeSubjectId: null,
+      activeCourseId: null,
       pdfKey: null,
       pdfDoc: null,
       currentPage: 1,
@@ -2028,11 +2039,11 @@
       isDraggingNote: false,
 
       drawTool: 'pen',
-      drawColor: '#c8102e',
+      drawColor: '#c9171e',
       drawSize: 4,
       activeStroke: null,
 
-      unlockedSubjects: {},
+      cachedCourses: {},
 
       allAnnotationsCache: [],
       totalNoteCount: 0,
@@ -2041,17 +2052,17 @@
       lastBackupFile: null,
 
       meta: {
-        lastOpenedTarget: null,
+        lastSession: null,
         lastPageByPdf: {},
         unlockedPacks: {},
-        migratedFromLocalStorage: false,
+        migratedLegacy: false,
         lastBackupAt: null,
         firstAnnotationAt: null,
         reminderSnoozedUntil: 0,
         pwaBannerDismissed: false
       },
 
-      unlockModalSubject: null,
+      unlockModalCourse: null,
       confirmCallback: null
     };
 
@@ -2140,7 +2151,7 @@
       dom.toast.textContent = msg;
       dom.toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2500);
+      toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
     }
 
     function showCustomModal(title, message, okLabel, onOk) {
@@ -2164,7 +2175,7 @@
       if (cb) await cb();
     });
 
-    // ==================== IndexedDB（3ストア構成） ====================
+    // ==================== IndexedDB（3ストア構成：pdfs / annotations / meta） ====================
     let dbPromise = null;
     function getDB() {
       if (dbPromise) return dbPromise;
@@ -2207,6 +2218,18 @@
       } catch (e) { return false; }
     }
 
+    async function dbDelete(storeName, key) {
+      try {
+        const db = await getDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).delete(key);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return false; }
+    }
+
     async function dbGetAll(storeName) {
       try {
         const db = await getDB();
@@ -2221,10 +2244,10 @@
 
     async function loadAllMeta() {
       const keys = [
-        'lastOpenedTarget',
+        'lastSession',
         'lastPageByPdf',
         'unlockedPacks',
-        'migratedFromLocalStorage',
+        'migratedLegacy',
         'lastBackupAt',
         'firstAnnotationAt',
         'reminderSnoozedUntil',
@@ -2236,6 +2259,14 @@
       }
       if (!state.meta.unlockedPacks || typeof state.meta.unlockedPacks !== 'object') {
         state.meta.unlockedPacks = {};
+      }
+      if (!state.meta.lastPageByPdf || typeof state.meta.lastPageByPdf !== 'object') {
+        state.meta.lastPageByPdf = {};
+      }
+      // 旧サンプルを指しているlastSessionがあれば自動クリア
+      if (state.meta.lastSession && isLegacySampleKey(state.meta.lastSession.pdfKey)) {
+        state.meta.lastSession = null;
+        await saveMeta('lastSession', null);
       }
       try {
         if (window.localStorage.getItem(PWA_DISMISS_LS_KEY) === '1') {
@@ -2257,27 +2288,30 @@
       } catch (e) {}
     }
 
-    async function refreshUnlockedSubjects() {
-      state.unlockedSubjects = {};
+    async function refreshCachedCourses() {
+      state.cachedCourses = {};
       const allPdfs = await dbGetAll('pdfs');
       for (const rec of allPdfs) {
-        if (rec.id && rec.id.startsWith('subject_')) {
-          const subId = rec.id.slice('subject_'.length);
-          state.unlockedSubjects[subId] = {
+        if (rec.id && rec.id.startsWith('course_')) {
+          const cid = rec.id.slice('course_'.length);
+          state.cachedCourses[cid] = {
             name: rec.name,
             size: rec.size,
-            pdfKey: rec.pdfKey
+            pdfKey: rec.pdfKey,
+            version: rec.version || null
           };
         }
       }
     }
 
+    // 旧localStorageおよび旧IndexedDBからの安全マイグレーション
     async function migrateFromLegacyStorage() {
-      if (state.meta.migratedFromLocalStorage) return;
+      if (state.meta.migratedLegacy) return;
       try {
         const existingRecords = await dbGetAll('annotations');
         const existingMap = new Map(existingRecords.map(r => [r.pdfKey, r]));
 
+        // 1. localStorageの旧付箋・手書きを引き継ぎ
         for (let i = 0; i < window.localStorage.length; i++) {
           const key = window.localStorage.key(i);
           if (!key) continue;
@@ -2289,7 +2323,7 @@
 
           if (key.startsWith('gyosei_annot_')) {
             const pdfKey = key.slice('gyosei_annot_'.length);
-            if (!existingMap.has(pdfKey)) {
+            if (!isLegacySampleKey(pdfKey) && !existingMap.has(pdfKey)) {
               await dbPut('annotations', {
                 pdfKey,
                 notes: parsed.notes || {},
@@ -2301,8 +2335,7 @@
           } else if (key.startsWith('gyosei_redsheet_v2_') && parsed.pages) {
             let pdfKey = key.slice('gyosei_redsheet_v2_'.length);
             if (pdfKey.startsWith('pdf_')) pdfKey = pdfKey.slice(4);
-            if (pdfKey === 'sample_gyosei_3p') pdfKey = 'sample_3p';
-            if (!existingMap.has(pdfKey)) {
+            if (!isLegacySampleKey(pdfKey) && !existingMap.has(pdfKey)) {
               const notes = {}, drawings = {};
               for (const [p, pData] of Object.entries(parsed.pages)) {
                 if (pData.stickies && pData.stickies.length > 0) {
@@ -2316,7 +2349,7 @@
                 if (pData.strokes && pData.strokes.length > 0) {
                   drawings[p] = pData.strokes.map(sk => ({
                     tool: sk.tool || 'pen',
-                    color: sk.color || '#c8102e',
+                    color: sk.color || '#c9171e',
                     size: sk.width || sk.size || 4,
                     points: sk.points || []
                   }));
@@ -2328,37 +2361,52 @@
           }
         }
 
-        const currentPdf = await dbGet('pdfs', 'last_pdf');
-        if (!currentPdf && window.indexedDB) {
+        // 2. 旧IndexedDB（GyoseiHikkakeDB）の解放コード・書き込みを引き継ぎ
+        if (window.indexedDB) {
           await new Promise((resolve) => {
-            const req = indexedDB.open(LEGACY_IDB_NAME, 1);
+            const req = indexedDB.open('GyoseiHikkakeDB');
             req.onupgradeneeded = () => {};
             req.onsuccess = async () => {
               const oldDb = req.result;
-              if (oldDb.objectStoreNames.contains('lastPdf')) {
-                const tx = oldDb.transaction('lastPdf', 'readonly');
-                const getReq = tx.objectStore('lastPdf').get('current');
-                getReq.onsuccess = async () => {
-                  const d = getReq.result;
-                  if (d && d.buffer) {
-                    const pKey = `${d.name}_${d.size}`;
-                    await dbPut('pdfs', {
-                      id: 'last_pdf', buffer: d.buffer, name: d.name,
-                      size: d.size, pdfKey: pKey, updatedAt: d.updatedAt || Date.now()
-                    });
-                    state.meta.lastPageByPdf[pKey] = d.page || 1;
-                    await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
+              try {
+                if (oldDb.objectStoreNames.contains('annotations')) {
+                  const oldAnnots = await new Promise((res) => {
+                    const r = oldDb.transaction('annotations', 'readonly').objectStore('annotations').getAll();
+                    r.onsuccess = () => res(r.result || []);
+                    r.onerror = () => res([]);
+                  });
+                  for (const rec of oldAnnots) {
+                    if (rec.pdfKey && !isLegacySampleKey(rec.pdfKey) && !existingMap.has(rec.pdfKey)) {
+                      await dbPut('annotations', rec);
+                      existingMap.set(rec.pdfKey, true);
+                    }
                   }
-                  oldDb.close(); resolve();
-                };
-                getReq.onerror = () => { oldDb.close(); resolve(); };
-              } else { oldDb.close(); resolve(); }
+                }
+                if (oldDb.objectStoreNames.contains('meta')) {
+                  const oldPacks = await new Promise((res) => {
+                    const r = oldDb.transaction('meta', 'readonly').objectStore('meta').get('unlockedPacks');
+                    r.onsuccess = () => res(r.result ? r.result.value : null);
+                    r.onerror = () => res(null);
+                  });
+                  if (oldPacks && typeof oldPacks === 'object') {
+                    if (oldPacks.pack_4laws && !state.meta.unlockedPacks.pack4) {
+                      state.meta.unlockedPacks.pack4 = oldPacks.pack_4laws;
+                    }
+                    if (oldPacks.pack_complete && !state.meta.unlockedPacks.complete2027) {
+                      state.meta.unlockedPacks.complete2027 = oldPacks.pack_complete;
+                    }
+                    await saveMeta('unlockedPacks', state.meta.unlockedPacks);
+                  }
+                }
+              } catch (e) {}
+              oldDb.close();
+              resolve();
             };
             req.onerror = () => resolve();
           });
         }
       } catch (e) {}
-      await saveMeta('migratedFromLocalStorage', true);
+      await saveMeta('migratedLegacy', true);
     }
 
     // ==================== 同期ダウンロード用キャッシュ管理 ====================
@@ -2409,7 +2457,7 @@
       evaluateBackupReminder(counts.total);
     }
 
-    // ==================== 5日リマインダー判定 ====================
+    // ==================== 5日リマインダー判定（件数条件なし） ====================
     function evaluateBackupReminder(precomputedTotal) {
       const total = typeof precomputedTotal === 'number'
         ? precomputedTotal
@@ -2601,14 +2649,14 @@
     // ==================== 教材・科目メニュー描画＆操作 ====================
     function renderResumeCard() {
       dom.resumeCardWrap.innerHTML = '';
-      const target = state.meta.lastOpenedTarget;
-      if (!target || !target.pdfKey) return;
+      const session = state.meta.lastSession;
+      if (!session || !session.pdfKey || isLegacySampleKey(session.pdfKey)) return;
 
-      const lastP = state.meta.lastPageByPdf[target.pdfKey] || 1;
-      let title = target.title || '';
-      if (!title && target.subjectId) {
-        const sub = APP_CONFIG.subjects.find(s => s.id === target.subjectId);
-        if (sub) title = sub.title;
+      const lastP = state.meta.lastPageByPdf[session.pdfKey] || 1;
+      let title = session.title || '';
+      if (!title && session.courseId) {
+        const c = APP_CONFIG.courses.find(item => item.id === session.courseId);
+        if (c) title = c.title;
       }
       if (!title) title = '前回開いたPDF';
 
@@ -2621,23 +2669,25 @@
         </div>
         <div class="resume-arrow">›</div>
       `;
-      card.addEventListener('click', () => resumeLastOpened());
+      card.addEventListener('click', () => resumeLastSession());
       dom.resumeCardWrap.appendChild(card);
     }
 
-    async function resumeLastOpened() {
-      const target = state.meta.lastOpenedTarget;
-      if (!target) return;
-      if (target.type === 'subject') {
-        const sub = APP_CONFIG.subjects.find(s => s.id === target.subjectId);
-        if (sub) {
-          await handleSubjectClick(sub);
+    async function resumeLastSession() {
+      const session = state.meta.lastSession;
+      if (!session || isLegacySampleKey(session.pdfKey)) return;
+
+      if (session.type === 'course') {
+        const course = APP_CONFIG.courses.find(c => c.id === session.courseId);
+        if (course) {
+          await handleCourseClick(course);
           return;
         }
       }
-      const savedPdf = await dbGet('pdfs', 'last_pdf');
-      if (savedPdf && savedPdf.buffer) {
-        state.activeSubjectId = 'custom';
+
+      const savedPdf = await dbGet('pdfs', 'last_custom_pdf');
+      if (savedPdf && savedPdf.buffer && hasValidPdfHeader(savedPdf.buffer)) {
+        state.activeCourseId = 'custom';
         const lastP = state.meta.lastPageByPdf[savedPdf.pdfKey] || 1;
         await loadPdfFromBuffer(savedPdf.buffer, savedPdf.name, savedPdf.size, lastP, false, null);
       } else {
@@ -2645,24 +2695,26 @@
       }
     }
 
-    function renderSubjectMenu() {
+    function renderCourseMenu() {
       renderResumeCard();
       dom.subjectList.innerHTML = '';
 
-      for (const sub of APP_CONFIG.subjects) {
-        const cachedInfo = state.unlockedSubjects[sub.id];
-        const hasPackCode = !sub.free && !!state.meta.unlockedPacks[sub.packId];
-        const isUnlocked = sub.free || !!cachedInfo || hasPackCode;
+      for (const course of APP_CONFIG.courses) {
+        const cachedInfo = state.cachedCourses[course.id];
+        const hasPackCode = !course.free && !!state.meta.unlockedPacks[course.packId];
+        const isUnlocked = course.free || !!cachedInfo || hasPackCode;
 
         const card = document.createElement('div');
-        card.className = `subject-card ${sub.free ? 'is-free unlocked' : isUnlocked ? 'unlocked' : 'locked'}`;
+        card.className = `subject-card ${course.free ? 'is-free unlocked' : isUnlocked ? 'unlocked' : 'locked'}`;
 
         const iconText = isUnlocked ? '🔓' : '🔒';
         let badgeHtml = '';
-        let descText = sub.subtitle;
+        let descText = course.subtitle;
 
-        if (sub.free) {
+        if (course.free) {
           badgeHtml = '<span class="subject-badge badge-free">無料体験</span>';
+          const lastP = cachedInfo ? state.meta.lastPageByPdf[cachedInfo.pdfKey] : null;
+          if (lastP) descText = `全46条・無料体験（${lastP}ページ目から再開）`;
         } else if (isUnlocked) {
           badgeHtml = '<span class="subject-badge badge-ready">解放済み</span>';
           const lastP = cachedInfo ? state.meta.lastPageByPdf[cachedInfo.pdfKey] : null;
@@ -2675,7 +2727,7 @@
           <div class="subject-icon">${iconText}</div>
           <div class="subject-body">
             <div class="subject-head">
-              <span class="subject-name">${sub.title}</span>
+              <span class="subject-name">${course.title}</span>
               ${badgeHtml}
             </div>
             <div class="subject-desc">${descText}</div>
@@ -2685,49 +2737,123 @@
           </div>
         `;
 
-        card.addEventListener('click', () => handleSubjectClick(sub));
+        card.addEventListener('click', () => handleCourseClick(course));
         dom.subjectList.appendChild(card);
       }
     }
 
-    async function handleSubjectClick(sub) {
-      if (sub.free) {
-        await openFreeSubject(sub);
+    // 無料教材（行政手続法 tetsuzuki.pdf）の読み込み：内蔵サンプルへのフォールバックなし
+    async function openFreeCourse(course) {
+      dom.bootLoaderText.textContent = `${course.title}を読み込んでいます...`;
+      dom.bootLoader.classList.add('visible');
+
+      try {
+        // 1. キャッシュ検証（バージョン一致・サイズ1KB超・%PDF-ヘッダ確認）
+        const cached = await dbGet('pdfs', `course_${course.id}`);
+        if (
+          cached &&
+          cached.buffer &&
+          cached.version === APP_CONFIG.FREE_PDF_VERSION &&
+          cached.buffer.byteLength > 1024 &&
+          hasValidPdfHeader(cached.buffer)
+        ) {
+          state.activeCourseId = course.id;
+          await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, course.id);
+          await saveMeta('lastSession', {
+            type: 'course',
+            courseId: course.id,
+            pdfKey: state.pdfKey,
+            title: course.title
+          });
+          showToast(`${course.title}を開きました`);
+          return;
+        }
+
+        // 古いまたは不正なキャッシュがあれば破棄
+        if (cached) {
+          await dbDelete('pdfs', `course_${course.id}`);
+          await refreshCachedCourses();
+        }
+
+        // 2. GitHub Pagesから実PDFを直接取得
+        const fetched = await fetchAssetWithFallback(course.paths, { expectPdf: true });
+        if (!fetched.ok) {
+          const detail = fetched.attempts.join('\n');
+          showCustomModal(
+            `${course.title}を読み込めませんでした`,
+            `教材PDF（tetsuzuki.pdf）を取得できませんでした。\nGitHubリポジトリにファイルが正しく配置されているかご確認ください。\n\n【確認したパス】\n${detail}`,
+            '閉じる',
+            null
+          );
+          return;
+        }
+
+        state.activeCourseId = course.id;
+        await loadPdfFromBuffer(
+          fetched.buffer,
+          'tetsuzuki.pdf',
+          fetched.buffer.byteLength,
+          1,
+          true,
+          course.id,
+          APP_CONFIG.FREE_PDF_VERSION
+        );
+        showToast(`${course.title}（全${state.totalPages}ページ）を開きました`);
+      } catch (err) {
+        showCustomModal(
+          '読み込みエラー',
+          `${course.title}の読み込み中にエラーが発生しました。\n通信環境をご確認のうえ、もう一度お試しください。`,
+          '閉じる',
+          null
+        );
+      } finally {
+        dom.bootLoader.classList.remove('visible');
+      }
+    }
+
+    async function handleCourseClick(course) {
+      if (course.free) {
+        await openFreeCourse(course);
         return;
       }
 
       // 1. すでに復号済みキャッシュがあれば即開く
-      const cached = await dbGet('pdfs', `subject_${sub.id}`);
-      if (cached && cached.buffer) {
-        state.activeSubjectId = sub.id;
-        await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, sub.id);
-        await saveMeta('lastOpenedTarget', {
-          type: 'subject',
-          subjectId: sub.id,
+      const cached = await dbGet('pdfs', `course_${course.id}`);
+      if (cached && cached.buffer && cached.buffer.byteLength > 1024 && hasValidPdfHeader(cached.buffer)) {
+        state.activeCourseId = course.id;
+        await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, course.id);
+        await saveMeta('lastSession', {
+          type: 'course',
+          courseId: course.id,
           pdfKey: cached.pdfKey,
-          title: sub.title
+          title: course.title
         });
         return;
       }
 
-      // 2. パック解放コードが保存済みなら、自動ダウンロード＆復号してキャッシュ保存
-      const savedCode = state.meta.unlockedPacks[sub.packId];
+      // 2. パック解放コードが保存済みなら、自動取得＆復号してキャッシュ保存
+      const savedCode = state.meta.unlockedPacks[course.packId];
       if (savedCode) {
-        dom.bootLoaderText.textContent = `${sub.title}を準備しています...`;
+        dom.bootLoaderText.textContent = `${course.title}を準備しています...`;
         dom.bootLoader.classList.add('visible');
         try {
-          const fetched = await fetchWithFallback(sub.primaryPath, sub.fallbackPath);
-          if (!fetched) {
-            showToast(`教材データが見つかりませんでした`);
+          const fetched = await fetchAssetWithFallback(course.paths, { expectPdf: false });
+          if (!fetched.ok) {
+            showCustomModal(
+              '教材データが見つかりません',
+              `${course.title}の暗号化データが見つかりませんでした。\n\n【確認したパス】\n${fetched.attempts.join('\n')}`,
+              '閉じる',
+              null
+            );
             return;
           }
           const { plainBuffer } = await decryptEncBuffer(fetched.buffer, savedCode);
-          state.activeSubjectId = sub.id;
-          await loadPdfFromBuffer(plainBuffer, `${sub.title}.pdf`, plainBuffer.byteLength, 1, true, sub.id);
-          showToast(`${sub.title}を開きました`);
+          state.activeCourseId = course.id;
+          await loadPdfFromBuffer(plainBuffer, `${course.title}.pdf`, plainBuffer.byteLength, 1, true, course.id);
+          showToast(`${course.title}を開きました`);
           return;
         } catch (err) {
-          openUnlockModal(sub);
+          openUnlockModal(course);
           return;
         } finally {
           dom.bootLoader.classList.remove('visible');
@@ -2735,32 +2861,32 @@
       }
 
       // 3. 未解放ならロック解除モーダルを開く
-      openUnlockModal(sub);
+      openUnlockModal(course);
     }
 
-    function openUnlockModal(sub) {
-      state.unlockModalSubject = sub;
-      dom.unlockTitle.textContent = `🔒 ${sub.title}`;
-      if (sub.packId === 'pack_4laws') {
+    function openUnlockModal(course) {
+      state.unlockModalCourse = course;
+      dom.unlockTitle.textContent = `🔒 ${course.title}`;
+      if (course.packId === 'pack4') {
         dom.unlockLead.textContent =
           '残り4法パックの解放コードを入力すると、行政不服審査法・行政事件訴訟法・国家賠償法＆行政代執行法の3科目すべてが解放されます。';
       } else {
         dom.unlockLead.textContent =
-          `${sub.title}（${sub.subtitle}）の解放コードを入力すると、そのまま学習を開始できます。`;
+          `${course.title}（${course.subtitle}）の解放コードを入力すると、そのまま学習を開始できます。`;
       }
       dom.unlockCodeInput.value = '';
       dom.unlockError.textContent = '';
       dom.unlockError.classList.remove('visible');
       dom.btnUnlockSubmit.disabled = false;
       dom.btnUnlockSubmit.textContent = '🔓 このコードで解放する';
-      dom.btnBuyBase.href = APP_CONFIG.baseUrls[sub.packId] || APP_CONFIG.baseUrls.pack_4laws;
+      dom.btnBuyBase.href = APP_CONFIG.baseUrls[course.packId] || APP_CONFIG.baseUrls.pack4;
       dom.modalUnlock.classList.add('open');
       setTimeout(() => dom.unlockCodeInput.focus(), 60);
     }
 
     async function handleUnlockSubmit() {
-      const sub = state.unlockModalSubject;
-      if (!sub) return;
+      const course = state.unlockModalCourse;
+      if (!course) return;
       const rawInput = dom.unlockCodeInput.value;
       if (!normalizeCode(rawInput)) {
         dom.unlockError.textContent = '解放コードを入力してください。';
@@ -2773,9 +2899,9 @@
       dom.btnUnlockSubmit.textContent = '確認・復号中...';
 
       try {
-        const fetched = await fetchWithFallback(sub.primaryPath, sub.fallbackPath);
-        if (!fetched) {
-          dom.unlockError.textContent = `教材データ（${sub.primaryPath}）がまだ配置されていません。`;
+        const fetched = await fetchAssetWithFallback(course.paths, { expectPdf: false });
+        if (!fetched.ok) {
+          dom.unlockError.textContent = `教材データが見つかりませんでした（${course.paths[0]}）。`;
           dom.unlockError.classList.add('visible');
           return;
         }
@@ -2783,14 +2909,14 @@
         const { plainBuffer, normalizedCode } = await decryptEncBuffer(fetched.buffer, rawInput);
 
         // パック解放コードを保存（同じpackIdの他科目も自動で解放済み表示に）
-        state.meta.unlockedPacks[sub.packId] = normalizedCode;
+        state.meta.unlockedPacks[course.packId] = normalizedCode;
         await saveMeta('unlockedPacks', state.meta.unlockedPacks);
-        trackEvent('unlock_pack', { pack_id: sub.packId, subject_id: sub.id });
+        trackEvent('unlock_pack', { pack_id: course.packId, course_id: course.id });
 
         dom.modalUnlock.classList.remove('open');
-        state.activeSubjectId = sub.id;
-        await loadPdfFromBuffer(plainBuffer, `${sub.title}.pdf`, plainBuffer.byteLength, 1, true, sub.id);
-        showToast(`${sub.title}を解放しました！`);
+        state.activeCourseId = course.id;
+        await loadPdfFromBuffer(plainBuffer, `${course.title}.pdf`, plainBuffer.byteLength, 1, true, course.id);
+        showToast(`${course.title}を解放しました！`);
       } catch (err) {
         if (err && err.message === 'INVALID_FORMAT') {
           dom.unlockError.textContent = '教材データの形式が正しくありません。';
@@ -2804,55 +2930,10 @@
       }
     }
 
-    // 無料収録：行政手続法PDFを読み込み（./pdfs/tetsuzuki.pdf → ./tetsuzuki.pdf → 内蔵3ページサンプル）
-    async function openFreeSubject(sub) {
-      dom.bootLoaderText.textContent = '行政手続法を読み込んでいます...';
-      dom.bootLoader.classList.add('visible');
-      try {
-        const fetched = await fetchWithFallback(sub.primaryPath, sub.fallbackPath);
-        if (!fetched) throw new Error('Free PDF not found');
-
-        const head = new Uint8Array(fetched.buffer, 0, 4);
-        if (head[0] !== 0x25 || head[1] !== 0x50 || head[2] !== 0x44 || head[3] !== 0x46) {
-          throw new Error('Not a PDF');
-        }
-
-        state.activeSubjectId = 'tetsuzuki';
-        await loadPdfFromBuffer(fetched.buffer, '行政手続法_全46条.pdf', fetched.buffer.byteLength, 1, false, 'tetsuzuki');
-        await saveMeta('lastOpenedTarget', {
-          type: 'subject',
-          subjectId: 'tetsuzuki',
-          pdfKey: state.pdfKey,
-          title: '行政手続法'
-        });
-        showToast('行政手続法（無料体験）を開きました');
-      } catch (e) {
-        state.source = 'sample';
-        state.activeSubjectId = 'tetsuzuki';
-        state.pdfDoc = null;
-        state.pdfKey = 'sample_3p';
-        state.totalPages = 3;
-        state.currentPage = state.meta.lastPageByPdf['sample_3p'] || 1;
-        state.showAll = false;
-        await loadCurrentAnnotations();
-        await saveMeta('lastOpenedTarget', {
-          type: 'subject',
-          subjectId: 'tetsuzuki',
-          pdfKey: 'sample_3p',
-          title: '行政手続法（無料体験）'
-        });
-        enterViewerMode();
-        await fitToWidth();
-        showToast('行政手続法（無料体験サンプル）を開きました');
-      } finally {
-        dom.bootLoader.classList.remove('visible');
-      }
-    }
-
     // ==================== 画面・モード切替 ====================
     function showMenuScreen() {
       state.view = 'menu';
-      renderSubjectMenu();
+      renderCourseMenu();
       dom.menuScreen.classList.remove('hidden');
       dom.subBar.classList.remove('visible');
       dom.drawToolbar.classList.remove('visible');
@@ -3252,7 +3333,7 @@
 
       dom.progressPill.textContent = `めくり: ${revG} / ${totalG}`;
       dom.btnResetAll.classList.toggle('hidden', !(revealedGroups.size > 0 || state.showAll));
-      dom.btnToggleAll.textContent = state.showAll ? '答えを隠す' : '答えを表示';
+      dom.btnToggleAll.textContent = state.showAll ? 'すべて隠す' : 'すべて表示';
       dom.btnToggleAll.classList.toggle('is-revealed', state.showAll);
       dom.pageInput.value = state.currentPage;
       dom.pageInput.max = state.totalPages;
@@ -3263,33 +3344,26 @@
     }
 
     async function renderCurrentPage(slideDir) {
-      if (state.isRendering) return;
+      if (state.isRendering || !state.pdfDoc) return;
       state.isRendering = true;
       dom.pageLoader.classList.add('visible');
 
       try {
-        let cssW = 720, cssH = 1018;
-        if (state.source === 'sample') {
-          state.bracketSpans = [];
-          const res = renderSamplePage(state.currentPage);
-          cssW = res.cssW; cssH = res.cssH;
-        } else if (state.source === 'pdf' && state.pdfDoc) {
-          const page = await state.pdfDoc.getPage(state.currentPage);
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const viewport = page.getViewport({ scale: state.scale * dpr });
+        const page = await state.pdfDoc.getPage(state.currentPage);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const viewport = page.getViewport({ scale: state.scale * dpr });
 
-          dom.canvas.width = Math.floor(viewport.width);
-          dom.canvas.height = Math.floor(viewport.height);
-          cssW = Math.floor(viewport.width / dpr);
-          cssH = Math.floor(viewport.height / dpr);
-          dom.canvas.style.width = `${cssW}px`;
-          dom.canvas.style.height = `${cssH}px`;
+        dom.canvas.width = Math.floor(viewport.width);
+        dom.canvas.height = Math.floor(viewport.height);
+        const cssW = Math.floor(viewport.width / dpr);
+        const cssH = Math.floor(viewport.height / dpr);
+        dom.canvas.style.width = `${cssW}px`;
+        dom.canvas.style.height = `${cssH}px`;
 
-          dom.ctx.fillStyle = '#ffffff';
-          dom.ctx.fillRect(0, 0, dom.canvas.width, dom.canvas.height);
-          await page.render({ canvasContext: dom.ctx, viewport }).promise;
-          state.bracketSpans = await extractBracketSpansFromPDF(page, viewport);
-        }
+        dom.ctx.fillStyle = '#ffffff';
+        dom.ctx.fillRect(0, 0, dom.canvas.width, dom.canvas.height);
+        await page.render({ canvasContext: dom.ctx, viewport }).promise;
+        state.bracketSpans = await extractBracketSpansFromPDF(page, viewport);
 
         dom.drawCanvas.width = dom.canvas.width;
         dom.drawCanvas.height = dom.canvas.height;
@@ -3318,193 +3392,50 @@
       }
     }
 
-    // ==================== 内蔵サンプル行政法ページ（全3ページ） ====================
-    function renderSamplePage(pageNum) {
-      const baseW = 720, baseH = 1018;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const scale = state.scale * dpr;
+    // ==================== PDF読み込み＆IndexedDB保存（ArrayBufferデタッチ防止） ====================
+    async function loadPdfFromBuffer(buffer, name, size, startPage = 1, saveToDb = true, courseId = null, version = null) {
+      // PDF.jsのWorkerに転送されても元bufferがデタッチされないよう、必ず独立したコピーを渡す
+      const freshCopyForPdf = new Uint8Array(buffer).slice();
+      const bufferForDb = saveToDb ? new Uint8Array(buffer).slice().buffer : null;
 
-      dom.canvas.width = Math.floor(baseW * scale);
-      dom.canvas.height = Math.floor(baseH * scale);
-      const cssW = Math.floor(baseW * state.scale);
-      const cssH = Math.floor(baseH * state.scale);
-      dom.canvas.style.width = `${cssW}px`;
-      dom.canvas.style.height = `${cssH}px`;
+      const loadingTask = pdfjsLib.getDocument({ data: freshCopyForPdf });
+      state.pdfDoc = await loadingTask.promise;
+      state.pdfKey = `${name}_${size}`;
+      state.totalPages = state.pdfDoc.numPages;
 
-      const ctx = dom.ctx;
-      ctx.save();
-      ctx.scale(scale, scale);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, baseW, baseH);
+      const savedPage = state.meta.lastPageByPdf[state.pdfKey] || startPage;
+      state.currentPage = Math.min(Math.max(1, savedPage), state.totalPages);
+      state.showAll = false;
 
-      function drawHeader(title) {
-        ctx.fillStyle = '#0d2249';
-        ctx.fillRect(36, 36, baseW - 72, 52);
-        ctx.fillStyle = '#f5b800';
-        ctx.fillRect(36, 88, baseW - 72, 6);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 20px "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
-        ctx.fillText(title, 54, 70);
-      }
+      await loadCurrentAnnotations();
 
-      function drawHeading(text, y) {
-        ctx.fillStyle = '#0d2249';
-        ctx.fillRect(36, y - 18, 6, 22);
-        ctx.font = 'bold 17px "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
-        ctx.fillText(text, 50, y);
-      }
-
-      function drawRichLine(segments, x, y) {
-        let curX = x;
-        for (const seg of segments) {
-          ctx.font = seg.orange
-            ? 'bold 16px "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif'
-            : '16px "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
-          ctx.fillStyle = seg.orange ? '#f6b26b' : '#1e293b';
-          ctx.fillText(seg.t, curX, y);
-          curX += ctx.measureText(seg.t).width;
+      if (saveToDb && bufferForDb) {
+        const recordId = courseId ? `course_${courseId}` : 'last_custom_pdf';
+        await dbPut('pdfs', {
+          id: recordId,
+          buffer: bufferForDb,
+          name,
+          size,
+          pdfKey: state.pdfKey,
+          version: version || null,
+          updatedAt: Date.now()
+        });
+        if (courseId) {
+          await refreshCachedCourses();
         }
+        state.meta.lastPageByPdf[state.pdfKey] = state.currentPage;
+        await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
+        const course = courseId ? APP_CONFIG.courses.find(c => c.id === courseId) : null;
+        await saveMeta('lastSession', {
+          type: courseId ? 'course' : 'custom',
+          courseId: courseId || 'custom',
+          pdfKey: state.pdfKey,
+          title: course ? course.title : name.replace(/\.pdf$/i, '')
+        });
       }
 
-      function drawTipBox(y, lines) {
-        ctx.fillStyle = '#fffbeb';
-        ctx.strokeStyle = '#f5b800';
-        ctx.lineWidth = 2;
-        ctx.fillRect(44, y, baseW - 88, 118);
-        ctx.strokeRect(44, y, baseW - 88, 118);
-        ctx.fillStyle = '#c8102e';
-        ctx.font = 'bold 15px "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
-        ctx.fillText('★ ひっかけポイント（左右スワイプでページ移動できます）', 62, y + 30);
-        lines.forEach((segs, idx) => drawRichLine(segs, 62, y + 64 + idx * 30));
-      }
-
-      if (pageNum === 1) {
-        drawHeader('1/3 行政手続法 ― 条文×ひっかけ攻略');
-        drawHeading('第1条（目的）', 142);
-        drawRichLine([{ t: 'この法律は、処分、行政指導及び届出に関する手続並びに命令等を定める' }], 44, 178);
-        drawRichLine([{ t: '手続に関し、共通する事項を定めることによって、行政運営における' }], 44, 208);
-        drawRichLine([
-          { t: '【' }, { t: '公正の確保', orange: true }, { t: '】と【' },
-          { t: '透明性の向上', orange: true }, { t: '】を図り、国民の権利利益の保護に資する。' }
-        ], 44, 238);
-
-        drawHeading('第5条（審査基準）※2行またぎ連動タップ確認', 310);
-        drawRichLine([{ t: '1 行政庁は、【' }, { t: '審査基準', orange: true }, { t: '】を定めるものとする。' }], 44, 346);
-        drawRichLine([{ t: '3 行政庁は、行政上特別の支障があるときを除き、【' }, { t: '法令により申請の提出先', orange: true }], 44, 382);
-        drawRichLine([{ t: 'とされている機関の事務所における備付けその他の適当な方法', orange: true }, { t: '】により' }], 44, 412);
-        drawRichLine([{ t: '審査基準を公にしておかなければならない。' }], 44, 442);
-
-        drawHeading('第6条（標準処理期間）', 510);
-        drawRichLine([
-          { t: '設定は【' }, { t: '努力義務', orange: true }, { t: '】、定めた場合の公表は【' },
-          { t: '法的義務', orange: true }, { t: '】である。' }
-        ], 44, 546);
-
-        drawTipBox(610, [
-          [{ t: '・審査基準は【' }, { t: '法的義務', orange: true }, { t: '】、処分基準は【' }, { t: '努力義務', orange: true }, { t: '】。' }],
-          [{ t: '・標準処理期間を定めないこと自体は違法にならない。' }]
-        ]);
-      } else if (pageNum === 2) {
-        drawHeader('2/3 行政不服審査法 ― 条文×ひっかけ攻略');
-        drawHeading('第18条（審査請求期間）', 142);
-        drawRichLine([
-          { t: '処分があったことを知った日の翌日から起算して【' }, { t: '3か月', orange: true },
-          { t: '】を経過したときは、' }
-        ], 44, 178);
-        drawRichLine([{ t: '正当な理由がある場合を除き、審査請求をすることができない。' }], 44, 208);
-        drawRichLine([
-          { t: 'また、処分があった日の翌日から起算して【' }, { t: '1年', orange: true },
-          { t: '】を経過したときも同様。' }
-        ], 44, 244);
-
-        drawHeading('第9条（審理員）', 320);
-        drawRichLine([
-          { t: '審査庁は、原則として審査庁に所属する職員のうちから【' }, { t: '審理員', orange: true },
-          { t: '】を指名する。' }
-        ], 44, 356);
-        drawRichLine([
-          { t: 'ただし、【' }, { t: '委員会', orange: true }, { t: '】や【' }, { t: '合議制機関', orange: true },
-          { t: '】が審査庁となる場合は指名不要。' }
-        ], 44, 392);
-
-        drawTipBox(480, [
-          [{ t: '・審査請求期間は主観【' }, { t: '3か月', orange: true }, { t: '】、客観【' }, { t: '1年', orange: true }, { t: '】！' }],
-          [{ t: '・執行停止は原則【' }, { t: '執行不停止', orange: true }, { t: '】の原則が採用されている。' }]
-        ]);
-      } else {
-        drawHeader('3/3 行政事件訴訟法 ― 条文×ひっかけ攻略');
-        drawHeading('第14条（出訴期間）', 142);
-        drawRichLine([
-          { t: '取消訴訟は、処分又は裁決があったことを知った日から【' }, { t: '6か月', orange: true },
-          { t: '】を経過したときは、' }
-        ], 44, 178);
-        drawRichLine([{ t: '正当な理由がある場合を除き、提起することができない。' }], 44, 208);
-        drawRichLine([
-          { t: 'また、処分又は裁決の日から【' }, { t: '1年', orange: true },
-          { t: '】を経過したときも同様である。' }
-        ], 44, 244);
-
-        drawHeading('第11条（被告適格）', 320);
-        drawRichLine([{ t: '処分庁が国又は公共団体に所属する場合、当該処分庁の所属する' }], 44, 356);
-        drawRichLine([
-          { t: '【' }, { t: '国又は公共団体', orange: true }, { t: '】を被告として提起しなければならない。' }
-        ], 44, 388);
-
-        drawTipBox(470, [
-          [{ t: '・審査請求は「翌日から」だが、出訴期間は【' }, { t: '知った日から6か月', orange: true }, { t: '】！' }],
-          [{ t: '・被告は「処分庁」ではなく【' }, { t: '国又は公共団体', orange: true }, { t: '】が原則。' }]
-        ]);
-      }
-
-      ctx.restore();
-      return { cssW, cssH };
-    }
-
-    // ==================== PDF読み込み＆科目紐付け ====================
-    async function loadPdfFromBuffer(buffer, name, size, startPage = 1, saveToDb = true, subjectId = null) {
-      try {
-        const copyForPdf = buffer.slice(0);
-        const loadingTask = pdfjsLib.getDocument({ data: copyForPdf });
-        state.pdfDoc = await loadingTask.promise;
-        state.source = 'pdf';
-        state.pdfKey = `${name}_${size}`;
-        state.totalPages = state.pdfDoc.numPages;
-
-        const savedPage = state.meta.lastPageByPdf[state.pdfKey] || startPage;
-        state.currentPage = Math.min(Math.max(1, savedPage), state.totalPages);
-        state.showAll = false;
-
-        await loadCurrentAnnotations();
-
-        if (saveToDb) {
-          const recordId = subjectId ? `subject_${subjectId}` : 'last_pdf';
-          await dbPut('pdfs', {
-            id: recordId,
-            buffer,
-            name,
-            size,
-            pdfKey: state.pdfKey,
-            updatedAt: Date.now()
-          });
-          if (subjectId) {
-            await refreshUnlockedSubjects();
-          }
-          state.meta.lastPageByPdf[state.pdfKey] = state.currentPage;
-          await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
-          const sub = subjectId ? APP_CONFIG.subjects.find(s => s.id === subjectId) : null;
-          await saveMeta('lastOpenedTarget', {
-            type: subjectId ? 'subject' : 'custom',
-            subjectId: subjectId || 'custom',
-            pdfKey: state.pdfKey,
-            title: sub ? sub.title : name.replace(/\.pdf$/i, '')
-          });
-        }
-
-        enterViewerMode();
-        await fitToWidth();
-      } catch (err) {
-        showToast('PDFの読み込みに失敗しました');
-      }
+      enterViewerMode();
+      await fitToWidth();
     }
 
     async function loadPdfFile(file) {
@@ -3512,22 +3443,27 @@
         showToast('PDFファイルを選択してください');
         return;
       }
-      trackEvent('load_pdf', { source: 'header_file' });
-      const buffer = await file.arrayBuffer();
-      state.activeSubjectId = 'custom';
-      await loadPdfFromBuffer(buffer, file.name, file.size, 1, true, null);
-      showToast(`読み込み完了（全${state.totalPages}ページ）`);
+      try {
+        trackEvent('load_pdf', { source: 'header_file' });
+        const buffer = await file.arrayBuffer();
+        if (!hasValidPdfHeader(buffer)) {
+          showToast('有効なPDFファイルではありません');
+          return;
+        }
+        state.activeCourseId = 'custom';
+        await loadPdfFromBuffer(buffer, file.name, file.size, 1, true, null);
+        showToast(`読み込み完了（全${state.totalPages}ページ）`);
+      } catch (err) {
+        showToast('PDFの読み込みに失敗しました');
+      }
     }
 
     async function fitToWidth() {
+      if (!state.pdfDoc) return;
       const availW = Math.max(280, dom.viewerViewport.clientWidth - 32);
-      if (state.source === 'sample') {
-        state.scale = Math.min(1.4, Math.max(0.45, availW / 720));
-      } else if (state.source === 'pdf' && state.pdfDoc) {
-        const page = await state.pdfDoc.getPage(state.currentPage);
-        const baseViewport = page.getViewport({ scale: 1.0 });
-        state.scale = Math.min(2.0, Math.max(0.45, availW / baseViewport.width));
-      }
+      const page = await state.pdfDoc.getPage(state.currentPage);
+      const baseViewport = page.getViewport({ scale: 1.0 });
+      state.scale = Math.min(2.0, Math.max(0.45, availW / baseViewport.width));
       await renderCurrentPage();
     }
 
@@ -3911,7 +3847,6 @@
     // ==================== 各種UIイベント ====================
     dom.brandHomeBtn.addEventListener('click', showMenuScreen);
     dom.btnOpenMenu.addEventListener('click', showMenuScreen);
-
     dom.btnHeaderPdf.addEventListener('click', () => dom.fileInput.click());
 
     dom.fileInput.addEventListener('change', (e) => {
@@ -3926,10 +3861,10 @@
       if (e.key === 'Enter') handleUnlockSubmit();
     });
     dom.btnBuyBase.addEventListener('click', () => {
-      if (state.unlockModalSubject) {
+      if (state.unlockModalCourse) {
         trackEvent('click_base_buy', {
-          pack_id: state.unlockModalSubject.packId,
-          subject_id: state.unlockModalSubject.id
+          pack_id: state.unlockModalCourse.packId,
+          course_id: state.unlockModalCourse.id
         });
       }
     });
@@ -4053,7 +3988,7 @@
       await requestStoragePersistence();
       await loadAllMeta();
       await migrateFromLegacyStorage();
-      await refreshUnlockedSubjects();
+      await refreshCachedCourses();
       await refreshAnnotationsCache();
       evaluateBackupReminder();
 
@@ -4061,26 +3996,26 @@
         dom.pwaBanner.classList.add('visible');
       }
 
-      const target = state.meta.lastOpenedTarget;
-      if (target) {
+      const session = state.meta.lastSession;
+      if (session && session.pdfKey && !isLegacySampleKey(session.pdfKey)) {
         dom.bootLoaderText.textContent = '前回の続きを開いています...';
         dom.bootLoader.classList.add('visible');
         try {
-          if (target.type === 'subject' && target.subjectId === 'tetsuzuki') {
-            const sub = APP_CONFIG.subjects.find(s => s.id === 'tetsuzuki');
-            if (sub) {
-              await openFreeSubject(sub);
+          if (session.type === 'course') {
+            const course = APP_CONFIG.courses.find(c => c.id === session.courseId);
+            if (course) {
+              await handleCourseClick(course);
               return;
             }
-          }
-          const recId = target.type === 'subject' ? `subject_${target.subjectId}` : 'last_pdf';
-          const savedPdf = await dbGet('pdfs', recId);
-          if (savedPdf && savedPdf.buffer) {
-            state.activeSubjectId = target.subjectId || 'custom';
-            const lastP = state.meta.lastPageByPdf[savedPdf.pdfKey] || 1;
-            await loadPdfFromBuffer(savedPdf.buffer, savedPdf.name, savedPdf.size, lastP, false, target.type === 'subject' ? target.subjectId : null);
-            showToast(`前回の続き（${state.currentPage}ページ目）を開きました`);
-            return;
+          } else {
+            const savedPdf = await dbGet('pdfs', 'last_custom_pdf');
+            if (savedPdf && savedPdf.buffer && hasValidPdfHeader(savedPdf.buffer)) {
+              state.activeCourseId = 'custom';
+              const lastP = state.meta.lastPageByPdf[savedPdf.pdfKey] || 1;
+              await loadPdfFromBuffer(savedPdf.buffer, savedPdf.name, savedPdf.size, lastP, false, null);
+              showToast(`前回の続き（${state.currentPage}ページ目）を開きました`);
+              return;
+            }
           }
         } finally {
           dom.bootLoader.classList.remove('visible');
