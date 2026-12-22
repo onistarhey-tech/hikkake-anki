@@ -1499,6 +1499,47 @@
       font-weight: 700;
     }
 
+    .save-filename-pill {
+      display: inline-block;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .save-steps-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .save-steps-box ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .save-tip-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #78350f;
+      font-weight: 700;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1951,12 +1992,30 @@
         <button type="button" class="btn-close" data-close="modal-save-done" aria-label="閉じる">×</button>
       </div>
 
+      <!-- iPhone / iPad 専用：3ステップ手順＋迷子防止ボックス -->
+      <div id="save-done-ios-guide" class="hidden">
+        <div id="save-ios-filename" class="save-filename-pill"></div>
+        <div class="save-steps-box">
+          <ol>
+            <li>下の緑のボタン<strong>「“ファイル”アプリに保存する」</strong>を押す</li>
+            <li>出てきたメニューから<strong>「“ファイル”に保存」</strong>を選ぶ</li>
+            <li>画面上部の保存先（例：「このiPhone内」や「ダウンロード」など）を確認して、右上の<strong>「保存」</strong>を押す</li>
+          </ol>
+        </div>
+        <div class="save-tip-box">
+          💡 大事なポイント（迷子防止）：<br />
+          あとで復元するときは、ここで選んだ場所からファイルを開きます。「どこに保存したか（例：ダウンロードに入れた 等）」を覚えておくか、毎回同じフォルダに保存すると安心です。<br />
+          ※場所を忘れても、復元画面の検索（虫メガネ）で「行政書士」と入力すれば見つけられます。
+        </div>
+      </div>
+
+      <!-- Android / PC 専用メッセージ -->
       <p id="save-done-message" style="font-size:13px; line-height:1.65; color:#334155; margin:0 0 14px; white-space:pre-wrap;"></p>
 
       <div class="backup-btn-stack" style="margin-bottom:10px;">
-        <!-- iPhone / iPad 専用：最上部に配置 -->
+        <!-- iPhone / iPad 専用メインボタン -->
         <button type="button" id="btn-ios-share-save" class="btn-backup-highlight hidden">
-          📤 “ファイル”アプリに確実に保存する（おすすめ）
+          📤 “ファイル”アプリに保存する
         </button>
         <a id="btn-manual-download" href="#" download="" class="btn-backup-main">
           ⬇ ダウンロードが始まらない場合はここを押す
@@ -1985,11 +2044,11 @@
 
       <div id="guide-panel-ios" class="device-guide-panel">
         <ol>
-          <li>下の<strong>「すべてのファイルから選ぶ」</strong>を押します。</li>
-          <li>表示されたメニューから<strong>「ファイルを選択」</strong>→ 左上の<strong>「ブラウズ」</strong>→<strong>「ダウンロード」</strong>（または保存したフォルダ）を開きます。</li>
-          <li><strong>「行政書士アプリ控え…」</strong>を選んでください。</li>
+          <li>下の<strong>「📂 すべてのファイルから選ぶ」</strong>を押す</li>
+          <li>保存のときに選んだ場所（例：「このiPhone内」「ダウンロード」「iCloud Drive」など）を開く</li>
+          <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>をタップして復元</li>
         </ol>
-        <div class="device-guide-tip">見つからない時は、画面上の検索バーで「行政書士」と入力してください。</div>
+        <div class="device-guide-tip">💡 場所を忘れた場合：画面上の検索（虫メガネ）で「行政書士」と入力するとすぐ見つかります。</div>
       </div>
 
       <div id="guide-panel-android" class="device-guide-panel">
@@ -2467,6 +2526,8 @@
       totalDrawCount: 0,
       lastBackupBlobUrl: null,
       lastBackupFile: null,
+      pendingBackupPayloadStr: null,
+      pendingBackupFileName: null,
 
       meta: {
         lastSession: null,
@@ -2554,6 +2615,8 @@
       btnBackupSave: document.getElementById('btn-backup-save'),
       btnBackupRestore: document.getElementById('btn-backup-restore'),
       modalSaveDone: document.getElementById('modal-save-done'),
+      saveDoneIosGuide: document.getElementById('save-done-ios-guide'),
+      saveIosFilename: document.getElementById('save-ios-filename'),
       saveDoneMessage: document.getElementById('save-done-message'),
       btnIosShareSave: document.getElementById('btn-ios-share-save'),
       btnManualDownload: document.getElementById('btn-manual-download'),
@@ -2894,13 +2957,29 @@
       const fileName = `行政書士アプリ控え_${d.getMonth() + 1}月${d.getDate()}日.txt`;
       const textContent = JSON.stringify(payload);
 
+      state.pendingBackupPayloadStr = textContent;
+      state.pendingBackupFileName = fileName;
+
+      // iPhone / iPad（iOS / iPadOS）は自動ダウンロード（黒いプレビュー画面の原因）を絶対に実行しない
+      if (dev.isIOS) {
+        dom.saveIosFilename.textContent = `📄 ファイル名：${fileName}`;
+        dom.saveDoneIosGuide.classList.remove('hidden');
+        dom.saveDoneMessage.classList.add('hidden');
+        dom.btnIosShareSave.classList.remove('hidden');
+        dom.btnManualDownload.classList.add('hidden');
+        dom.btnShareBackup.classList.add('hidden');
+
+        dom.modalBackup.classList.remove('open');
+        dom.modalSaveDone.classList.add('open');
+        return;
+      }
+
+      // Android / PC は従来通り即座に同期ダウンロードを実行
       if (state.lastBackupBlobUrl) {
         try { URL.revokeObjectURL(state.lastBackupBlobUrl); } catch (e) {}
       }
 
-      // iOS / iPadOS は text/plain;charset=utf-8、Androidは強制ダウンロード用 application/octet-stream
-      const mimeType = dev.isIOS ? 'text/plain;charset=utf-8' : 'application/octet-stream';
-      const blob = new Blob([textContent], { type: mimeType });
+      const blob = new Blob([textContent], { type: 'application/octet-stream' });
       const url = URL.createObjectURL(blob);
       state.lastBackupBlobUrl = url;
       try {
@@ -2909,7 +2988,6 @@
         state.lastBackupFile = null;
       }
 
-      // 同期ダウンロード実行（PC / Android / 通常Safari向け）
       const a = document.createElement('a');
       a.href = url;
       a.download = fileName;
@@ -2920,32 +2998,26 @@
 
       dom.btnManualDownload.href = url;
       dom.btnManualDownload.download = fileName;
+      dom.btnManualDownload.textContent = '⬇ ダウンロードが始まらない場合はここを押す';
+      dom.btnManualDownload.className = 'btn-backup-main';
+      dom.btnManualDownload.classList.remove('hidden');
 
       const canShareFile = !!(state.lastBackupFile && navigator.share &&
         (!navigator.canShare || navigator.canShare({ files: [state.lastBackupFile] })));
 
-      // iPhone / iPad では最上部に「“ファイル”アプリに確実に保存する」ボタンを表示
-      dom.btnIosShareSave.classList.toggle('hidden', !(dev.isIOS && canShareFile));
-      dom.btnShareBackup.classList.toggle('hidden', !(!dev.isIOS && canShareFile));
+      dom.saveDoneIosGuide.classList.add('hidden');
+      dom.saveDoneMessage.classList.remove('hidden');
+      dom.btnIosShareSave.classList.add('hidden');
+      dom.btnShareBackup.classList.toggle('hidden', !canShareFile);
 
-      let msg = '';
-      if (dev.isIOS) {
-        msg = `控えデータ「${fileName}」を準備しました。\n\n` +
-          `iPhone / iPad（特にホーム画面のアプリ）では自動保存が止まることがあるため、` +
-          `下の緑のボタンから「“ファイル”に保存」を選んでいただくと確実です。`;
-        dom.btnManualDownload.textContent = '⬇ 直接ダウンロードを試す';
-        dom.btnManualDownload.className = 'btn-backup-sub';
-      } else if (dev.isAndroid) {
-        msg = `「${fileName}」の保存を開始しました。\n\n【保存先】\n「Files」アプリの「ダウンロード」フォルダに入ります。\n通知バーにダウンロード完了が出ない場合は、下のボタンを押してください。`;
-        dom.btnManualDownload.textContent = '⬇ ダウンロードが始まらない場合はここを押す';
-        dom.btnManualDownload.className = 'btn-backup-main';
+      if (dev.isAndroid) {
+        dom.saveDoneMessage.textContent =
+          `「${fileName}」の保存を開始しました。\n\n【保存先】\n「Files」アプリの「ダウンロード」フォルダに入ります。\n通知バーにダウンロード完了が出ない場合は、下のボタンを押してください。`;
       } else {
-        msg = `「${fileName}」を保存しました。\n\n【保存先】\nパソコンの「ダウンロード」フォルダに入っています。`;
-        dom.btnManualDownload.textContent = '⬇ ダウンロードが始まらない場合はここを押す';
-        dom.btnManualDownload.className = 'btn-backup-main';
+        dom.saveDoneMessage.textContent =
+          `「${fileName}」を保存しました。\n\n【保存先】\nパソコンの「ダウンロード」フォルダに入っています。`;
       }
 
-      dom.saveDoneMessage.textContent = msg;
       dom.modalBackup.classList.remove('open');
       dom.modalSaveDone.classList.add('open');
 
@@ -4470,42 +4542,42 @@
 
     // ロック解除モーダル内アクション
     dom.btnUnlockSubmit.addEventListener('click', handleUnlockSubmit);
-    dom.unlockCodeInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleUnlockSubmit();
-    });
-    dom.btnBuyBase.addEventListener('click', () => {
-      if (state.unlockModalContext) {
-        trackEvent('click_base_buy', {
-          pack_id: state.unlockModalContext.packId,
-          course_id: state.unlockModalContext.targetBook ? state.unlockModalContext.targetBook.id : 'hub'
-        });
+    // iPhone / iPad 専用：awaitを挟まず同期コンテキスト内で即座にFile生成＆共有シート起動
+    function triggerIosShareSave() {
+      const jsonStr = state.pendingBackupPayloadStr;
+      const fileName = state.pendingBackupFileName;
+      if (!jsonStr || !fileName) return;
+
+      if (!navigator.share) {
+        showToast('お使いのブラウザは共有保存に対応していません');
+        return;
       }
-    });
 
-    // 初回ホーム画面追加バナー
-    dom.btnPwaBannerGuide.addEventListener('click', () => {
-      trackEvent('pwa_banner_guide');
-      dom.modalPwa.classList.add('open');
-    });
-    dom.btnPwaBannerClose.addEventListener('click', async () => {
-      trackEvent('pwa_banner_dismiss');
-      dom.pwaBanner.classList.remove('visible');
-      try { window.localStorage.setItem(PWA_DISMISS_LS_KEY, '1'); } catch (e) {}
-      await saveMeta('pwaBannerDismissed', true);
-    });
+      let file = null;
+      try {
+        file = new File([jsonStr], fileName, { type: 'text/plain' });
+      } catch (e) {
+        showToast('控えファイルの作成に失敗しました');
+        return;
+      }
 
-    // 控え・復元・アプリ化
-    dom.btnOpenBackup.addEventListener('click', () => {
-      updateBackupModalStatsSync();
-      dom.modalBackup.classList.add('open');
-    });
-    dom.btnOpenPwa.addEventListener('click', () => dom.modalPwa.classList.add('open'));
-    dom.btnBackupSave.addEventListener('click', handleBackupSave);
-    dom.btnRemSave.addEventListener('click', handleBackupSave);
-    dom.btnRemLater.addEventListener('click', async () => {
-      await saveMeta('reminderSnoozedUntil', Date.now() + SNOOZE_24H_MS);
-      dom.reminderBar.classList.remove('visible');
-    });
+      navigator.share({ files: [file], title: fileName })
+        .then(async () => {
+          state.meta.lastBackupAt = Date.now();
+          state.meta.reminderSnoozedUntil = 0;
+          dom.reminderBar.classList.remove('visible');
+          updateBackupModalStatsSync();
+          await saveMeta('lastBackupAt', state.meta.lastBackupAt);
+          await saveMeta('reminderSnoozedUntil', 0);
+          dom.modalSaveDone.classList.remove('open');
+          showToast('控えの保存が完了しました');
+        })
+        .catch((err) => {
+          if (err && err.name !== 'AbortError') {
+            showToast('共有メニューを開けませんでした');
+          }
+        });
+    }
 
     async function triggerNativeShareBackup() {
       if (!state.lastBackupFile || !navigator.share) return;
@@ -4517,7 +4589,7 @@
       } catch (e) {}
     }
 
-    dom.btnIosShareSave.addEventListener('click', triggerNativeShareBackup);
+    dom.btnIosShareSave.addEventListener('click', triggerIosShareSave);
     dom.btnShareBackup.addEventListener('click', triggerNativeShareBackup);
 
     dom.btnBackupRestore.addEventListener('click', () => {
