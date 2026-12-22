@@ -253,7 +253,7 @@
       cursor: pointer;
     }
 
-    /* ==================== 上部サブバー（モード切替・進捗・ズーム） ==================== */
+    /* ==================== 上部サブバー（モード切替・進捗・目次・ズーム） ==================== */
     .sub-bar {
       flex-shrink: 0;
       background: var(--navy);
@@ -326,10 +326,21 @@
       border-radius: 7px;
       cursor: pointer;
       transition: background 0.15s;
+      white-space: nowrap;
     }
 
     .btn-sub:hover {
       background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-sub-toc {
+      background: rgba(245, 184, 0, 0.22);
+      border-color: var(--gold);
+      color: #fef08a;
+    }
+
+    .btn-sub-toc:hover {
+      background: rgba(245, 184, 0, 0.36);
     }
 
     .btn-sub-reset {
@@ -437,7 +448,7 @@
       color: #ffffff;
     }
 
-    /* ==================== 教材・科目メニュー画面 ==================== */
+    /* ==================== 教材・科目メニュー画面＆完全版6分冊サブ画面 ==================== */
     .menu-screen {
       flex: 1;
       min-height: 0;
@@ -452,7 +463,7 @@
     }
 
     .menu-inner {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
@@ -525,6 +536,12 @@
       border-left: 5px solid #059669;
     }
 
+    .subject-card.is-kanzen-entry {
+      border-left: 5px solid var(--gold);
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+      border-color: #fcd34d;
+    }
+
     .subject-card.locked {
       background: #f8fafc;
       border-color: #cbd5e1;
@@ -547,6 +564,10 @@
 
     .subject-card.unlocked:not(.is-free) .subject-icon {
       background: #eff6ff;
+    }
+
+    .subject-card.is-kanzen-entry .subject-icon {
+      background: #fef3c7;
     }
 
     .subject-card.locked .subject-icon {
@@ -595,6 +616,12 @@
       color: #475569;
     }
 
+    .badge-gold {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
     .subject-desc {
       font-size: 12px;
       color: var(--text-muted);
@@ -612,6 +639,109 @@
       font-size: 16px;
       font-weight: 800;
       color: #94a3b8;
+    }
+
+    /* 完全版6分冊サブ画面ヘッダー＆ステータスバー */
+    .kanzen-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-back-top {
+      appearance: none;
+      border: 1.5px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back-top:hover {
+      background: #f1f5f9;
+    }
+
+    .kanzen-header-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(13, 34, 73, 0.2);
+    }
+
+    .kanzen-header-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .kanzen-header-sub {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    .kanzen-status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-kanzen-unlock {
+      flex: 1;
+      min-width: 180px;
+      appearance: none;
+      border: none;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-kanzen-buy {
+      flex: 1;
+      min-width: 150px;
+      appearance: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .kanzen-unlocked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #10b981;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
     }
 
     /* 前回の続きから再開カード */
@@ -1018,6 +1148,79 @@
       background: var(--navy-light);
     }
 
+    /* 目次モーダル専用 */
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .toc-item {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .toc-item:hover {
+      border-color: var(--navy);
+      background: #eff6ff;
+    }
+
+    .toc-item.active {
+      border-color: var(--navy);
+      background: #dbeafe;
+      box-shadow: 0 2px 8px rgba(13, 34, 73, 0.12);
+    }
+
+    .toc-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .toc-item-page {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toc-item.active .toc-item-page {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .toc-empty {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.6;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
     /* ロック解除モーダル専用 */
     .unlock-lead {
       background: #f8fafc;
@@ -1193,7 +1396,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       box-shadow: 0 4px 10px rgba(13, 34, 73, 0.18);
+    }
+
+    .btn-backup-highlight {
+      appearance: none;
+      border: none;
+      background: #059669;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
     }
 
     .btn-backup-sub {
@@ -1207,6 +1429,11 @@
       border-radius: 12px;
       cursor: pointer;
       width: 100%;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
 
     .btn-backup-sub:hover {
@@ -1459,7 +1686,7 @@
       </div>
     </div>
 
-    <!-- ==================== 上部サブバー（モード切替・進捗・ズーム） ==================== -->
+    <!-- ==================== 上部サブバー（モード切替・目次・進捗・ズーム） ==================== -->
     <div id="sub-bar" class="sub-bar">
       <div class="sub-left">
         <div class="mode-tabs" role="tablist">
@@ -1467,6 +1694,7 @@
           <button type="button" class="mode-tab" data-mode="note">付箋</button>
           <button type="button" class="mode-tab" data-mode="draw">手書き</button>
         </div>
+        <button type="button" id="btn-open-toc" class="btn-sub btn-sub-toc">📑 目次</button>
         <span id="progress-pill" class="progress-pill">めくり: 0 / 0</span>
         <button type="button" id="btn-reset-all" class="btn-sub btn-sub-reset hidden">全リセット</button>
       </div>
@@ -1509,10 +1737,9 @@
       </div>
     </div>
 
-    <!-- 隠しファイル入力 -->
+    <!-- 隠しファイル入力（復元用はiOS/iPadOSでグレーアウトしないようaccept属性なし） -->
     <input type="file" id="file-input" accept="application/pdf" hidden />
-    <input type="file" id="restore-file-input" accept=".txt,text/plain" hidden />
-    <input type="file" id="restore-file-any-input" hidden />
+    <input type="file" id="restore-file-input" hidden />
 
     <!-- ==================== 教材・科目メニュー画面 ==================== -->
     <main id="menu-screen" class="menu-screen">
@@ -1549,6 +1776,23 @@
         <div id="subject-list" class="subject-list"></div>
       </div>
     </main>
+
+    <!-- ==================== 完全版6分冊 専用サブ画面 ==================== -->
+    <section id="kanzen-screen" class="menu-screen hidden" aria-label="2027行政法 完全版テキスト 6分冊メニュー">
+      <div class="menu-inner">
+        <div class="kanzen-top-nav">
+          <button type="button" id="btn-kanzen-back" class="btn-back-top">← トップメニューへ戻る</button>
+        </div>
+
+        <div class="kanzen-header-card">
+          <h2 class="kanzen-header-title">📘 2027行政法 完全版テキスト</h2>
+          <p class="kanzen-header-sub">全6分冊・58章を収録。解放コードを1回入力すると、下の6冊すべてがまとめて解放されます。</p>
+          <div id="kanzen-status-bar"></div>
+        </div>
+
+        <div id="kanzen-list" class="subject-list"></div>
+      </div>
+    </section>
 
     <!-- ==================== PDFビューア領域 ==================== -->
     <section id="viewer-viewport" class="viewer-viewport" aria-label="PDF表示領域">
@@ -1592,6 +1836,18 @@
   <div id="boot-loader" class="boot-loader">
     <div class="spinner"></div>
     <span id="boot-loader-text">読み込み中...</span>
+  </div>
+
+  <!-- ==================== 目次ジャンプモーダル ==================== -->
+  <div id="modal-toc" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="toc-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="toc-title" class="modal-title">📑 目次（章ジャンプ）</h2>
+        <button type="button" class="btn-close" data-close="modal-toc" aria-label="閉じる">×</button>
+      </div>
+      <div id="toc-body"></div>
+      <button type="button" class="btn-primary" data-close="modal-toc">閉じる</button>
+    </div>
   </div>
 
   <!-- ==================== ロック解除モーダル（BASEのみ＋解放コード入力） ==================== -->
@@ -1687,19 +1943,27 @@
     </div>
   </div>
 
-  <!-- ==================== 保存完了・手動ダウンロード救済モーダル ==================== -->
+  <!-- ==================== 保存完了・iOS/iPadOS確実保存モーダル ==================== -->
   <div id="modal-save-done" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="save-done-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="save-done-title" class="modal-title">控えの保存を開始しました</h2>
+        <h2 id="save-done-title" class="modal-title">控えの保存</h2>
         <button type="button" class="btn-close" data-close="modal-save-done" aria-label="閉じる">×</button>
       </div>
 
       <p id="save-done-message" style="font-size:13px; line-height:1.65; color:#334155; margin:0 0 14px; white-space:pre-wrap;"></p>
 
       <div class="backup-btn-stack" style="margin-bottom:10px;">
-        <a id="btn-manual-download" href="#" download="" class="btn-backup-main">⬇ ダウンロードが始まらない場合はここを押す</a>
-        <button type="button" id="btn-share-backup" class="btn-backup-sub hidden">📤 LINE・Googleドライブ等に送る</button>
+        <!-- iPhone / iPad 専用：最上部に配置 -->
+        <button type="button" id="btn-ios-share-save" class="btn-backup-highlight hidden">
+          📤 “ファイル”アプリに確実に保存する（おすすめ）
+        </button>
+        <a id="btn-manual-download" href="#" download="" class="btn-backup-main">
+          ⬇ ダウンロードが始まらない場合はここを押す
+        </a>
+        <button type="button" id="btn-share-backup" class="btn-backup-sub hidden">
+          📤 LINE・Googleドライブ等に送る
+        </button>
         <button type="button" class="btn-ctrl" style="width:100%;" data-close="modal-save-done">閉じる</button>
       </div>
     </div>
@@ -1721,33 +1985,31 @@
 
       <div id="guide-panel-ios" class="device-guide-panel">
         <ol>
-          <li>下の「控えファイルを選ぶ」を押します。</li>
-          <li><strong>「ブラウズ」→「ダウンロード」</strong>を開きます。</li>
-          <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>をタップします。</li>
+          <li>下の<strong>「すべてのファイルから選ぶ」</strong>を押します。</li>
+          <li>表示されたメニューから<strong>「ファイルを選択」</strong>→ 左上の<strong>「ブラウズ」</strong>→<strong>「ダウンロード」</strong>（または保存したフォルダ）を開きます。</li>
+          <li><strong>「行政書士アプリ控え…」</strong>を選んでください。</li>
         </ol>
         <div class="device-guide-tip">見つからない時は、画面上の検索バーで「行政書士」と入力してください。</div>
       </div>
 
       <div id="guide-panel-android" class="device-guide-panel">
         <ol>
-          <li>下の「控えファイルを選ぶ」を押します。</li>
+          <li>下の<strong>「すべてのファイルから選ぶ」</strong>を押します。</li>
           <li><strong>「最近」</strong>の一覧、または左上メニュー（<strong>≡</strong>）の<strong>「ダウンロード」</strong>を開きます。</li>
           <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>をタップします。</li>
         </ol>
-        <div class="device-guide-tip">ファイルが薄くて選べない時は、下の「すべてのファイルから選ぶ」を押してください。</div>
       </div>
 
       <div id="guide-panel-pc" class="device-guide-panel">
         <ol>
-          <li>下の「控えファイルを選ぶ」を押します。</li>
+          <li>下の<strong>「すべてのファイルから選ぶ」</strong>を押します。</li>
           <li><strong>「ダウンロード」</strong>フォルダを開きます。</li>
           <li><strong>「行政書士アプリ控え_○月○日.txt」</strong>を選んで開きます。</li>
         </ol>
       </div>
 
       <div class="backup-btn-stack" style="margin-bottom:0;">
-        <button type="button" id="btn-choose-restore-file" class="btn-backup-main">📂 控えファイルを選ぶ</button>
-        <button type="button" id="btn-choose-restore-any" class="btn-backup-sub">すべてのファイルから選ぶ（見つからない時）</button>
+        <button type="button" id="btn-choose-restore-file" class="btn-backup-main">📂 すべてのファイルから選ぶ</button>
         <button type="button" class="btn-ctrl" style="width:100%;" data-close="modal-restore-guide">キャンセル</button>
       </div>
     </div>
@@ -1804,19 +2066,19 @@
   <script>
     /* =========================================================================
        【運営者用 設定エリア（APP_CONFIG）】
-       BASE商品URL・無料PDFのバージョン・各科目のファイルパスをここで管理します。
+       BASE商品URL・無料PDFバージョン・科目構成・目次データをここで管理します。
     ========================================================================== */
     const APP_CONFIG = {
       // 無料PDF（tetsuzuki.pdf）を差し替えた際はこの文字列を更新すると古いキャッシュが自動破棄されます
-      FREE_PDF_VERSION: '20261222-v2',
+      FREE_PDF_VERSION: '20261222-v3',
 
-      // BASE商品ページURL（公開時に実際のBASE商品URLへ差し替えてください）
+      // BASE商品ページURL（完全版URLは公開時に差し替えてください）
       baseUrls: {
-        pack4: 'https://gyoseitext.base.shop/items/170678767/',         // 残り4法パックのBASE商品URL
-        complete2027: 'https://example.base.shop/'   // 2027行政法 完全版テキストのBASE商品URL
+        pack4: 'https://gyoseitext.base.shop/items/170678767', // 残り4法パック
+        kanzen: 'https://gyoseitext.base.shop/'               // 2027行政法 完全版テキスト（差し替え用）
       },
 
-      // 教材・科目メニューの定義（5科目）
+      // トップ画面の科目メニュー（5項目）
       courses: [
         {
           id: 'tetsuzuki',
@@ -1824,7 +2086,7 @@
           subtitle: '全46条・無料体験',
           free: true,
           packId: 'free',
-          paths: ['./pdfs/tetsuzuki.pdf', './tetsuzuki.pdf', 'pdfs/tetsuzuki.pdf', 'tetsuzuki.pdf']
+          filename: 'tetsuzuki.pdf'
         },
         {
           id: 'fufuku',
@@ -1832,7 +2094,7 @@
           subtitle: '残り4法パックで解放',
           free: false,
           packId: 'pack4',
-          paths: ['./pdfs/fufuku.pdf.enc', './fufuku.pdf.enc', 'pdfs/fufuku.pdf.enc', 'fufuku.pdf.enc']
+          filename: 'fufuku.pdf.enc'
         },
         {
           id: 'soshou',
@@ -1840,7 +2102,7 @@
           subtitle: '残り4法パックで解放',
           free: false,
           packId: 'pack4',
-          paths: ['./pdfs/soshou.pdf.enc', './soshou.pdf.enc', 'pdfs/soshou.pdf.enc', 'soshou.pdf.enc']
+          filename: 'soshou.pdf.enc'
         },
         {
           id: 'kokubai',
@@ -1848,18 +2110,165 @@
           subtitle: '残り4法パックで解放',
           free: false,
           packId: 'pack4',
-          paths: ['./pdfs/kokubai.pdf.enc', './kokubai.pdf.enc', 'pdfs/kokubai.pdf.enc', 'kokubai.pdf.enc']
+          filename: 'kokubai.pdf.enc'
         },
         {
-          id: 'complete2027',
+          id: 'kanzen_hub',
           title: '2027行政法 完全版テキスト',
-          subtitle: '講義動画＋全範囲',
-          free: false,
-          packId: 'complete2027',
-          paths: ['./pdfs/complete2027.pdf.enc', './complete2027.pdf.enc', 'pdfs/complete2027.pdf.enc', 'complete2027.pdf.enc']
+          subtitle: '全6分冊・58章（講義動画＋全範囲）',
+          isKanzenHub: true,
+          packId: 'kanzen'
         }
-      ]
+      ],
+
+      // 2027行政法 完全版テキスト 6分冊（packId: 'kanzen' で1コード一括解放）
+      kanzenBooks: [
+        {
+          id: 'kanzen_souron',
+          title: '1. 行政法総論',
+          subtitle: '全12章',
+          free: false,
+          packId: 'kanzen',
+          filename: 'souron.pdf.enc'
+        },
+        {
+          id: 'kanzen_tetsuzuki',
+          title: '2. 行政手続法',
+          subtitle: '全12章',
+          free: false,
+          packId: 'kanzen',
+          filename: 'tetsudukihou.pdf.enc'
+        },
+        {
+          id: 'kanzen_fufuku',
+          title: '3. 行政不服審査法',
+          subtitle: '全12章',
+          free: false,
+          packId: 'kanzen',
+          filename: 'huhukuhou.pdf.enc'
+        },
+        {
+          id: 'kanzen_soshou',
+          title: '4. 行政事件訴訟法',
+          subtitle: '全12章',
+          free: false,
+          packId: 'kanzen',
+          filename: 'jikensoshouhou.pdf.enc'
+        },
+        {
+          id: 'kanzen_kokubai',
+          title: '5. 国家賠償法・損失補償',
+          subtitle: '全4章',
+          free: false,
+          packId: 'kanzen',
+          filename: 'kokkabai.pdf.enc'
+        },
+        {
+          id: 'kanzen_jichi',
+          title: '6. 地方自治法',
+          subtitle: '全6章',
+          free: false,
+          packId: 'kanzen',
+          filename: 'chihou.pdf.enc'
+        }
+      ],
+
+      /* -----------------------------------------------------------------------
+         【目次（章ジャンプ）設定ひな形】
+         PDF完成後、各章のタイトルと開始ページ番号（page）を書き換えてください。
+         ※空配列 [] または未定義の場合は、PDF自体のしおり(Outline)を自動読み込みします。
+      ------------------------------------------------------------------------ */
+      toc: {
+        // 1. 行政法総論（全12章）
+        kanzen_souron: [
+          { title: '第1章 行政法の基礎・法律による行政の原理', page: 1 },
+          { title: '第2章 行政組織法の基本', page: 1 },
+          { title: '第3章 行政立法（法規命令・行政規則）', page: 1 },
+          { title: '第4章 行政行為の意義と分類', page: 1 },
+          { title: '第5章 行政行為の効力（公定力・不可争力等）', page: 1 },
+          { title: '第6章 行政行為の瑕疵（無効と取消し）', page: 1 },
+          { title: '第7章 行政行為の職権取消しと撤回', page: 1 },
+          { title: '第8章 行政行為の附款', page: 1 },
+          { title: '第9章 行政裁量', page: 1 },
+          { title: '第10章 行政計画・行政契約・行政指導', page: 1 },
+          { title: '第11章 行政上の強制措置（強制執行・即時強制）', page: 1 },
+          { title: '第12章 行政調査・行政罰', page: 1 }
+        ],
+        // 2. 行政手続法（全12章）
+        kanzen_tetsuzuki: [
+          { title: '第1章 総則・目的・定義', page: 1 },
+          { title: '第2章 適用除外', page: 1 },
+          { title: '第3章 申請に対する処分①（審査基準・標準処理期間）', page: 1 },
+          { title: '第4章 申請に対する処分②（審査・応答・理由の提示）', page: 1 },
+          { title: '第5章 不利益処分①（処分基準・意見陳述の区分）', page: 1 },
+          { title: '第6章 不利益処分②（理由の提示）', page: 1 },
+          { title: '第7章 聴聞手続①（通知・文書閲覧・主宰者）', page: 1 },
+          { title: '第8章 聴聞手続②（審理・調書・報告書）', page: 1 },
+          { title: '第9章 弁明の機会の付与', page: 1 },
+          { title: '第10章 行政指導（原則・書面交付・中止等の求め）', page: 1 },
+          { title: '第11章 処分等の求め・届出', page: 1 },
+          { title: '第12章 意見公募手続（パブリックコメント）', page: 1 }
+        ],
+        // 3. 行政不服審査法（全12章）
+        kanzen_fufuku: [
+          { title: '第1章 目的・不服申立ての種類・適用除外', page: 1 },
+          { title: '第2章 審査請求の対象と審査庁', page: 1 },
+          { title: '第3章 審理員制度（指名・除斥・権限）', page: 1 },
+          { title: '第4章 審査請求期間・手続要件', page: 1 },
+          { title: '第5章 執行不停止の原則と執行停止', page: 1 },
+          { title: '第6章 審理手続①（弁明書・反論書・口頭意見陳述）', page: 1 },
+          { title: '第7章 審理手続②（証拠書類・物件提出・閲覧謄写）', page: 1 },
+          { title: '第8章 審理員意見書・行政不服審査会への諮問', page: 1 },
+          { title: '第9章 裁決の種類（却下・棄却・認容・事情裁決）', page: 1 },
+          { title: '第10章 裁決の効力と教示制度', page: 1 },
+          { title: '第11章 再調査の請求', page: 1 },
+          { title: '第12章 再審査請求', page: 1 }
+        ],
+        // 4. 行政事件訴訟法（全12章）
+        kanzen_soshou: [
+          { title: '第1章 行政事件訴訟の類型と全体像', page: 1 },
+          { title: '第2章 取消訴訟の訴訟要件①（処分性）', page: 1 },
+          { title: '第3章 取消訴訟の訴訟要件②（原告適格）', page: 1 },
+          { title: '第4章 取消訴訟の訴訟要件③（狭義の訴えの利益）', page: 1 },
+          { title: '第5章 被告適格・管轄・出訴期間', page: 1 },
+          { title: '第6章 審査請求前置・関連請求の移送と併合', page: 1 },
+          { title: '第7章 執行停止と内閣総理大臣の異議', page: 1 },
+          { title: '第8章 審理手続・主張制限・職権証拠調べ', page: 1 },
+          { title: '第9章 判決の種類と効力（形成力・拘束力・第三者効）', page: 1 },
+          { title: '第10章 無効等確認訴訟・不作為の違法確認訴訟', page: 1 },
+          { title: '第11章 義務付け訴訟・差止訴訟・仮の救済', page: 1 },
+          { title: '第12章 当事者訴訟・民衆訴訟・機関訴訟', page: 1 }
+        ],
+        // 5. 国家賠償法・損失補償（全4章）
+        kanzen_kokubai: [
+          { title: '第1章 国家賠償法1条（公権力の行使と責任要件）', page: 1 },
+          { title: '第2章 国家賠償法2条（営造物の設置・管理の瑕疵）', page: 1 },
+          { title: '第3章 費用負担者・求償権・相互保証・民法との関係', page: 1 },
+          { title: '第4章 損失補償（要否・正当な補償・結果責任）', page: 1 }
+        ],
+        // 6. 地方自治法（全6章）
+        kanzen_jichi: [
+          { title: '第1章 地方公共団体の種類・事務区分（自治事務・法定受託事務）', page: 1 },
+          { title: '第2章 住民の権利・直接請求制度', page: 1 },
+          { title: '第3章 条例と規則（制定権・罰則・法律との関係）', page: 1 },
+          { title: '第4章 議会と長（権限・再議・不信任議決・専決処分）', page: 1 },
+          { title: '第5章 住民監査請求・住民訴訟', page: 1 },
+          { title: '第6章 公の施設・国と地方公共団体の関与', page: 1 }
+        ]
+      }
     };
+
+    // ファイル名からマルチパス候補を生成
+    function getPathsForFilename(filename) {
+      return [`./pdfs/${filename}`, `./${filename}`, `pdfs/${filename}`, `${filename}`];
+    }
+
+    // IDから教材オブジェクトを検索（トップ科目＋完全版6分冊）
+    function findBookById(id) {
+      return APP_CONFIG.courses.find(c => c.id === id) ||
+        APP_CONFIG.kanzenBooks.find(b => b.id === id) ||
+        null;
+    }
 
     // ==================== 計測イベント送信フック（GA4対応） ====================
     function trackEvent(eventName, params = {}) {
@@ -1870,8 +2279,23 @@
       } catch (e) {}
     }
 
+    // ==================== 正確な端末判定（iPadOS Safari対応） ====================
+    function detectDeviceInfo() {
+      const ua = navigator.userAgent || '';
+      const isIPad = /iPad/.test(ua) ||
+        ((navigator.platform === 'MacIntel' || ua.includes('Macintosh')) && navigator.maxTouchPoints > 1);
+      const isIOS = /iPhone|iPod/.test(ua) || isIPad;
+      const isAndroid = /Android/i.test(ua);
+      const type = isIOS ? 'ios' : isAndroid ? 'android' : 'pc';
+      return { isIPad, isIOS, isAndroid, type };
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    }
+
     // ==================== PDFヘッダ検証＆マルチパス取得 ====================
-    // 先頭5バイトが "%PDF-" (0x25 0x50 0x44 0x46 0x2D) であるか厳密検証
     function hasValidPdfHeader(arrayBufferOrUint8) {
       if (!arrayBufferOrUint8) return false;
       const bytes = arrayBufferOrUint8 instanceof Uint8Array
@@ -1885,7 +2309,6 @@
         bytes[4] === 0x2D;
     }
 
-    // 複数候補パスから順番に取得（GitHub PagesのHTML 404ページを確実に除外）
     async function fetchAssetWithFallback(paths, options = {}) {
       const { expectPdf = false } = options;
       const attempts = [];
@@ -1923,7 +2346,7 @@
     }
 
     // ==================== 解放コード正規化＆Web Crypto API復号 ====================
-    // pdf-encryptor.html の標準仕様と100%一致
+    // pdf-encryptor.html の標準仕様と100%完全互換
     // 形式: [16 bytes salt][12 bytes IV][AES-256-GCM ciphertext]
     function normalizeCode(str) {
       return String(str || '')
@@ -1953,22 +2376,30 @@
         false,
         ['deriveKey']
       );
-      const aesKey = await crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-        baseKey,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['decrypt']
-      );
 
-      let plainBuffer;
-      try {
-        plainBuffer = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv },
-          aesKey,
-          ciphertext
-        );
-      } catch (e) {
+      let plainBuffer = null;
+      const iterationCandidates = [100000, 120000, 200000];
+      for (const iterations of iterationCandidates) {
+        try {
+          const aesKey = await crypto.subtle.deriveKey(
+            { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+            baseKey,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['decrypt']
+          );
+          plainBuffer = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv },
+            aesKey,
+            ciphertext
+          );
+          break;
+        } catch (e) {
+          // 次の反復回数候補を試行
+        }
+      }
+
+      if (!plainBuffer) {
         throw new Error('WRONG_CODE');
       }
 
@@ -1988,26 +2419,11 @@
     const FIXED_SENSITIVITY = 30;
     const DB_NAME = 'gyosei_hikkake_db';
     const DB_VERSION = 1;
-    const LEGACY_DB_NAMES = ['GyoseiHikkakeDB', 'GyoseiRedSheetDB'];
     const NOTE_FONT_PX = { small: 11, medium: 14, large: 18 };
     const BACKUP_MAGIC = 'GYOSEI_HIKKAKE_BACKUP_V1';
     const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
     const SNOOZE_24H_MS = 24 * 60 * 60 * 1000;
     const PWA_DISMISS_LS_KEY = 'gyosei_pwa_banner_dismissed';
-
-    function detectDeviceType() {
-      const ua = navigator.userAgent || '';
-      if (/Android/i.test(ua)) return 'android';
-      const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (isIOS) return 'ios';
-      return 'pc';
-    }
-
-    function isStandaloneMode() {
-      return window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-    }
 
     function isLegacySampleKey(key) {
       if (!key) return false;
@@ -2016,7 +2432,7 @@
     }
 
     const state = {
-      view: 'menu',
+      view: 'menu', // 'menu' | 'kanzen' | 'viewer'
       activeCourseId: null,
       pdfKey: null,
       pdfDoc: null,
@@ -2044,6 +2460,7 @@
       activeStroke: null,
 
       cachedCourses: {},
+      pdfOutlineToc: null, // PDFしおりから自動抽出した目次キャッシュ
 
       allAnnotationsCache: [],
       totalNoteCount: 0,
@@ -2062,7 +2479,7 @@
         pwaBannerDismissed: false
       },
 
-      unlockModalCourse: null,
+      unlockModalContext: null, // { packId, targetBook }
       confirmCallback: null
     };
 
@@ -2081,6 +2498,7 @@
       btnRemLater: document.getElementById('btn-rem-later'),
       subBar: document.getElementById('sub-bar'),
       modeTabs: document.querySelectorAll('.mode-tab'),
+      btnOpenToc: document.getElementById('btn-open-toc'),
       progressPill: document.getElementById('progress-pill'),
       btnResetAll: document.getElementById('btn-reset-all'),
       btnZoomOut: document.getElementById('btn-zoom-out'),
@@ -2092,10 +2510,13 @@
       btnDrawClear: document.getElementById('btn-draw-clear'),
       fileInput: document.getElementById('file-input'),
       restoreFileInput: document.getElementById('restore-file-input'),
-      restoreFileAnyInput: document.getElementById('restore-file-any-input'),
       menuScreen: document.getElementById('menu-screen'),
       resumeCardWrap: document.getElementById('resume-card-wrap'),
       subjectList: document.getElementById('subject-list'),
+      kanzenScreen: document.getElementById('kanzen-screen'),
+      btnKanzenBack: document.getElementById('btn-kanzen-back'),
+      kanzenStatusBar: document.getElementById('kanzen-status-bar'),
+      kanzenList: document.getElementById('kanzen-list'),
       viewerViewport: document.getElementById('viewer-viewport'),
       canvasStage: document.getElementById('canvas-stage'),
       canvas: document.getElementById('pdf-canvas'),
@@ -2115,6 +2536,8 @@
       totalPagesLabel: document.getElementById('total-pages-label'),
       btnToggleAll: document.getElementById('btn-toggle-all'),
       btnPeek: document.getElementById('btn-peek'),
+      modalToc: document.getElementById('modal-toc'),
+      tocBody: document.getElementById('toc-body'),
       modalUnlock: document.getElementById('modal-unlock'),
       unlockTitle: document.getElementById('unlock-title'),
       unlockLead: document.getElementById('unlock-lead'),
@@ -2132,11 +2555,11 @@
       btnBackupRestore: document.getElementById('btn-backup-restore'),
       modalSaveDone: document.getElementById('modal-save-done'),
       saveDoneMessage: document.getElementById('save-done-message'),
+      btnIosShareSave: document.getElementById('btn-ios-share-save'),
       btnManualDownload: document.getElementById('btn-manual-download'),
       btnShareBackup: document.getElementById('btn-share-backup'),
       modalRestoreGuide: document.getElementById('modal-restore-guide'),
       btnChooseRestoreFile: document.getElementById('btn-choose-restore-file'),
-      btnChooseRestoreAny: document.getElementById('btn-choose-restore-any'),
       modalPwa: document.getElementById('modal-pwa'),
       modalConfirm: document.getElementById('modal-confirm'),
       confirmTitle: document.getElementById('confirm-title'),
@@ -2260,10 +2683,12 @@
       if (!state.meta.unlockedPacks || typeof state.meta.unlockedPacks !== 'object') {
         state.meta.unlockedPacks = {};
       }
+      if (state.meta.unlockedPacks.complete2027 && !state.meta.unlockedPacks.kanzen) {
+        state.meta.unlockedPacks.kanzen = state.meta.unlockedPacks.complete2027;
+      }
       if (!state.meta.lastPageByPdf || typeof state.meta.lastPageByPdf !== 'object') {
         state.meta.lastPageByPdf = {};
       }
-      // 旧サンプルを指しているlastSessionがあれば自動クリア
       if (state.meta.lastSession && isLegacySampleKey(state.meta.lastSession.pdfKey)) {
         state.meta.lastSession = null;
         await saveMeta('lastSession', null);
@@ -2311,7 +2736,6 @@
         const existingRecords = await dbGetAll('annotations');
         const existingMap = new Map(existingRecords.map(r => [r.pdfKey, r]));
 
-        // 1. localStorageの旧付箋・手書きを引き継ぎ
         for (let i = 0; i < window.localStorage.length; i++) {
           const key = window.localStorage.key(i);
           if (!key) continue;
@@ -2359,51 +2783,6 @@
               existingMap.set(pdfKey, true);
             }
           }
-        }
-
-        // 2. 旧IndexedDB（GyoseiHikkakeDB）の解放コード・書き込みを引き継ぎ
-        if (window.indexedDB) {
-          await new Promise((resolve) => {
-            const req = indexedDB.open('GyoseiHikkakeDB');
-            req.onupgradeneeded = () => {};
-            req.onsuccess = async () => {
-              const oldDb = req.result;
-              try {
-                if (oldDb.objectStoreNames.contains('annotations')) {
-                  const oldAnnots = await new Promise((res) => {
-                    const r = oldDb.transaction('annotations', 'readonly').objectStore('annotations').getAll();
-                    r.onsuccess = () => res(r.result || []);
-                    r.onerror = () => res([]);
-                  });
-                  for (const rec of oldAnnots) {
-                    if (rec.pdfKey && !isLegacySampleKey(rec.pdfKey) && !existingMap.has(rec.pdfKey)) {
-                      await dbPut('annotations', rec);
-                      existingMap.set(rec.pdfKey, true);
-                    }
-                  }
-                }
-                if (oldDb.objectStoreNames.contains('meta')) {
-                  const oldPacks = await new Promise((res) => {
-                    const r = oldDb.transaction('meta', 'readonly').objectStore('meta').get('unlockedPacks');
-                    r.onsuccess = () => res(r.result ? r.result.value : null);
-                    r.onerror = () => res(null);
-                  });
-                  if (oldPacks && typeof oldPacks === 'object') {
-                    if (oldPacks.pack_4laws && !state.meta.unlockedPacks.pack4) {
-                      state.meta.unlockedPacks.pack4 = oldPacks.pack_4laws;
-                    }
-                    if (oldPacks.pack_complete && !state.meta.unlockedPacks.complete2027) {
-                      state.meta.unlockedPacks.complete2027 = oldPacks.pack_complete;
-                    }
-                    await saveMeta('unlockedPacks', state.meta.unlockedPacks);
-                  }
-                }
-              } catch (e) {}
-              oldDb.close();
-              resolve();
-            };
-            req.onerror = () => resolve();
-          });
         }
       } catch (e) {}
       await saveMeta('migratedLegacy', true);
@@ -2480,7 +2859,7 @@
       dom.reminderBar.classList.toggle('visible', (now - baseTime) >= FIVE_DAYS_MS);
     }
 
-    // ==================== 控えの保存（完全同期ダウンロード） ====================
+    // ==================== 控えの保存（iPadOS/iOS完全対応・同期実行） ====================
     function formatDateJP(ts) {
       if (!ts) return 'まだありません';
       const d = new Date(ts);
@@ -2503,6 +2882,7 @@
 
       trackEvent('save_backup', { total_items: total });
 
+      const dev = detectDeviceInfo();
       const payload = {
         magic: BACKUP_MAGIC,
         exportedAt: Date.now(),
@@ -2517,15 +2897,19 @@
       if (state.lastBackupBlobUrl) {
         try { URL.revokeObjectURL(state.lastBackupBlobUrl); } catch (e) {}
       }
-      const blob = new Blob([textContent], { type: 'application/octet-stream' });
+
+      // iOS / iPadOS は text/plain;charset=utf-8、Androidは強制ダウンロード用 application/octet-stream
+      const mimeType = dev.isIOS ? 'text/plain;charset=utf-8' : 'application/octet-stream';
+      const blob = new Blob([textContent], { type: mimeType });
       const url = URL.createObjectURL(blob);
       state.lastBackupBlobUrl = url;
       try {
-        state.lastBackupFile = new File([textContent], fileName, { type: 'text/plain' });
+        state.lastBackupFile = new File([textContent], fileName, { type: 'text/plain;charset=utf-8' });
       } catch (e) {
         state.lastBackupFile = null;
       }
 
+      // 同期ダウンロード実行（PC / Android / 通常Safari向け）
       const a = document.createElement('a');
       a.href = url;
       a.download = fileName;
@@ -2536,18 +2920,29 @@
 
       dom.btnManualDownload.href = url;
       dom.btnManualDownload.download = fileName;
+
       const canShareFile = !!(state.lastBackupFile && navigator.share &&
         (!navigator.canShare || navigator.canShare({ files: [state.lastBackupFile] })));
-      dom.btnShareBackup.classList.toggle('hidden', !canShareFile);
 
-      const dev = detectDeviceType();
+      // iPhone / iPad では最上部に「“ファイル”アプリに確実に保存する」ボタンを表示
+      dom.btnIosShareSave.classList.toggle('hidden', !(dev.isIOS && canShareFile));
+      dom.btnShareBackup.classList.toggle('hidden', !(!dev.isIOS && canShareFile));
+
       let msg = '';
-      if (dev === 'ios') {
-        msg = `「${fileName}」を保存しました。\n\n【保存先】\n「ファイル」アプリの「ダウンロード」フォルダに入っています。`;
-      } else if (dev === 'android') {
+      if (dev.isIOS) {
+        msg = `控えデータ「${fileName}」を準備しました。\n\n` +
+          `iPhone / iPad（特にホーム画面のアプリ）では自動保存が止まることがあるため、` +
+          `下の緑のボタンから「“ファイル”に保存」を選んでいただくと確実です。`;
+        dom.btnManualDownload.textContent = '⬇ 直接ダウンロードを試す';
+        dom.btnManualDownload.className = 'btn-backup-sub';
+      } else if (dev.isAndroid) {
         msg = `「${fileName}」の保存を開始しました。\n\n【保存先】\n「Files」アプリの「ダウンロード」フォルダに入ります。\n通知バーにダウンロード完了が出ない場合は、下のボタンを押してください。`;
+        dom.btnManualDownload.textContent = '⬇ ダウンロードが始まらない場合はここを押す';
+        dom.btnManualDownload.className = 'btn-backup-main';
       } else {
         msg = `「${fileName}」を保存しました。\n\n【保存先】\nパソコンの「ダウンロード」フォルダに入っています。`;
+        dom.btnManualDownload.textContent = '⬇ ダウンロードが始まらない場合はここを押す';
+        dom.btnManualDownload.className = 'btn-backup-main';
       }
 
       dom.saveDoneMessage.textContent = msg;
@@ -2574,14 +2969,16 @@
     async function handleBackupRestoreFile(file) {
       if (!file) return;
       try {
-        const text = await file.text();
+        const rawText = await file.text();
+        // UTF-8 BOM除去および前後空白トリム
+        const cleaned = rawText.replace(/^\uFEFF/, '').trim();
         let parsed = null;
-        try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+        try { parsed = JSON.parse(cleaned); } catch (e) { parsed = null; }
 
         if (!parsed || parsed.magic !== BACKUP_MAGIC || !Array.isArray(parsed.annotations)) {
           showCustomModal(
             'ファイルが違います',
-            'このファイルは書き込みの控えデータではないようです。\n「行政書士アプリ控え_○月○日.txt」という名前のファイルを選んでください。',
+            '選んだファイルは、このアプリの書き込み控えではないようです。\n「行政書士アプリ控え_○月○日.txt」という名前のファイルを選んでください。',
             '閉じる',
             null
           );
@@ -2642,11 +3039,122 @@
           }
         );
       } catch (err) {
-        showCustomModal('読み込みエラー', 'ファイルの読み込みに失敗しました。', '閉じる', null);
+        showCustomModal(
+          '読み込みエラー',
+          '控えファイルの読み込みに失敗しました。\niCloud上にある場合は一度端末へダウンロードしてから選び直してください。',
+          '閉じる',
+          null
+        );
       }
     }
 
-    // ==================== 教材・科目メニュー描画＆操作 ====================
+    // ==================== 目次ジャンプ（ハイブリッド方式） ====================
+    async function extractPdfOutlineToc(pdfDoc) {
+      if (!pdfDoc) return [];
+      try {
+        const outline = await pdfDoc.getOutline();
+        if (!outline || outline.length === 0) return [];
+        const items = [];
+
+        async function walk(nodes, depth) {
+          for (const node of nodes) {
+            let pageNum = null;
+            try {
+              let dest = node.dest;
+              if (typeof dest === 'string') {
+                dest = await pdfDoc.getDestination(dest);
+              }
+              if (Array.isArray(dest) && dest[0]) {
+                const ref = dest[0];
+                if (typeof ref === 'number') {
+                  pageNum = ref + 1;
+                } else {
+                  const idx = await pdfDoc.getPageIndex(ref);
+                  pageNum = idx + 1;
+                }
+              }
+            } catch (e) {}
+
+            if (pageNum && pageNum >= 1 && pageNum <= pdfDoc.numPages) {
+              const prefix = depth > 0 ? '　'.repeat(Math.min(depth, 2)) + '・' : '';
+              items.push({ title: prefix + (node.title || `ページ ${pageNum}`), page: pageNum });
+            }
+            if (node.items && node.items.length > 0 && depth < 1) {
+              await walk(node.items, depth + 1);
+            }
+          }
+        }
+        await walk(outline, 0);
+        return items;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function openTocModal() {
+      dom.tocBody.innerHTML = '<div class="toc-empty">目次を読み込んでいます...</div>';
+      dom.modalToc.classList.add('open');
+
+      // 1. APP_CONFIG.toc に定義があれば優先利用
+      let tocItems = (state.activeCourseId && Array.isArray(APP_CONFIG.toc[state.activeCourseId]) && APP_CONFIG.toc[state.activeCourseId].length > 0)
+        ? APP_CONFIG.toc[state.activeCourseId]
+        : null;
+
+      // 2. 未定義ならPDFしおり（Outline）から自動抽出
+      if (!tocItems) {
+        if (state.pdfOutlineToc === null && state.pdfDoc) {
+          state.pdfOutlineToc = await extractPdfOutlineToc(state.pdfDoc);
+        }
+        if (state.pdfOutlineToc && state.pdfOutlineToc.length > 0) {
+          tocItems = state.pdfOutlineToc;
+        }
+      }
+
+      if (!tocItems || tocItems.length === 0) {
+        dom.tocBody.innerHTML =
+          '<div class="toc-empty">目次データは未設定です<br />（下部のページ番号をタップして直接移動できます）</div>';
+        return;
+      }
+
+      // 現在閲覧中のページに該当する章インデックスを算出
+      let activeIdx = 0;
+      for (let i = 0; i < tocItems.length; i++) {
+        if (tocItems[i].page <= state.currentPage) {
+          activeIdx = i;
+        }
+      }
+
+      const listEl = document.createElement('div');
+      listEl.className = 'toc-list';
+
+      tocItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `toc-item ${idx === activeIdx ? 'active' : ''}`;
+        const clampedPage = Math.min(Math.max(1, item.page), state.totalPages);
+        btn.innerHTML = `
+          <span class="toc-item-title">${item.title}</span>
+          <span class="toc-item-page">P.${clampedPage}</span>
+        `;
+        btn.addEventListener('click', async () => {
+          dom.modalToc.classList.remove('open');
+          trackEvent('toc_jump', { course_id: state.activeCourseId || 'custom', page: clampedPage });
+          await goToPage(clampedPage);
+        });
+        listEl.appendChild(btn);
+      });
+
+      dom.tocBody.innerHTML = '';
+      dom.tocBody.appendChild(listEl);
+
+      // 現在章へ自動スクロール
+      const activeBtn = listEl.querySelector('.toc-item.active');
+      if (activeBtn) {
+        setTimeout(() => activeBtn.scrollIntoView({ block: 'center', behavior: 'smooth' }), 40);
+      }
+    }
+
+    // ==================== 教材・科目メニュー＆完全版6分冊サブ画面 ====================
     function renderResumeCard() {
       dom.resumeCardWrap.innerHTML = '';
       const session = state.meta.lastSession;
@@ -2655,8 +3163,8 @@
       const lastP = state.meta.lastPageByPdf[session.pdfKey] || 1;
       let title = session.title || '';
       if (!title && session.courseId) {
-        const c = APP_CONFIG.courses.find(item => item.id === session.courseId);
-        if (c) title = c.title;
+        const b = findBookById(session.courseId);
+        if (b) title = b.title;
       }
       if (!title) title = '前回開いたPDF';
 
@@ -2678,9 +3186,9 @@
       if (!session || isLegacySampleKey(session.pdfKey)) return;
 
       if (session.type === 'course') {
-        const course = APP_CONFIG.courses.find(c => c.id === session.courseId);
-        if (course) {
-          await handleCourseClick(course);
+        const book = findBookById(session.courseId);
+        if (book && !book.isKanzenHub) {
+          await handleBookClick(book);
           return;
         }
       }
@@ -2700,6 +3208,30 @@
       dom.subjectList.innerHTML = '';
 
       for (const course of APP_CONFIG.courses) {
+        if (course.isKanzenHub) {
+          const isKanzenUnlocked = !!state.meta.unlockedPacks.kanzen;
+          const card = document.createElement('div');
+          card.className = 'subject-card is-kanzen-entry';
+          card.innerHTML = `
+            <div class="subject-icon">📘</div>
+            <div class="subject-body">
+              <div class="subject-head">
+                <span class="subject-name">${course.title}</span>
+                <span class="subject-badge ${isKanzenUnlocked ? 'badge-ready' : 'badge-gold'}">
+                  ${isKanzenUnlocked ? '🔓 解放済み' : '全6分冊・58章'}
+                </span>
+              </div>
+              <div class="subject-desc">${course.subtitle}</div>
+            </div>
+            <div class="subject-right">
+              <span class="subject-arrow">›</span>
+            </div>
+          `;
+          card.addEventListener('click', showKanzenScreen);
+          dom.subjectList.appendChild(card);
+          continue;
+        }
+
         const cachedInfo = state.cachedCourses[course.id];
         const hasPackCode = !course.free && !!state.meta.unlockedPacks[course.packId];
         const isUnlocked = course.free || !!cachedInfo || hasPackCode;
@@ -2737,19 +3269,72 @@
           </div>
         `;
 
-        card.addEventListener('click', () => handleCourseClick(course));
+        card.addEventListener('click', () => handleBookClick(course));
         dom.subjectList.appendChild(card);
       }
     }
 
-    // 無料教材（行政手続法 tetsuzuki.pdf）の読み込み：内蔵サンプルへのフォールバックなし
-    async function openFreeCourse(course) {
-      dom.bootLoaderText.textContent = `${course.title}を読み込んでいます...`;
+    function renderKanzenScreen() {
+      const isKanzenUnlocked = !!state.meta.unlockedPacks.kanzen;
+
+      // 解放ステータスバー
+      if (isKanzenUnlocked) {
+        dom.kanzenStatusBar.innerHTML = '<span class="kanzen-unlocked-pill">🔓 全6冊 解放済み</span>';
+      } else {
+        dom.kanzenStatusBar.innerHTML = `
+          <div class="kanzen-status-actions">
+            <button type="button" id="btn-kanzen-code-open" class="btn-kanzen-unlock">🔓 解放コードを入力して全6冊を解放</button>
+            <a id="btn-kanzen-base-link" href="${APP_CONFIG.baseUrls.kanzen}" target="_blank" rel="noopener noreferrer" class="btn-kanzen-buy">🛒 BASEで入手する</a>
+          </div>
+        `;
+        const unlockBtn = document.getElementById('btn-kanzen-code-open');
+        if (unlockBtn) {
+          unlockBtn.addEventListener('click', () => openUnlockModal('kanzen', null));
+        }
+        const baseLink = document.getElementById('btn-kanzen-base-link');
+        if (baseLink) {
+          baseLink.addEventListener('click', () => trackEvent('click_base_buy', { pack_id: 'kanzen', source: 'kanzen_header' }));
+        }
+      }
+
+      // 6分冊カード一覧
+      dom.kanzenList.innerHTML = '';
+      for (const book of APP_CONFIG.kanzenBooks) {
+        const cachedInfo = state.cachedCourses[book.id];
+        const isUnlocked = isKanzenUnlocked || !!cachedInfo;
+        const lastP = cachedInfo ? state.meta.lastPageByPdf[cachedInfo.pdfKey] : null;
+
+        const card = document.createElement('div');
+        card.className = `subject-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+        card.innerHTML = `
+          <div class="subject-icon">${isUnlocked ? '🔓' : '🔒'}</div>
+          <div class="subject-body">
+            <div class="subject-head">
+              <span class="subject-name">${book.title}</span>
+              <span class="subject-badge ${isUnlocked ? 'badge-ready' : 'badge-lock'}">
+                ${isUnlocked ? '解放済み' : book.subtitle}
+              </span>
+            </div>
+            <div class="subject-desc">
+              ${isUnlocked ? (lastP ? `${book.subtitle}（${lastP}ページ目から再開）` : `${book.subtitle}・タップして学習を開始`) : '完全版コードで全6冊まとめて解放'}
+            </div>
+          </div>
+          <div class="subject-right">
+            <span class="subject-arrow">›</span>
+          </div>
+        `;
+        card.addEventListener('click', () => handleBookClick(book));
+        dom.kanzenList.appendChild(card);
+      }
+    }
+
+    // 無料教材（行政手続法 tetsuzuki.pdf）の読み込み：サンプルフォールバックなし
+    async function openFreeBook(book) {
+      dom.bootLoaderText.textContent = `${book.title}を読み込んでいます...`;
       dom.bootLoader.classList.add('visible');
 
       try {
-        // 1. キャッシュ検証（バージョン一致・サイズ1KB超・%PDF-ヘッダ確認）
-        const cached = await dbGet('pdfs', `course_${course.id}`);
+        const cached = await dbGet('pdfs', `course_${book.id}`);
         if (
           cached &&
           cached.buffer &&
@@ -2757,52 +3342,50 @@
           cached.buffer.byteLength > 1024 &&
           hasValidPdfHeader(cached.buffer)
         ) {
-          state.activeCourseId = course.id;
-          await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, course.id);
+          state.activeCourseId = book.id;
+          await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, book.id);
           await saveMeta('lastSession', {
             type: 'course',
-            courseId: course.id,
+            courseId: book.id,
             pdfKey: state.pdfKey,
-            title: course.title
+            title: book.title
           });
-          showToast(`${course.title}を開きました`);
+          showToast(`${book.title}を開きました`);
           return;
         }
 
-        // 古いまたは不正なキャッシュがあれば破棄
         if (cached) {
-          await dbDelete('pdfs', `course_${course.id}`);
+          await dbDelete('pdfs', `course_${book.id}`);
           await refreshCachedCourses();
         }
 
-        // 2. GitHub Pagesから実PDFを直接取得
-        const fetched = await fetchAssetWithFallback(course.paths, { expectPdf: true });
+        const paths = getPathsForFilename(book.filename);
+        const fetched = await fetchAssetWithFallback(paths, { expectPdf: true });
         if (!fetched.ok) {
-          const detail = fetched.attempts.join('\n');
           showCustomModal(
-            `${course.title}を読み込めませんでした`,
-            `教材PDF（tetsuzuki.pdf）を取得できませんでした。\nGitHubリポジトリにファイルが正しく配置されているかご確認ください。\n\n【確認したパス】\n${detail}`,
+            `${book.title}を読み込めませんでした`,
+            `教材PDF（${book.filename}）を取得できませんでした。\nGitHubリポジトリにファイルが正しく配置されているかご確認ください。\n\n【確認したパス】\n${fetched.attempts.join('\n')}`,
             '閉じる',
             null
           );
           return;
         }
 
-        state.activeCourseId = course.id;
+        state.activeCourseId = book.id;
         await loadPdfFromBuffer(
           fetched.buffer,
-          'tetsuzuki.pdf',
+          book.filename,
           fetched.buffer.byteLength,
           1,
           true,
-          course.id,
+          book.id,
           APP_CONFIG.FREE_PDF_VERSION
         );
-        showToast(`${course.title}（全${state.totalPages}ページ）を開きました`);
+        showToast(`${book.title}（全${state.totalPages}ページ）を開きました`);
       } catch (err) {
         showCustomModal(
           '読み込みエラー',
-          `${course.title}の読み込み中にエラーが発生しました。\n通信環境をご確認のうえ、もう一度お試しください。`,
+          `${book.title}の読み込み中にエラーが発生しました。\n通信環境をご確認のうえ、もう一度お試しください。`,
           '閉じる',
           null
         );
@@ -2811,49 +3394,50 @@
       }
     }
 
-    async function handleCourseClick(course) {
-      if (course.free) {
-        await openFreeCourse(course);
+    async function handleBookClick(book) {
+      if (book.free) {
+        await openFreeBook(book);
         return;
       }
 
-      // 1. すでに復号済みキャッシュがあれば即開く
-      const cached = await dbGet('pdfs', `course_${course.id}`);
+      // 1. 復号済みキャッシュがあれば即開く
+      const cached = await dbGet('pdfs', `course_${book.id}`);
       if (cached && cached.buffer && cached.buffer.byteLength > 1024 && hasValidPdfHeader(cached.buffer)) {
-        state.activeCourseId = course.id;
-        await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, course.id);
+        state.activeCourseId = book.id;
+        await loadPdfFromBuffer(cached.buffer, cached.name, cached.size, 1, false, book.id);
         await saveMeta('lastSession', {
           type: 'course',
-          courseId: course.id,
+          courseId: book.id,
           pdfKey: cached.pdfKey,
-          title: course.title
+          title: book.title
         });
         return;
       }
 
       // 2. パック解放コードが保存済みなら、自動取得＆復号してキャッシュ保存
-      const savedCode = state.meta.unlockedPacks[course.packId];
+      const savedCode = state.meta.unlockedPacks[book.packId];
       if (savedCode) {
-        dom.bootLoaderText.textContent = `${course.title}を準備しています...`;
+        dom.bootLoaderText.textContent = `${book.title}を準備しています...`;
         dom.bootLoader.classList.add('visible');
         try {
-          const fetched = await fetchAssetWithFallback(course.paths, { expectPdf: false });
+          const paths = getPathsForFilename(book.filename);
+          const fetched = await fetchAssetWithFallback(paths, { expectPdf: false });
           if (!fetched.ok) {
             showCustomModal(
               '教材データが見つかりません',
-              `${course.title}の暗号化データが見つかりませんでした。\n\n【確認したパス】\n${fetched.attempts.join('\n')}`,
+              `${book.title}の暗号化データ（${book.filename}）が見つかりませんでした。\n\n【確認したパス】\n${fetched.attempts.join('\n')}`,
               '閉じる',
               null
             );
             return;
           }
           const { plainBuffer } = await decryptEncBuffer(fetched.buffer, savedCode);
-          state.activeCourseId = course.id;
-          await loadPdfFromBuffer(plainBuffer, `${course.title}.pdf`, plainBuffer.byteLength, 1, true, course.id);
-          showToast(`${course.title}を開きました`);
+          state.activeCourseId = book.id;
+          await loadPdfFromBuffer(plainBuffer, `${book.title}.pdf`, plainBuffer.byteLength, 1, true, book.id);
+          showToast(`${book.title}を開きました`);
           return;
         } catch (err) {
-          openUnlockModal(course);
+          openUnlockModal(book.packId, book);
           return;
         } finally {
           dom.bootLoader.classList.remove('visible');
@@ -2861,32 +3445,34 @@
       }
 
       // 3. 未解放ならロック解除モーダルを開く
-      openUnlockModal(course);
+      openUnlockModal(book.packId, book);
     }
 
-    function openUnlockModal(course) {
-      state.unlockModalCourse = course;
-      dom.unlockTitle.textContent = `🔒 ${course.title}`;
-      if (course.packId === 'pack4') {
+    function openUnlockModal(packId, targetBook) {
+      state.unlockModalContext = { packId, targetBook };
+      if (packId === 'kanzen') {
+        dom.unlockTitle.textContent = targetBook ? `🔒 ${targetBook.title}` : '🔒 2027行政法 完全版テキスト';
+        dom.unlockLead.textContent =
+          '完全版テキストの解放コードを1回入力すると、全6分冊（総論・手続法・不服審査法・事件訴訟法・国賠・地方自治法）すべてがまとめて解放されます。';
+      } else {
+        dom.unlockTitle.textContent = `🔒 ${targetBook ? targetBook.title : '残り4法パック'}`;
         dom.unlockLead.textContent =
           '残り4法パックの解放コードを入力すると、行政不服審査法・行政事件訴訟法・国家賠償法＆行政代執行法の3科目すべてが解放されます。';
-      } else {
-        dom.unlockLead.textContent =
-          `${course.title}（${course.subtitle}）の解放コードを入力すると、そのまま学習を開始できます。`;
       }
+
       dom.unlockCodeInput.value = '';
       dom.unlockError.textContent = '';
       dom.unlockError.classList.remove('visible');
       dom.btnUnlockSubmit.disabled = false;
       dom.btnUnlockSubmit.textContent = '🔓 このコードで解放する';
-      dom.btnBuyBase.href = APP_CONFIG.baseUrls[course.packId] || APP_CONFIG.baseUrls.pack4;
+      dom.btnBuyBase.href = APP_CONFIG.baseUrls[packId] || APP_CONFIG.baseUrls.pack4;
       dom.modalUnlock.classList.add('open');
       setTimeout(() => dom.unlockCodeInput.focus(), 60);
     }
 
     async function handleUnlockSubmit() {
-      const course = state.unlockModalCourse;
-      if (!course) return;
+      const ctx = state.unlockModalContext;
+      if (!ctx) return;
       const rawInput = dom.unlockCodeInput.value;
       if (!normalizeCode(rawInput)) {
         dom.unlockError.textContent = '解放コードを入力してください。';
@@ -2898,25 +3484,37 @@
       dom.btnUnlockSubmit.disabled = true;
       dom.btnUnlockSubmit.textContent = '確認・復号中...';
 
+      // 検証に使う対象ファイル（完全版トップボタンから開いた場合は1冊目の総論で検証）
+      const verifyBook = ctx.targetBook ||
+        (ctx.packId === 'kanzen' ? APP_CONFIG.kanzenBooks[0] : APP_CONFIG.courses[1]);
+
       try {
-        const fetched = await fetchAssetWithFallback(course.paths, { expectPdf: false });
+        const paths = getPathsForFilename(verifyBook.filename);
+        const fetched = await fetchAssetWithFallback(paths, { expectPdf: false });
         if (!fetched.ok) {
-          dom.unlockError.textContent = `教材データが見つかりませんでした（${course.paths[0]}）。`;
+          dom.unlockError.textContent = `教材データ（${verifyBook.filename}）が見つかりませんでした。`;
           dom.unlockError.classList.add('visible');
           return;
         }
 
         const { plainBuffer, normalizedCode } = await decryptEncBuffer(fetched.buffer, rawInput);
 
-        // パック解放コードを保存（同じpackIdの他科目も自動で解放済み表示に）
-        state.meta.unlockedPacks[course.packId] = normalizedCode;
+        // パック解放コードを保存（同じpackIdの全科目が一括で解放済みになる）
+        state.meta.unlockedPacks[ctx.packId] = normalizedCode;
         await saveMeta('unlockedPacks', state.meta.unlockedPacks);
-        trackEvent('unlock_pack', { pack_id: course.packId, course_id: course.id });
+        trackEvent('unlock_pack', { pack_id: ctx.packId, course_id: verifyBook.id });
 
         dom.modalUnlock.classList.remove('open');
-        state.activeCourseId = course.id;
-        await loadPdfFromBuffer(plainBuffer, `${course.title}.pdf`, plainBuffer.byteLength, 1, true, course.id);
-        showToast(`${course.title}を解放しました！`);
+
+        if (ctx.targetBook) {
+          state.activeCourseId = ctx.targetBook.id;
+          await loadPdfFromBuffer(plainBuffer, `${ctx.targetBook.title}.pdf`, plainBuffer.byteLength, 1, true, ctx.targetBook.id);
+          showToast(`${ctx.targetBook.title}を解放しました！`);
+        } else {
+          // 完全版ヘッダーボタンから解放した場合は6分冊画面を即更新
+          renderKanzenScreen();
+          showToast('完全版テキスト全6冊を解放しました！');
+        }
       } catch (err) {
         if (err && err.message === 'INVALID_FORMAT') {
           dom.unlockError.textContent = '教材データの形式が正しくありません。';
@@ -2935,6 +3533,18 @@
       state.view = 'menu';
       renderCourseMenu();
       dom.menuScreen.classList.remove('hidden');
+      dom.kanzenScreen.classList.add('hidden');
+      dom.subBar.classList.remove('visible');
+      dom.drawToolbar.classList.remove('visible');
+      dom.viewerViewport.classList.remove('visible');
+      dom.bottomBar.classList.remove('visible');
+    }
+
+    function showKanzenScreen() {
+      state.view = 'kanzen';
+      renderKanzenScreen();
+      dom.menuScreen.classList.add('hidden');
+      dom.kanzenScreen.classList.remove('hidden');
       dom.subBar.classList.remove('visible');
       dom.drawToolbar.classList.remove('visible');
       dom.viewerViewport.classList.remove('visible');
@@ -2944,6 +3554,7 @@
     function enterViewerMode() {
       state.view = 'viewer';
       dom.menuScreen.classList.add('hidden');
+      dom.kanzenScreen.classList.add('hidden');
       dom.subBar.classList.add('visible');
       dom.viewerViewport.classList.add('visible');
       dom.bottomBar.classList.add('visible');
@@ -3394,12 +4005,12 @@
 
     // ==================== PDF読み込み＆IndexedDB保存（ArrayBufferデタッチ防止） ====================
     async function loadPdfFromBuffer(buffer, name, size, startPage = 1, saveToDb = true, courseId = null, version = null) {
-      // PDF.jsのWorkerに転送されても元bufferがデタッチされないよう、必ず独立したコピーを渡す
       const freshCopyForPdf = new Uint8Array(buffer).slice();
       const bufferForDb = saveToDb ? new Uint8Array(buffer).slice().buffer : null;
 
       const loadingTask = pdfjsLib.getDocument({ data: freshCopyForPdf });
       state.pdfDoc = await loadingTask.promise;
+      state.pdfOutlineToc = null; // 新PDF読み込み時にしおりキャッシュをリセット
       state.pdfKey = `${name}_${size}`;
       state.totalPages = state.pdfDoc.numPages;
 
@@ -3425,12 +4036,12 @@
         }
         state.meta.lastPageByPdf[state.pdfKey] = state.currentPage;
         await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
-        const course = courseId ? APP_CONFIG.courses.find(c => c.id === courseId) : null;
+        const book = courseId ? findBookById(courseId) : null;
         await saveMeta('lastSession', {
           type: courseId ? 'course' : 'custom',
           courseId: courseId || 'custom',
           pdfKey: state.pdfKey,
-          title: course ? course.title : name.replace(/\.pdf$/i, '')
+          title: book ? book.title : name.replace(/\.pdf$/i, '')
         });
       }
 
@@ -3847,7 +4458,9 @@
     // ==================== 各種UIイベント ====================
     dom.brandHomeBtn.addEventListener('click', showMenuScreen);
     dom.btnOpenMenu.addEventListener('click', showMenuScreen);
+    dom.btnKanzenBack.addEventListener('click', showMenuScreen);
     dom.btnHeaderPdf.addEventListener('click', () => dom.fileInput.click());
+    dom.btnOpenToc.addEventListener('click', openTocModal);
 
     dom.fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -3861,10 +4474,10 @@
       if (e.key === 'Enter') handleUnlockSubmit();
     });
     dom.btnBuyBase.addEventListener('click', () => {
-      if (state.unlockModalCourse) {
+      if (state.unlockModalContext) {
         trackEvent('click_base_buy', {
-          pack_id: state.unlockModalCourse.packId,
-          course_id: state.unlockModalCourse.id
+          pack_id: state.unlockModalContext.packId,
+          course_id: state.unlockModalContext.targetBook ? state.unlockModalContext.targetBook.id : 'hub'
         });
       }
     });
@@ -3893,7 +4506,8 @@
       await saveMeta('reminderSnoozedUntil', Date.now() + SNOOZE_24H_MS);
       dom.reminderBar.classList.remove('visible');
     });
-    dom.btnShareBackup.addEventListener('click', async () => {
+
+    async function triggerNativeShareBackup() {
       if (!state.lastBackupFile || !navigator.share) return;
       try {
         await navigator.share({
@@ -3901,23 +4515,21 @@
           files: [state.lastBackupFile]
         });
       } catch (e) {}
-    });
+    }
+
+    dom.btnIosShareSave.addEventListener('click', triggerNativeShareBackup);
+    dom.btnShareBackup.addEventListener('click', triggerNativeShareBackup);
+
     dom.btnBackupRestore.addEventListener('click', () => {
       dom.modalBackup.classList.remove('open');
-      setRestoreGuideTab(detectDeviceType());
+      setRestoreGuideTab(detectDeviceInfo().type);
       dom.modalRestoreGuide.classList.add('open');
     });
     document.querySelectorAll('.device-tab').forEach(btn => {
       btn.addEventListener('click', () => setRestoreGuideTab(btn.dataset.device));
     });
     dom.btnChooseRestoreFile.addEventListener('click', () => dom.restoreFileInput.click());
-    dom.btnChooseRestoreAny.addEventListener('click', () => dom.restoreFileAnyInput.click());
     dom.restoreFileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) handleBackupRestoreFile(file);
-      e.target.value = '';
-    });
-    dom.restoreFileAnyInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) handleBackupRestoreFile(file);
       e.target.value = '';
@@ -4002,9 +4614,9 @@
         dom.bootLoader.classList.add('visible');
         try {
           if (session.type === 'course') {
-            const course = APP_CONFIG.courses.find(c => c.id === session.courseId);
-            if (course) {
-              await handleCourseClick(course);
+            const book = findBookById(session.courseId);
+            if (book && !book.isKanzenHub) {
+              await handleBookClick(book);
               return;
             }
           } else {
