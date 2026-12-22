@@ -654,6 +654,76 @@
       flex-shrink: 0;
     }
 
+    /* 完全版6分冊サブメニュー用 */
+    .btn-back-menu {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(13, 34, 73, 0.05);
+    }
+
+    .btn-back-menu:hover {
+      border-color: var(--navy);
+      background: #f1f5f9;
+    }
+
+    .complete-submenu-header {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .complete-submenu-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .complete-submenu-desc {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .btn-unlock-all-pack {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 14px rgba(201, 23, 30, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-unlock-all-pack:active {
+      transform: scale(0.99);
+    }
+
     /* ==================== PDFビューア領域 ==================== */
     .viewer-viewport {
       flex: 1;
@@ -1812,8 +1882,8 @@
 
       // BASE商品ページURL（公開時に実際のBASE商品URLへ差し替えてください）
       baseUrls: {
-        pack4: 'https://example.base.shop/',         // 残り4法パックのBASE商品URL
-        complete2027: 'https://example.base.shop/'   // 2027行政法 完全版テキストのBASE商品URL
+        pack4: 'https://gyoseitext.base.shop/items/170678767', // 残り4法パックのBASE商品URL
+        complete2027: 'https://example.base.shop/'             // 2027行政法 完全版テキストのBASE商品URL
       },
 
       // 教材・科目メニューの定義（5科目）
@@ -1853,13 +1923,74 @@
         {
           id: 'complete2027',
           title: '2027行政法 完全版テキスト',
-          subtitle: '講義動画＋全範囲',
+          subtitle: '全6分冊（総論〜地方自治法）',
           free: false,
           packId: 'complete2027',
-          paths: ['./pdfs/complete2027.pdf.enc', './complete2027.pdf.enc', 'pdfs/complete2027.pdf.enc', 'complete2027.pdf.enc']
+          isCompleteGroup: true,
+          paths: []
+        }
+      ],
+
+      // 2027行政法 完全版テキスト（全6分冊）
+      completeCourses: [
+        {
+          id: 'complete_souron',
+          title: '① 行政法総論',
+          subtitle: '全12章',
+          free: false,
+          packId: 'complete2027',
+          paths: ['./pdfs/souron.pdf.enc', './souron.pdf.enc', 'pdfs/souron.pdf.enc', 'souron.pdf.enc']
+        },
+        {
+          id: 'complete_tetsudukihou',
+          title: '② 行政手続法',
+          subtitle: '全12章',
+          free: false,
+          packId: 'complete2027',
+          paths: ['./pdfs/tetsudukihou.pdf.enc', './tetsudukihou.pdf.enc', 'pdfs/tetsudukihou.pdf.enc', 'tetsudukihou.pdf.enc']
+        },
+        {
+          id: 'complete_huhukuhou',
+          title: '③ 行政不服審査法',
+          subtitle: '全12章',
+          free: false,
+          packId: 'complete2027',
+          paths: ['./pdfs/huhukuhou.pdf.enc', './huhukuhou.pdf.enc', 'pdfs/huhukuhou.pdf.enc', 'huhukuhou.pdf.enc']
+        },
+        {
+          id: 'complete_jikensoshouhou',
+          title: '④ 行政事件訴訟法',
+          subtitle: '全12章',
+          free: false,
+          packId: 'complete2027',
+          paths: ['./pdfs/jikensoshouhou.pdf.enc', './jikensoshouhou.pdf.enc', 'pdfs/jikensoshouhou.pdf.enc', 'jikensoshouhou.pdf.enc']
+        },
+        {
+          id: 'complete_kokkabai',
+          title: '⑤ 国家賠償法・損失補償',
+          subtitle: '全4章',
+          free: false,
+          packId: 'complete2027',
+          paths: ['./pdfs/kokkabai.pdf.enc', './kokkabai.pdf.enc', 'pdfs/kokkabai.pdf.enc', 'kokkabai.pdf.enc']
+        },
+        {
+          id: 'complete_chihou',
+          title: '⑥ 地方自治法',
+          subtitle: '全6章',
+          free: false,
+          packId: 'complete2027',
+          paths: ['./pdfs/chihou.pdf.enc', './chihou.pdf.enc', 'pdfs/chihou.pdf.enc', 'chihou.pdf.enc']
         }
       ]
     };
+
+    // トップメニュー・完全版6分冊の両方からコースを検索するヘルパー
+    function findCourseById(courseId) {
+      if (!courseId) return null;
+      return APP_CONFIG.courses.find(c => c.id === courseId) ||
+        APP_CONFIG.completeCourses.find(c => c.id === courseId) ||
+        null;
+    }
 
     // ==================== 計測イベント送信フック（GA4対応） ====================
     function trackEvent(eventName, params = {}) {
@@ -2017,6 +2148,7 @@
 
     const state = {
       view: 'menu',
+      menuTab: 'main',
       activeCourseId: null,
       pdfKey: null,
       pdfDoc: null,
@@ -2649,13 +2781,14 @@
     // ==================== 教材・科目メニュー描画＆操作 ====================
     function renderResumeCard() {
       dom.resumeCardWrap.innerHTML = '';
+      if (state.menuTab !== 'main') return;
       const session = state.meta.lastSession;
       if (!session || !session.pdfKey || isLegacySampleKey(session.pdfKey)) return;
 
       const lastP = state.meta.lastPageByPdf[session.pdfKey] || 1;
       let title = session.title || '';
       if (!title && session.courseId) {
-        const c = APP_CONFIG.courses.find(item => item.id === session.courseId);
+        const c = findCourseById(session.courseId);
         if (c) title = c.title;
       }
       if (!title) title = '前回開いたPDF';
@@ -2678,8 +2811,8 @@
       if (!session || isLegacySampleKey(session.pdfKey)) return;
 
       if (session.type === 'course') {
-        const course = APP_CONFIG.courses.find(c => c.id === session.courseId);
-        if (course) {
+        const course = findCourseById(session.courseId);
+        if (course && !course.isCompleteGroup) {
           await handleCourseClick(course);
           return;
         }
@@ -2695,11 +2828,113 @@
       }
     }
 
+    function isCompletePackUnlocked() {
+      if (state.meta.unlockedPacks['complete2027']) return true;
+      return APP_CONFIG.completeCourses.some(c => !!state.cachedCourses[c.id]);
+    }
+
     function renderCourseMenu() {
       renderResumeCard();
       dom.subjectList.innerHTML = '';
 
+      // 完全版6分冊サブメニュー表示
+      if (state.menuTab === 'complete') {
+        const unlocked = isCompletePackUnlocked();
+
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'btn-back-menu';
+        backBtn.textContent = '← 教材・科目メニューに戻る';
+        backBtn.addEventListener('click', () => showMenuScreen('main'));
+        dom.subjectList.appendChild(backBtn);
+
+        const subHeader = document.createElement('div');
+        subHeader.className = 'complete-submenu-header';
+        subHeader.innerHTML = `
+          <h2 class="complete-submenu-title">2027行政法 完全版テキスト（全6分冊）</h2>
+          <p class="complete-submenu-desc">${unlocked
+            ? '学習したい分野をタップしてください'
+            : '1つの解放コードで全6分冊がまとめて解放されます'}</p>
+        `;
+        dom.subjectList.appendChild(subHeader);
+
+        if (!unlocked) {
+          const unlockAllBtn = document.createElement('button');
+          unlockAllBtn.type = 'button';
+          unlockAllBtn.className = 'btn-unlock-all-pack';
+          unlockAllBtn.textContent = '🔑 解放コードを入力して全6分冊を解放';
+          unlockAllBtn.addEventListener('click', () => openUnlockModal(APP_CONFIG.completeCourses[0]));
+          dom.subjectList.appendChild(unlockAllBtn);
+        }
+
+        for (const subCourse of APP_CONFIG.completeCourses) {
+          const cachedInfo = state.cachedCourses[subCourse.id];
+          const isUnlocked = unlocked || !!cachedInfo;
+
+          const card = document.createElement('div');
+          card.className = `subject-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+
+          const iconText = isUnlocked ? '🔓' : '🔒';
+          const badgeHtml = isUnlocked
+            ? '<span class="subject-badge badge-ready">解放済み</span>'
+            : '<span class="subject-badge badge-lock">コードで解放</span>';
+
+          const lastP = cachedInfo ? state.meta.lastPageByPdf[cachedInfo.pdfKey] : null;
+          const descText = isUnlocked
+            ? (lastP ? `${subCourse.subtitle}（${lastP}ページ目から再開）` : `${subCourse.subtitle}・タップして学習を開始`)
+            : `${subCourse.subtitle}・完全版コードで解放`;
+
+          card.innerHTML = `
+            <div class="subject-icon">${iconText}</div>
+            <div class="subject-body">
+              <div class="subject-head">
+                <span class="subject-name">${subCourse.title}</span>
+                ${badgeHtml}
+              </div>
+              <div class="subject-desc">${descText}</div>
+            </div>
+            <div class="subject-right">
+              <span class="subject-arrow">›</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => handleCourseClick(subCourse));
+          dom.subjectList.appendChild(card);
+        }
+        return;
+      }
+
+      // トップメニュー表示
       for (const course of APP_CONFIG.courses) {
+        if (course.isCompleteGroup) {
+          const isUnlocked = isCompletePackUnlocked();
+          const card = document.createElement('div');
+          card.className = `subject-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+
+          const iconText = isUnlocked ? '🔓' : '🔒';
+          const badgeHtml = isUnlocked
+            ? '<span class="subject-badge badge-ready">解放済み（6分冊）</span>'
+            : '<span class="subject-badge badge-lock">全6分冊を見る</span>';
+
+          card.innerHTML = `
+            <div class="subject-icon">${iconText}</div>
+            <div class="subject-body">
+              <div class="subject-head">
+                <span class="subject-name">${course.title}</span>
+                ${badgeHtml}
+              </div>
+              <div class="subject-desc">${course.subtitle}</div>
+            </div>
+            <div class="subject-right">
+              <span class="subject-arrow">›</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => showCompleteMenuScreen());
+          dom.subjectList.appendChild(card);
+          continue;
+        }
+
         const cachedInfo = state.cachedCourses[course.id];
         const hasPackCode = !course.free && !!state.meta.unlockedPacks[course.packId];
         const isUnlocked = course.free || !!cachedInfo || hasPackCode;
@@ -2870,6 +3105,9 @@
       if (course.packId === 'pack4') {
         dom.unlockLead.textContent =
           '残り4法パックの解放コードを入力すると、行政不服審査法・行政事件訴訟法・国家賠償法＆行政代執行法の3科目すべてが解放されます。';
+      } else if (course.packId === 'complete2027') {
+        dom.unlockLead.textContent =
+          '2027行政法 完全版テキストの解放コードを入力すると、総論・手続法・不服審査法・事件訴訟法・国賠＆損失補償・地方自治法の全6分冊すべてが解放されます。';
       } else {
         dom.unlockLead.textContent =
           `${course.title}（${course.subtitle}）の解放コードを入力すると、そのまま学習を開始できます。`;
@@ -2931,14 +3169,20 @@
     }
 
     // ==================== 画面・モード切替 ====================
-    function showMenuScreen() {
+    function showMenuScreen(tab = 'main') {
       state.view = 'menu';
+      state.menuTab = tab === 'complete' ? 'complete' : 'main';
       renderCourseMenu();
       dom.menuScreen.classList.remove('hidden');
+      dom.menuScreen.scrollTop = 0;
       dom.subBar.classList.remove('visible');
       dom.drawToolbar.classList.remove('visible');
       dom.viewerViewport.classList.remove('visible');
       dom.bottomBar.classList.remove('visible');
+    }
+
+    function showCompleteMenuScreen() {
+      showMenuScreen('complete');
     }
 
     function enterViewerMode() {
@@ -3425,7 +3669,7 @@
         }
         state.meta.lastPageByPdf[state.pdfKey] = state.currentPage;
         await saveMeta('lastPageByPdf', state.meta.lastPageByPdf);
-        const course = courseId ? APP_CONFIG.courses.find(c => c.id === courseId) : null;
+        const course = courseId ? findCourseById(courseId) : null;
         await saveMeta('lastSession', {
           type: courseId ? 'course' : 'custom',
           courseId: courseId || 'custom',
@@ -3845,8 +4089,11 @@
     });
 
     // ==================== 各種UIイベント ====================
-    dom.brandHomeBtn.addEventListener('click', showMenuScreen);
-    dom.btnOpenMenu.addEventListener('click', showMenuScreen);
+    dom.brandHomeBtn.addEventListener('click', () => showMenuScreen('main'));
+    dom.btnOpenMenu.addEventListener('click', () => {
+      const targetTab = (state.activeCourseId && state.activeCourseId.startsWith('complete_')) ? 'complete' : 'main';
+      showMenuScreen(targetTab);
+    });
     dom.btnHeaderPdf.addEventListener('click', () => dom.fileInput.click());
 
     dom.fileInput.addEventListener('change', (e) => {
@@ -4002,8 +4249,8 @@
         dom.bootLoader.classList.add('visible');
         try {
           if (session.type === 'course') {
-            const course = APP_CONFIG.courses.find(c => c.id === session.courseId);
-            if (course) {
+            const course = findCourseById(session.courseId);
+            if (course && !course.isCompleteGroup) {
               await handleCourseClick(course);
               return;
             }
