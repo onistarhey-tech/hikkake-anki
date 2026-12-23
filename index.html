@@ -16,13 +16,15 @@
   <title>行政書士 条文×ひっかけ攻略｜デジタル暗記リーダー</title>
 
   <!-- ▼ GA4 計測タグを貼る場合はここに挿入してください ▼ -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7JVHH7XRF"></script>
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-V7JVHH7XRF');
+    gtag('config', 'G-XXXXXXXXXX');
   </script>
+  -->
   <!-- ▲ GA4 計測タグここまで ▲ -->
 
   <!-- PDF.js (CDN 3.11.174) -->
@@ -488,6 +490,60 @@
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .menu-guide-wrap {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-guide-video {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid #fecaca;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(201, 23, 30, 0.1);
+      transition: transform 0.1s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-guide-video:hover {
+      background: #fef2f2;
+      border-color: var(--crimson);
+      box-shadow: 0 4px 12px rgba(201, 23, 30, 0.16);
+    }
+
+    .btn-guide-video:active {
+      transform: scale(0.98);
+    }
+
+    .guide-video-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 10px;
+      line-height: 1;
+      padding-left: 1px;
+      flex-shrink: 0;
+    }
+
+    .guide-video-ext {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .subject-list {
@@ -1820,6 +1876,19 @@
           </div>
           <h1 class="menu-title">教材・科目メニュー</h1>
           <p class="menu-sub">学習したい科目をタップしてください</p>
+          <div class="menu-guide-wrap">
+            <a
+              id="btn-guide-video"
+              class="btn-guide-video"
+              href="https://youtube.com/shorts/QfesWdmCIZM"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="guide-video-icon" aria-hidden="true">▶</span>
+              <span>使い方動画(3分)</span>
+              <span class="guide-video-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
         <div id="resume-card-wrap"></div>
@@ -2129,6 +2198,9 @@
     const APP_CONFIG = {
       // 無料PDF（tetsuzuki.pdf）を差し替えた際はこの文字列を更新すると古いキャッシュが自動破棄されます
       FREE_PDF_VERSION: '20261222-v2',
+
+      // 操作・使い方動画URL（トップメニューの「使い方動画(3分)」リンク先）
+      guideVideoUrl: 'https://youtube.com/shorts/QfesWdmCIZM',
 
       // BASE商品ページURL（公開時に実際のBASE商品URLへ差し替えてください）
       baseUrls: {
@@ -2486,6 +2558,7 @@
       restoreFileInput: document.getElementById('restore-file-input'),
       restoreFileAnyInput: document.getElementById('restore-file-any-input'),
       menuScreen: document.getElementById('menu-screen'),
+      btnGuideVideo: document.getElementById('btn-guide-video'),
       resumeCardWrap: document.getElementById('resume-card-wrap'),
       subjectList: document.getElementById('subject-list'),
       viewerViewport: document.getElementById('viewer-viewport'),
@@ -4947,6 +5020,10 @@
 
     // ==================== 各種UIイベント ====================
     dom.brandHomeBtn.addEventListener('click', () => showMenuScreen('main'));
+    if (dom.btnGuideVideo) {
+      if (APP_CONFIG.guideVideoUrl) dom.btnGuideVideo.href = APP_CONFIG.guideVideoUrl;
+      dom.btnGuideVideo.addEventListener('click', () => trackEvent('click_guide_video'));
+    }
     dom.btnOpenMenu.addEventListener('click', () => {
       const targetTab = (state.activeCourseId && state.activeCourseId.startsWith('complete_')) ? 'complete' : 'main';
       showMenuScreen(targetTab);
