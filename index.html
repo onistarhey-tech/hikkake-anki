@@ -313,6 +313,7 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 12px;
+      white-space: nowrap;
     }
 
     .btn-sub {
@@ -326,6 +327,7 @@
       border-radius: 7px;
       cursor: pointer;
       transition: background 0.15s;
+      white-space: nowrap;
     }
 
     .btn-sub:hover {
@@ -335,14 +337,17 @@
     .btn-sub-reset {
       background: var(--crimson);
       border-color: var(--crimson);
+      transition: background 0.15s, opacity 0.15s;
     }
 
     .btn-sub-reset:hover {
       background: var(--crimson-dark);
     }
 
-    .btn-sub-reset.hidden {
-      display: none;
+    .btn-sub-reset.is-inactive {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .zoom-group {
@@ -1670,6 +1675,7 @@
     @media (max-width: 640px) {
       .brand-img { height: 28px; max-width: 126px; }
       .btn-header { font-size: 11px; padding: 5px 6px; }
+      .sub-right { width: 100%; justify-content: space-between; flex-wrap: nowrap; }
       .bottom-bar { justify-content: center; padding: 6px 8px; }
       .btn-ctrl { height: 36px; padding: 0 9px; font-size: 12px; }
       .page-jump-wrap { height: 36px; }
@@ -1741,7 +1747,6 @@
         </div>
         <button type="button" id="btn-open-toc" class="btn-sub btn-sub-toc" aria-label="目次を開く">📑 目次</button>
         <span id="progress-pill" class="progress-pill">めくり: 0 / 0</span>
-        <button type="button" id="btn-reset-all" class="btn-sub btn-sub-reset hidden">全リセット</button>
       </div>
 
       <div class="sub-right">
@@ -1751,6 +1756,7 @@
           <button type="button" id="btn-zoom-in" class="btn-sub" aria-label="拡大">＋</button>
           <button type="button" id="btn-zoom-fit" class="btn-sub" aria-label="幅に合わせる">幅合わせ</button>
         </div>
+        <button type="button" id="btn-reset-all" class="btn-sub btn-sub-reset is-inactive" disabled>全リセット</button>
       </div>
     </div>
 
@@ -4383,7 +4389,9 @@
       const revG = showAllNow ? totalG : revealedGroups.size;
 
       dom.progressPill.textContent = `めくり: ${revG} / ${totalG}`;
-      dom.btnResetAll.classList.toggle('hidden', !(revealedGroups.size > 0 || state.showAll));
+      const hasRevealed = revealedGroups.size > 0 || state.showAll;
+      dom.btnResetAll.classList.toggle('is-inactive', !hasRevealed);
+      dom.btnResetAll.disabled = !hasRevealed;
       dom.btnToggleAll.textContent = state.showAll ? 'すべて隠す' : 'すべて表示';
       dom.btnToggleAll.classList.toggle('is-revealed', state.showAll);
       dom.pageInput.value = state.currentPage;
